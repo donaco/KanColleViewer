@@ -24,6 +24,7 @@ namespace Grabacr07.KanColleWrapper.Net
 		private static readonly Regex ConnectRequestRegex = new(@"^CONNECT\s+([^\s:]+):(\d+)\s+HTTP", RegexOptions.IgnoreCase);
 		private static readonly byte[] ConnectionEstablishedResponse = Encoding.ASCII.GetBytes("HTTP/1.1 200 Connection Established\r\n\r\n");
 		private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(30);
+		private readonly object listenerLock = new();
 		private TcpListener? listener;
 		private bool running;
 
@@ -31,6 +32,14 @@ namespace Grabacr07.KanColleWrapper.Net
 		/// このプロキシがローカルで待ち受けるポート番号です。
 		/// </summary>
 		public int ListeningPort { get; private set; }
+
+		/// <summary>
+		/// 新しい接続を受け付けているかどうかを取得します。
+		/// </summary>
+		public bool IsRunning
+		{
+			get { lock (this.listenerLock) return this.running; }
+		}
 
 		/// <summary>
 		/// 転送先の外部ツール（上流プロキシ）のホスト名です。未設定の場合の動作は AllowDirectFallback に従います。
@@ -48,6 +57,7 @@ namespace Grabacr07.KanColleWrapper.Net
 		public bool AllowDirectFallback { get; set; } = true;
 
 		public event EventHandler? UpstreamConnectionFailed;
+		public event EventHandler? AcceptLoopFailed;
 
 		public RelayHttpProxy()
 		{
@@ -55,46 +65,72 @@ namespace Grabacr07.KanColleWrapper.Net
 
 		public void Start(int port)
 		{
-			if (this.running) return;
+			lock (this.listenerLock)
+			{
+				if (this.running) return;
 
-			this.listener = new TcpListener(IPAddress.Loopback, port);
-			this.listener.Start();
-			this.ListeningPort = ((IPEndPoint)this.listener.LocalEndpoint).Port;
-			this.running = true;
+				var newListener = new TcpListener(IPAddress.Loopback, port);
+				newListener.Start();
+				this.listener = newListener;
+				this.ListeningPort = ((IPEndPoint)newListener.LocalEndpoint).Port;
+				this.running = true;
 
-			Task.Run(AcceptLoopAsync);
+				_ = Task.Run(() => this.AcceptLoopAsync(newListener));
+			}
 		}
 
 		public void Stop()
 		{
-			this.running = false;
-			try { this.listener?.Stop(); } catch { /* ignore */ }
+			lock (this.listenerLock)
+			{
+				this.running = false;
+				try { this.listener?.Stop(); }
+				catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"RelayHttpProxy: listener stop failed ({ex.GetType().Name})."); }
+				this.listener = null;
+			}
 		}
 
 		public void Dispose() => Stop();
 
-		private async Task AcceptLoopAsync()
+		private async Task AcceptLoopAsync(TcpListener activeListener)
 		{
 			try
 			{
-				while (this.running)
+				while (true)
 				{
-					TcpClient client;
-					try
+					var client = await activeListener.AcceptTcpClientAsync().ConfigureAwait(false);
+					lock (this.listenerLock)
 					{
-						client = await this.listener!.AcceptTcpClientAsync().ConfigureAwait(false);
-					}
-					catch (Exception) when (!this.running)
-					{
-						break;
+						if (!this.running || !ReferenceEquals(this.listener, activeListener))
+						{
+							client.Dispose();
+							return;
+						}
 					}
 
 					_ = Task.Run(() => HandleClientAsync(client));
 				}
 			}
-			catch
+			catch (Exception ex)
 			{
-				// リスナー終了時の例外は無視する
+				lock (this.listenerLock)
+				{
+					if (!this.running || !ReferenceEquals(this.listener, activeListener))
+					{
+						if (ex is not SocketException && ex is not ObjectDisposedException && ex is not InvalidOperationException)
+							System.Diagnostics.Debug.WriteLine($"RelayHttpProxy: accept loop stopped with an unexpected error ({ex.GetType().Name}).");
+						return;
+					}
+
+					this.running = false;
+					this.listener = null;
+					try { activeListener.Stop(); }
+					catch (Exception stopException) { System.Diagnostics.Debug.WriteLine($"RelayHttpProxy: listener stop failed ({stopException.GetType().Name})."); }
+				}
+
+				System.Diagnostics.Debug.WriteLine($"RelayHttpProxy: accept loop failed ({ex.GetType().Name}).");
+				try { this.AcceptLoopFailed?.Invoke(this, EventArgs.Empty); }
+				catch (Exception notificationException) { System.Diagnostics.Debug.WriteLine($"RelayHttpProxy: accept failure notification failed ({notificationException.GetType().Name})."); }
 			}
 		}
 

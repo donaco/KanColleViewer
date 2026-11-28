@@ -18,7 +18,7 @@ namespace Grabacr07.KanColleViewer.Models.Network
 		{
 			get
 			{
-				lock (SyncRoot) return relayProxy is not null;
+				lock (SyncRoot) return relayProxy?.IsRunning == true;
 			}
 		}
 
@@ -28,8 +28,9 @@ namespace Grabacr07.KanColleViewer.Models.Network
 			{
 				lock (SyncRoot)
 				{
-					return relayProxy?.ListeningPort
-						?? throw new InvalidOperationException("内蔵中継プロキシは起動していません。");
+					if (relayProxy?.IsRunning != true)
+						throw new InvalidOperationException("内蔵中継プロキシは起動していません。");
+					return relayProxy.ListeningPort;
 				}
 			}
 		}
@@ -55,7 +56,11 @@ namespace Grabacr07.KanColleViewer.Models.Network
 		{
 			lock (SyncRoot)
 			{
-				if (relayProxy is not null) return;
+				if (relayProxy is not null)
+				{
+					if (relayProxy.IsRunning) return;
+					throw new InvalidOperationException("内蔵中継プロキシの受付が停止しています。アプリを再起動してください。");
+				}
 
 				var proxy = new RelayHttpProxy
 				{
@@ -64,6 +69,7 @@ namespace Grabacr07.KanColleViewer.Models.Network
 					AllowDirectFallback = false,
 				};
 				proxy.UpstreamConnectionFailed += HandleUpstreamConnectionFailed;
+				proxy.AcceptLoopFailed += HandleAcceptLoopFailed;
 
 				try
 				{
@@ -73,6 +79,7 @@ namespace Grabacr07.KanColleViewer.Models.Network
 				catch (Exception ex)
 				{
 					proxy.UpstreamConnectionFailed -= HandleUpstreamConnectionFailed;
+					proxy.AcceptLoopFailed -= HandleAcceptLoopFailed;
 					proxy.Dispose();
 					throw new InvalidOperationException("内蔵中継プロキシを起動できません。設定を確認してください。直接接続へは切り替えません。", ex);
 				}
@@ -86,9 +93,29 @@ namespace Grabacr07.KanColleViewer.Models.Network
 				if (relayProxy is null) return;
 
 				relayProxy.UpstreamConnectionFailed -= HandleUpstreamConnectionFailed;
+				relayProxy.AcceptLoopFailed -= HandleAcceptLoopFailed;
 				relayProxy.Dispose();
 				relayProxy = null;
 			}
+		}
+
+		private static void HandleAcceptLoopFailed(object? sender, EventArgs e)
+		{
+			var dispatcher = Application.Current?.Dispatcher;
+			if (dispatcher is null || dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished) return;
+
+			dispatcher.BeginInvoke((Action)(() =>
+			{
+				if (dispatcher.HasShutdownStarted || dispatcher.HasShutdownFinished
+					|| Application.Instance?.State == ApplicationState.Terminate) return;
+				lock (SyncRoot)
+				{
+					if (!ReferenceEquals(relayProxy, sender) || relayProxy?.IsRunning != false) return;
+				}
+
+				MessageBox.Show(ResourceService.Current["Ui_Proxy_Relay_AcceptFailed"],
+					ProductInfo.Title, MessageBoxButton.OK, MessageBoxImage.Error);
+			}));
 		}
 
 		private static void HandleUpstreamConnectionFailed(object? sender, EventArgs e)

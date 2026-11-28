@@ -1218,6 +1218,9 @@
   <data name="Ui_Proxy_Direct_Description" xml:space="preserve">
     <value>所有协议均不使用代理，直接连接服务器。</value>
   </data>
+  <data name="Ui_Proxy_Relay_AcceptFailed" xml:space="preserve">
+    <value>内置中继代理已停止接受新连接。请检查网络设置并重启应用程序。尚未切换为直接连接。</value>
+  </data>
   <data name="Ui_Proxy_Relay_Description" xml:space="preserve">
     <value>KanColleViewer 内置的中继代理会将流量转发至外部工具。</value>
   </data>

@@ -2747,6 +2747,15 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   内蔵中継プロキシの受付が停止しました。新しい通信を受け付けられません。通信設定を見直して、アプリを再起動してください。直接接続には切り替えていません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Proxy_Relay_AcceptFailed {
+            get {
+                return ResourceManager.GetString("Ui_Proxy_Relay_AcceptFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   KanColleViewer 内蔵の中継プロキシが外部ツールへ通信を転送します。 に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Ui_Proxy_Relay_Description {

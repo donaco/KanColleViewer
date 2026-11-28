@@ -1218,6 +1218,9 @@ Details: {1}</value>
   <data name="Ui_Proxy_Direct_Description" xml:space="preserve">
     <value>Connect directly to the server without using a proxy for any protocol.</value>
   </data>
+  <data name="Ui_Proxy_Relay_AcceptFailed" xml:space="preserve">
+    <value>The built-in relay proxy has stopped accepting new connections. Check your network settings and restart the application. Direct connections have not been enabled.</value>
+  </data>
   <data name="Ui_Proxy_Relay_Description" xml:space="preserve">
     <value>KanColleViewer's built-in relay proxy forwards traffic to external tools.</value>
   </data>
