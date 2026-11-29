@@ -467,11 +467,29 @@ namespace Grabacr07.KanColleWrapper.Handlers
 			}
 			catch (Exception ex) { LogError("BattleHandler.TryHandleBattleResult", ex); }
 
+			int? acquiredUseItemId = null;
+			string? acquiredUseItemName = null;
+
 			// goback_port のために脱出情報を記録
 			try
 			{
 				var jroot = JToken.Parse(normalized);
 				var jdata = jroot["api_data"] ?? jroot;
+
+				if (jdata?["api_get_useitem"] is JObject useItem)
+				{
+					var idToken = useItem["api_useitem_id"];
+					if (idToken?.Type == JTokenType.Integer && int.TryParse(idToken.ToString(), out var id) && id > 0)
+					{
+						acquiredUseItemId = id;
+						acquiredUseItemName = useItem["api_useitem_name"]?.Type == JTokenType.String
+							? useItem["api_useitem_name"]?.Value<string>() : null;
+					}
+					else
+					{
+						LogError("BattleHandler.TryHandleBattleResult/useitem", new FormatException("Invalid api_useitem_id."));
+					}
+				}
 
 				int escapeFlag = jdata?["api_escape_flag"]?.Value<int>() ?? 0;
 
@@ -573,8 +591,15 @@ namespace Grabacr07.KanColleWrapper.Handlers
 			{
 				try
 				{
-					var org = Client.Homeport?.Organization;
-					if (org == null) return;
+					var homeport = Client.Homeport;
+					if (homeport == null) return;
+					var org = homeport.Organization;
+
+					if (acquiredUseItemId.HasValue)
+					{
+						try { homeport.Itemyard.AddUseItem(acquiredUseItemId.Value, acquiredUseItemName); }
+						catch (Exception ex) { LogError("BattleHandler.TryHandleBattleResult/useitem", ex); }
+					}
 
 					foreach (var fleet in org.Fleets.Values)
 					{
@@ -621,6 +646,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 					{
 						try { Client.SortieInfo.SetBattleResult(winRank); } catch { }
 					}
+					Client.SortieInfo.BattleResultUseItemId = acquiredUseItemId;
 
 					lock (Client.BattleStateLock)
 						Client.lastBattleApiType = null;

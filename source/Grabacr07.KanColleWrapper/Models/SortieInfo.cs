@@ -126,6 +126,23 @@ namespace Grabacr07.KanColleWrapper.Models
 
 		#endregion
 
+		/// <summary>
+		/// 直近の戦闘結果で取得した消費アイテムの API ID を取得します。
+		/// </summary>
+		public int? BattleResultUseItemId
+		{
+			get => field;
+			set
+			{
+				if (field != value)
+				{
+					field = value;
+					this.RaisePropertyChanged();
+					this.RaisePropertyChanged(nameof(this.DisplayText));
+				}
+			}
+		}
+
 		#region AirResult 変更通知プロパティ
 
 		/// <summary>
@@ -293,6 +310,14 @@ namespace Grabacr07.KanColleWrapper.Models
 					baseText += $"[{GetBattleEngagementText(this.Engagement.Value)}]";
 				}
 
+				baseText += this.BattleResultUseItemId switch
+				{
+					(int)UseItemId.Saury => " 🐟️",
+					(int)UseItemId.Pumpkin => " 🎃",
+					(int)UseItemId.SetsubunBeans => " 🥜",
+					_ => string.Empty,
+				};
+
 				return baseText;
 			}
 		}
@@ -335,6 +360,7 @@ namespace Grabacr07.KanColleWrapper.Models
 			this.MapInfoNo = mapInfoNo;
 			this.CellNo = null;
 			this.WinRank = null;
+			this.BattleResultUseItemId = null;
 			this.AirResult = AirSuperiority.None;
 			this.Engagement = null;
 			this.IsDestruction = false;
@@ -350,6 +376,7 @@ namespace Grabacr07.KanColleWrapper.Models
 		{
 			this.CellNo = cellNo;
 			this.WinRank = null;
+			this.BattleResultUseItemId = null;
 			this.AirResult = AirSuperiority.None;
 			this.Engagement = null;
 			this.IsDestruction = false;
@@ -388,6 +415,7 @@ namespace Grabacr07.KanColleWrapper.Models
 		{
 			this.CellNo = cellNo;
 			this.WinRank = null;
+			this.BattleResultUseItemId = null;
 			this.AirResult = AirSuperiority.None;
 			this.Engagement = null;
 			this.IsDestruction = false;
@@ -402,6 +430,7 @@ namespace Grabacr07.KanColleWrapper.Models
 		{
 			this.CellNo = null;
 			this.WinRank = null;
+			this.BattleResultUseItemId = null;
 			this.AirResult = airResult;
 			this.IsDestruction = true;
 			this.IsLdAirbattle = false;
@@ -416,6 +445,7 @@ namespace Grabacr07.KanColleWrapper.Models
 			this.MapInfoNo = 0;
 			this.CellNo = null;
 			this.WinRank = null;
+			this.BattleResultUseItemId = null;
 			this.AirResult = AirSuperiority.None;
 			this.Engagement = null;
 			this.IsDestruction = false;

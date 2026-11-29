@@ -10,6 +10,7 @@ namespace Grabacr07.KanColleWrapper.Models.Raw
 	public class kcsapi_port
 	{
 		public kcsapi_material[]? api_material { get; set; }
+		public kcsapi_useitem[]? api_useitem { get; set; }
 		public kcsapi_deck[]? api_deck_port { get; set; }
 		public kcsapi_ndock[]? api_ndock { get; set; }
 		public kcsapi_ship2[]? api_ship { get; set; }

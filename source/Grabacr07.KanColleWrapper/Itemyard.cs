@@ -96,6 +96,28 @@ namespace Grabacr07.KanColleWrapper
 			this.UseItems = new MemberTable<UseItem>(source.Select(x => new UseItem(x)));
 		}
 
+		internal void AddUseItem(int id, string? name)
+		{
+			if (id <= 0) throw new ArgumentOutOfRangeException(nameof(id));
+
+			var existing = this.UseItems[id];
+			var raw = existing?.RawData;
+			var master = KanColleClient.Current.Master?.UseItems[id]?.RawData;
+			var item = new UseItem(new kcsapi_useitem
+			{
+				api_id = id,
+				api_member_id = raw?.api_member_id ?? 0,
+				api_value = raw?.api_value ?? 0,
+				api_usetype = raw?.api_usetype ?? master?.api_usetype ?? 0,
+				api_category = raw?.api_category ?? master?.api_category ?? 0,
+				api_name = raw?.api_name ?? master?.api_name ?? name,
+				api_description = raw?.api_description ?? master?.api_description,
+				api_price = raw?.api_price ?? master?.api_price ?? 0,
+				api_count = checked((existing?.Count ?? 0) + 1),
+			});
+			this.UseItems = new MemberTable<UseItem>(this.UseItems.Values.Where(x => x.Id != id).Append(item));
+		}
+
 		internal void AddFromDock(kcsapi_kdock_getship source)
 		{
 			if (source.api_slotitem == null) return; // まるゆ

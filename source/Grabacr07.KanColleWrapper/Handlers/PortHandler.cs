@@ -73,6 +73,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 							this.client.Homeport.Organization.Combined = port.api_combined_flag != 0;
 
 							if (port.api_material != null) this.client.Homeport.Materials.Update(port.api_material);
+							if (port.api_useitem != null) this.client.Homeport.Itemyard.Update(port.api_useitem);
 
 							// 追加: JSON に api_slot_item が含まれている場合は Itemyard を更新する（kcsapi_port に未定義のため JToken 経由）
 							try
