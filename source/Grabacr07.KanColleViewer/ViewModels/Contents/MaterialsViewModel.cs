@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Grabacr07.KanColleViewer.Infrastructure.Lifetime;
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleWrapper;
+using Grabacr07.KanColleWrapper.Models;
 using MetroTrilithon.Mvvm;
 
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
@@ -15,7 +17,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 	{
 		public Materials Model { get; }
 
-		public ICollection<MaterialViewModel> Values { get; }
+		public ObservableCollection<MaterialViewModel> Values { get; }
 
 		#region SelectedItem1 変更通知プロパティ
 
@@ -85,7 +87,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 			var improvement = new MaterialViewModel(nameof(Materials.ImprovementMaterials), "Materials_ImprovementMaterials").AddTo(this);
 			this.Model.Subscribe(improvement.Key, () => improvement.Value = this.Model.ImprovementMaterials).AddTo(this);
 
-			this.Values = new List<MaterialViewModel>
+			this.Values = new ObservableCollection<MaterialViewModel>
 			{
 				fuel,
 				ammunition,
@@ -97,8 +99,64 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 				improvement,
 			};
 
+			var itemyard = KanColleClient.Current.Homeport.Itemyard;
+			var baseMaterialCount = this.Values.Count;
+			var useItems = new[]
+			{
+				(Id: UseItemId.RemodelingBlueprint, HideWhenZero: false),
+				(Id: UseItemId.ActionReport, HideWhenZero: false),
+				(Id: UseItemId.ArsenalResources, HideWhenZero: false),
+				(Id: UseItemId.OverseasShipTechnology, HideWhenZero: false),
+				(Id: UseItemId.NewAircraftBlueprint, HideWhenZero: false),
+				(Id: UseItemId.NewGunArmamentMaterial, HideWhenZero: false),
+				(Id: UseItemId.NewAerialArmamentMaterial, HideWhenZero: false),
+				(Id: UseItemId.NewRocketDevelopmentMaterial, HideWhenZero: false),
+				(Id: UseItemId.NewArmamentMaterial, HideWhenZero: false),
+				(Id: UseItemId.HishiMochi, HideWhenZero: true),
+				(Id: UseItemId.Saury, HideWhenZero: true),
+				(Id: UseItemId.SetsubunBeans, HideWhenZero: true),
+				(Id: UseItemId.Pumpkin, HideWhenZero: true),
+				(Id: UseItemId.TeruTeruBozu, HideWhenZero: true),
+			}.Select(x => (x.Id, x.HideWhenZero, ViewModel: new MaterialViewModel($"UseItem_{(int)x.Id}", $"Materials_{x.Id}").AddTo(this))).ToArray();
+
+			void UpdateUseItems()
+			{
+				var insertIndex = baseMaterialCount;
+				foreach (var item in useItems)
+				{
+					item.ViewModel.Value = itemyard.GetUseItemCount(item.Id);
+					if (!item.HideWhenZero || item.ViewModel.Value != 0)
+					{
+						if (!this.Values.Contains(item.ViewModel)) this.Values.Insert(insertIndex, item.ViewModel);
+						insertIndex++;
+					}
+					else if (this.Values.Contains(item.ViewModel))
+					{
+						if (this.SelectedItem1 == item.ViewModel) this.SelectedItem1 = repair;
+						if (this.SelectedItem2 == item.ViewModel) this.SelectedItem2 = build;
+						this.Values.Remove(item.ViewModel);
+					}
+				}
+			}
+
+			UpdateUseItems();
 			this._SelectedItem1 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial1) ?? repair;
 			this._SelectedItem2 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial2) ?? build;
+
+			var firstUseItemsUpdate = true;
+			System.ComponentModel.PropertyChangedEventHandler itemyardChangedHandler = (s, e) =>
+			{
+				if (e.PropertyName != nameof(Itemyard.UseItems)) return;
+				UpdateUseItems();
+				if (firstUseItemsUpdate)
+				{
+					firstUseItemsUpdate = false;
+					this.SelectedItem1 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial1) ?? this.SelectedItem1;
+					this.SelectedItem2 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial2) ?? this.SelectedItem2;
+				}
+			};
+			itemyard.PropertyChanged += itemyardChangedHandler;
+			this.CompositeDisposable.Add(new DelegateDisposable(() => itemyard.PropertyChanged -= itemyardChangedHandler));
 		}
 
 		public class MaterialViewModel : ViewModelBase

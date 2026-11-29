@@ -228,6 +228,20 @@
   <data name="Materials_ImprovementMaterials" xml:space="preserve">
     <value>개수자재</value>
   </data>
+  <data name="Materials_RemodelingBlueprint" xml:space="preserve"><value>개장설계도</value></data>
+  <data name="Materials_ActionReport" xml:space="preserve"><value>전투상보</value></data>
+  <data name="Materials_ArsenalResources" xml:space="preserve"><value>공창자원</value></data>
+  <data name="Materials_OverseasShipTechnology" xml:space="preserve"><value>해외함 최신기술</value></data>
+  <data name="Materials_NewAircraftBlueprint" xml:space="preserve"><value>신형 항공기 설계도</value></data>
+  <data name="Materials_NewGunArmamentMaterial" xml:space="preserve"><value>신형 포병장 자재</value></data>
+  <data name="Materials_NewAerialArmamentMaterial" xml:space="preserve"><value>신형 항공병장 자재</value></data>
+  <data name="Materials_NewRocketDevelopmentMaterial" xml:space="preserve"><value>신형 분진장비 개발자재</value></data>
+  <data name="Materials_NewArmamentMaterial" xml:space="preserve"><value>신형 병장 자재</value></data>
+  <data name="Materials_HishiMochi" xml:space="preserve"><value>히시모치</value></data>
+  <data name="Materials_Saury" xml:space="preserve"><value>꽁치</value></data>
+  <data name="Materials_SetsubunBeans" xml:space="preserve"><value>세츠분 콩</value></data>
+  <data name="Materials_Pumpkin" xml:space="preserve"><value>호박</value></data>
+  <data name="Materials_TeruTeruBozu" xml:space="preserve"><value>테루테루보즈</value></data>
   <data name="Fleets" xml:space="preserve">
     <value>함대</value>
   </data>

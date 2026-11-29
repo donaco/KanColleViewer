@@ -228,6 +228,20 @@
   <data name="Materials_ImprovementMaterials" xml:space="preserve">
     <value>Improv Mat</value>
   </data>
+  <data name="Materials_RemodelingBlueprint" xml:space="preserve"><value>Remodeling Blueprint</value></data>
+  <data name="Materials_ActionReport" xml:space="preserve"><value>Action Report</value></data>
+  <data name="Materials_ArsenalResources" xml:space="preserve"><value>Arsenal Resources</value></data>
+  <data name="Materials_OverseasShipTechnology" xml:space="preserve"><value>Overseas Ship Technology</value></data>
+  <data name="Materials_NewAircraftBlueprint" xml:space="preserve"><value>New Aircraft Blueprint</value></data>
+  <data name="Materials_NewGunArmamentMaterial" xml:space="preserve"><value>New Gun Armament Material</value></data>
+  <data name="Materials_NewAerialArmamentMaterial" xml:space="preserve"><value>New Aerial Armament Material</value></data>
+  <data name="Materials_NewRocketDevelopmentMaterial" xml:space="preserve"><value>New Rocket Development Material</value></data>
+  <data name="Materials_NewArmamentMaterial" xml:space="preserve"><value>New Armament Material</value></data>
+  <data name="Materials_HishiMochi" xml:space="preserve"><value>Hishi Mochi</value></data>
+  <data name="Materials_Saury" xml:space="preserve"><value>Saury</value></data>
+  <data name="Materials_SetsubunBeans" xml:space="preserve"><value>Setsubun Beans</value></data>
+  <data name="Materials_Pumpkin" xml:space="preserve"><value>Pumpkin</value></data>
+  <data name="Materials_TeruTeruBozu" xml:space="preserve"><value>Teru Teru Bozu</value></data>
   <data name="Fleets" xml:space="preserve">
     <value>Fleets</value>
   </data>

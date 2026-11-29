@@ -65,6 +65,11 @@ namespace Grabacr07.KanColleWrapper
 
 		#endregion
 
+		/// <summary>
+		/// 指定した消費アイテムの所持数を取得します。一覧に存在しない場合は 0 を返します。
+		/// 所持数の更新は <see cref="UseItems"/> の変更通知で確認できます。
+		/// </summary>
+		public int GetUseItemCount(UseItemId id) => this.UseItems[(int)id]?.Count ?? 0;
 
 		internal Itemyard(Homeport parent)
 		{

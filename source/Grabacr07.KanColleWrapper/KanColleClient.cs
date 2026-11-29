@@ -282,6 +282,7 @@ namespace Grabacr07.KanColleWrapper
 						this.Homeport.UpdateAdmiral(data.api_basic);
 					}
 					if (data.api_slot_item != null) this.Homeport.Itemyard.Update(data.api_slot_item);
+					if (data.api_useitem != null) this.Homeport.Itemyard.Update(data.api_useitem);
 					if (data.api_kdock != null) this.Homeport.Dockyard.Update(data.api_kdock);
 				});
 			}
@@ -292,6 +293,7 @@ namespace Grabacr07.KanColleWrapper
 					this.Homeport.UpdateAdmiral(data.api_basic);
 				}
 				if (data.api_slot_item != null) this.Homeport.Itemyard.Update(data.api_slot_item);
+				if (data.api_useitem != null) this.Homeport.Itemyard.Update(data.api_useitem);
 				if (data.api_kdock != null) this.Homeport.Dockyard.Update(data.api_kdock);
 			}
 		}

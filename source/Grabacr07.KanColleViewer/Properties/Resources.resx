@@ -228,6 +228,20 @@
   <data name="Materials_ImprovementMaterials" xml:space="preserve">
     <value>改修資材</value>
   </data>
+  <data name="Materials_RemodelingBlueprint" xml:space="preserve"><value>改装設計図</value></data>
+  <data name="Materials_ActionReport" xml:space="preserve"><value>戦闘詳報</value></data>
+  <data name="Materials_ArsenalResources" xml:space="preserve"><value>工廠資源</value></data>
+  <data name="Materials_OverseasShipTechnology" xml:space="preserve"><value>海外艦最新技術</value></data>
+  <data name="Materials_NewAircraftBlueprint" xml:space="preserve"><value>新型航空機設計図</value></data>
+  <data name="Materials_NewGunArmamentMaterial" xml:space="preserve"><value>新型砲熕兵装資材</value></data>
+  <data name="Materials_NewAerialArmamentMaterial" xml:space="preserve"><value>新型航空兵装資材</value></data>
+  <data name="Materials_NewRocketDevelopmentMaterial" xml:space="preserve"><value>新型噴進装備開発資材</value></data>
+  <data name="Materials_NewArmamentMaterial" xml:space="preserve"><value>新型兵装資材</value></data>
+  <data name="Materials_HishiMochi" xml:space="preserve"><value>菱餅</value></data>
+  <data name="Materials_Saury" xml:space="preserve"><value>秋刀魚</value></data>
+  <data name="Materials_SetsubunBeans" xml:space="preserve"><value>節分の豆</value></data>
+  <data name="Materials_Pumpkin" xml:space="preserve"><value>南瓜</value></data>
+  <data name="Materials_TeruTeruBozu" xml:space="preserve"><value>てるてる坊主</value></data>
   <data name="Fleets" xml:space="preserve">
     <value>艦隊</value>
   </data>
