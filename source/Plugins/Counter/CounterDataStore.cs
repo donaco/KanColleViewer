@@ -67,6 +67,7 @@ namespace Counter
 			public int AirSuperiorCount { get; set; }
 			public int DestructionCount { get; set; }
 			public int LdAirbattleCount { get; set; }
+			public Dictionary<int, int>? UseItemCounts { get; set; }
 		}
 
 		/// <summary>
@@ -80,6 +81,7 @@ namespace Counter
 			public string? WinRank { get; set; }
 			public int AirResult { get; set; }
 			public int? Engagement { get; set; }
+			public int? UseItemId { get; set; }
 			public bool IsDestruction { get; set; }
 			public bool IsLdAirbattle { get; set; }
 			public string? Timestamp { get; set; }
@@ -144,6 +146,7 @@ namespace Counter
 								AirSuperiorCount = ac.AirSuperiorCount,
 								DestructionCount = ac.DestructionCount,
 								LdAirbattleCount = ac.LdAirbattleCount,
+								UseItemCounts = ac.UseItemCounts.ToDictionary(x => x.Key, x => x.Value),
 							});
 						}
 					}
@@ -161,6 +164,7 @@ namespace Counter
 								WinRank = record.WinRank,
 								AirResult = (int)record.AirResult,
 								Engagement = (int?)record.Engagement,
+								UseItemId = record.UseItemId,
 								IsDestruction = record.IsDestruction,
 								IsLdAirbattle = record.IsLdAirbattle,
 								Timestamp = record.Timestamp.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),

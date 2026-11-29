@@ -310,13 +310,8 @@ namespace Grabacr07.KanColleWrapper.Models
 					baseText += $"[{GetBattleEngagementText(this.Engagement.Value)}]";
 				}
 
-				baseText += this.BattleResultUseItemId switch
-				{
-					(int)UseItemId.Saury => " 🐟️",
-					(int)UseItemId.Pumpkin => " 🎃",
-					(int)UseItemId.SetsubunBeans => " 🥜",
-					_ => string.Empty,
-				};
+				var itemIcon = UseItemDisplay.GetIcon(this.BattleResultUseItemId);
+				if (!string.IsNullOrEmpty(itemIcon)) baseText += $" {itemIcon}";
 
 				return baseText;
 			}

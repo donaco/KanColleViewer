@@ -244,6 +244,7 @@
 													<ColumnDefinition Width="Auto" SharedSizeGroup="ColAir" />
 													<ColumnDefinition Width="Auto" SharedSizeGroup="ColBoss" />
 													<ColumnDefinition Width="Auto" SharedSizeGroup="ColEngagement" />
+													<ColumnDefinition Width="Auto" SharedSizeGroup="ColUseItem" />
 												</Grid.ColumnDefinitions>
 
 												<!-- 時刻 -->
@@ -337,6 +338,10 @@
 													<Run Text="{Binding EngagementText, Mode=OneWay}"
 														 Style="{DynamicResource EmphaticTextElementStyleKey}" />
 												</TextBlock>
+												<TextBlock Grid.Column="6"
+														   Style="{DynamicResource DefaultTextStyleKey}"
+														   Text="{Binding UseItemIcon, Mode=OneWay}"
+														   Margin="4,0,0,0" />
 											</Grid>
 										</Border>
 									</DataTemplate>
@@ -384,6 +389,7 @@
 													<ColumnDefinition Width="Auto" SharedSizeGroup="AcCount" />
 													<ColumnDefinition Width="Auto" SharedSizeGroup="AcRank" />
 													<ColumnDefinition Width="Auto" SharedSizeGroup="AcAir" />
+													<ColumnDefinition Width="Auto" SharedSizeGroup="AcUseItems" />
 												</Grid.ColumnDefinitions>
 
 												<!-- 海域（例: E1-1-3 や 6-5-E）-->
@@ -466,6 +472,10 @@
 															   Margin="0,2,4,0"
 															   Visibility="{Binding AirSuperiorCount, Converter={StaticResource CountToVisibilityConverter}}" />
 												</StackPanel>
+												<TextBlock Grid.Column="5"
+														   Style="{DynamicResource DefaultTextStyleKey}"
+														   Text="{Binding UseItemCountsText, Mode=OneWay}"
+														   Margin="4,0,0,0" />
 											</Grid>
 										</Border>
 									</DataTemplate>

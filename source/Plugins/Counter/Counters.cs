@@ -345,8 +345,15 @@ namespace Counter
 			}
 		}
 
-		public SortieRecord(int mapAreaId, int mapInfoNo, int? cellNo, string? winRank, AirSuperiority airResult = AirSuperiority.None, bool isDestruction = false, bool isLdAirbattle = false, BattleEngagement? engagement = null)
+		/// <summary>この戦闘で獲得した消費アイテムの API ID。</summary>
+		public int? UseItemId { get; }
+
+		/// <summary>獲得した季節アイテムの絵文字。対象外は空文字。</summary>
+		public string UseItemIcon => UseItemDisplay.GetIcon(this.UseItemId);
+
+		public SortieRecord(int mapAreaId, int mapInfoNo, int? cellNo, string? winRank, AirSuperiority airResult = AirSuperiority.None, bool isDestruction = false, bool isLdAirbattle = false, BattleEngagement? engagement = null, int? useItemId = null)
 		{
+			this.UseItemId = useItemId;
 			this.MapAreaId = mapAreaId;
 			this.MapInfoNo = mapInfoNo;
 			this.CellNo = cellNo;
@@ -641,6 +648,17 @@ namespace Counter
 		/// </summary>
 		public string DestructionText => this.DestructionCount > 0 ? "[防空]" : string.Empty;
 
+		private readonly Dictionary<int, int> useItemCounts = new();
+
+		/// <summary>記録対象の戦闘で獲得した個数。キーは消費アイテムの API ID。</summary>
+		public IReadOnlyDictionary<int, int> UseItemCounts => this.useItemCounts;
+
+		/// <summary>季節アイテムの獲得数表示。0 個の項目は表示しません。</summary>
+		public string UseItemCountsText => string.Join("  ", this.useItemCounts
+			.OrderBy(x => x.Key)
+			.Where(x => x.Value > 0 && !string.IsNullOrEmpty(UseItemDisplay.GetIcon(x.Key)))
+			.Select(x => $"{UseItemDisplay.GetIcon(x.Key)} :{x.Value}"));
+
 		public SortieAreaCount(string areaCellKey, int? mapAreaId = null, int? mapInfoNo = null, int? cellNo = null, string? cellName = null)
 		{
 			this.AreaCellKey = areaCellKey;
@@ -671,6 +689,10 @@ namespace Counter
 			entry.AirSuperiorCount = data.AirSuperiorCount;
 			entry.DestructionCount = data.DestructionCount;
 			entry.LdAirbattleCount = data.LdAirbattleCount;
+			if (data.UseItemCounts != null)
+			{
+				foreach (var item in data.UseItemCounts) entry.useItemCounts[item.Key] = item.Value;
+			}
 
 			// 表示テキストの変更通知を発行
 			entry.OnPropertyChanged(nameof(entry.SText));
@@ -717,9 +739,16 @@ namespace Counter
 		/// <param name="winRank">戦闘結果ランク（"S", "A", "B" など）</param>
 		/// <param name="airResult">航空戦の制空状態</param>
 		/// <param name="isDestruction">防空戦かどうか</param>
-		public void Increment(string? winRank, AirSuperiority airResult = AirSuperiority.None, bool isDestruction = false, bool isLdAirbattle = false)
+		public void Increment(string? winRank, AirSuperiority airResult = AirSuperiority.None, bool isDestruction = false, bool isLdAirbattle = false, int? useItemId = null)
 		{
 			this.Count++;
+			if (useItemId is > 0)
+			{
+				this.useItemCounts.TryGetValue(useItemId.Value, out var count);
+				this.useItemCounts[useItemId.Value] = checked(count + 1);
+				this.OnPropertyChanged(nameof(this.UseItemCounts));
+				this.OnPropertyChanged(nameof(this.UseItemCountsText));
+			}
 
 			switch (winRank)
 			{
@@ -963,7 +992,8 @@ namespace Counter
 							sortieInfo.WinRank,
 							sortieInfo.AirResult,
 							isLdAirbattle: sortieInfo.IsLdAirbattle,
-							engagement: sortieInfo.Engagement
+							engagement: sortieInfo.Engagement,
+							useItemId: sortieInfo.BattleResultUseItemId
 						);
 					}
 					break;
@@ -1002,14 +1032,14 @@ namespace Counter
 		/// <summary>
 		/// 履歴を1件追加し、海域ごとの出撃数を更新します。
 		/// </summary>
-		private void AddRecord(int mapAreaId, int mapInfoNo, int? cellNo, string? winRank, AirSuperiority airResult, bool isDestruction = false, bool isLdAirbattle = false, BattleEngagement? engagement = null)
+		private void AddRecord(int mapAreaId, int mapInfoNo, int? cellNo, string? winRank, AirSuperiority airResult, bool isDestruction = false, bool isLdAirbattle = false, BattleEngagement? engagement = null, int? useItemId = null)
 		{
 			try
 			{
 				SortieRecord record;
 				try
 				{
-					record = new SortieRecord(mapAreaId, mapInfoNo, cellNo, winRank, airResult, isDestruction, isLdAirbattle, engagement);
+					record = new SortieRecord(mapAreaId, mapInfoNo, cellNo, winRank, airResult, isDestruction, isLdAirbattle, engagement, useItemId);
 				}
 				catch (System.Exception ex)
 				{
@@ -1078,7 +1108,7 @@ namespace Counter
 
 			if (this._areaCountMap.TryGetValue(areaCellKey, out var existing))
 			{
-				existing.Increment(winRank, airResult, isDestruction, isLdAirbattle);
+				existing.Increment(winRank, airResult, isDestruction, isLdAirbattle, record.UseItemId);
 			}
 			else
 			{
@@ -1088,7 +1118,7 @@ namespace Counter
 					record.MapInfoNo,
 					record.CellNo,
 					record.CellName);
-				newEntry.Increment(winRank, airResult, isDestruction, isLdAirbattle);
+				newEntry.Increment(winRank, airResult, isDestruction, isLdAirbattle, record.UseItemId);
 				this._areaCountMap[areaCellKey] = newEntry;
 				this.AreaCounts.Add(newEntry);
 			}
@@ -1224,7 +1254,8 @@ namespace Counter
 						data.IsLdAirbattle,
 						data.Engagement.HasValue && Enum.IsDefined(typeof(BattleEngagement), data.Engagement.Value)
 							? (BattleEngagement?)data.Engagement.Value
-							: null);
+							: null,
+						data.UseItemId);
 
 					// リフレクションの代わりに、Timestamp プロパティに直接セット
 					if (DateTime.TryParseExact(

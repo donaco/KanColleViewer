@@ -642,11 +642,11 @@ namespace Grabacr07.KanColleWrapper.Handlers
 						}
 					}
 
+					Client.SortieInfo.BattleResultUseItemId = acquiredUseItemId;
 					if (!string.IsNullOrEmpty(winRank))
 					{
 						try { Client.SortieInfo.SetBattleResult(winRank); } catch { }
 					}
-					Client.SortieInfo.BattleResultUseItemId = acquiredUseItemId;
 
 					lock (Client.BattleStateLock)
 						Client.lastBattleApiType = null;
