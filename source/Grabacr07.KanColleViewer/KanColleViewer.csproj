@@ -55,6 +55,12 @@
     <ProjectReference Include="..\Grabacr07.KanColleViewer.Composition\KanColleViewer.Composition.csproj" />
     <ProjectReference Include="..\Grabacr07.KanColleViewer.Controls\KanColleViewer.Controls.csproj" />
     <ProjectReference Include="..\Grabacr07.KanColleWrapper\KanColleWrapper.csproj" />
+    <ProjectReference Include="..\Plugins\Counter\Counter.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Plugins\TaskbarProgress\TaskbarProgress.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Plugins\MasterDataViewer\MasterDataViewer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Plugins\WindowsNotifier\WindowsNotifier.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Plugins\EventMapHpViewer\EventMapHpViewer\EventMapHpViewer.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Plugins\MaterialChartPlugin\MaterialChartPlugin\MaterialChartPlugin.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -222,6 +228,16 @@
 
   <Target Name="CopyPluginsToHostOutput" AfterTargets="Build">
     <Copy SourceFiles="%(PluginBinaries.Identity)" DestinationFolder="$(OutDir)Plugins" SkipUnchangedFiles="true" Condition="Exists('%(PluginBinaries.Identity)')" />
+  </Target>
+
+  <Target Name="IncludePluginsInPublish" AfterTargets="ComputeFilesToPublish">
+    <Error Condition="!Exists('%(PluginBinaries.Identity)')" Text="発行に必要なプラグインが見つかりません: %(PluginBinaries.Identity)" />
+    <ItemGroup>
+      <ResolvedFileToPublish Include="@(PluginBinaries)">
+        <RelativePath>Plugins\%(Filename)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
   </Target>
 
 </Project>
