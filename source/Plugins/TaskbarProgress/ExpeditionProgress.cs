@@ -7,9 +7,8 @@ using System.Windows.Threading;
 using Grabacr07.KanColleViewer.Composition;
 using Grabacr07.KanColleViewer.Plugins.Properties;
 using Grabacr07.KanColleWrapper;
-using MetroTrilithon.Lifetime;
-using MetroTrilithon.Linq;
-using MetroTrilithon.Mvvm;
+using Kcv.Taskbar.Lifetime;
+using Kcv.Taskbar.Mvvm;
 
 namespace Grabacr07.KanColleViewer.Plugins
 {

@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using Grabacr07.KanColleViewer.Infrastructure.Lifetime;
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
-using MetroTrilithon.Linq;
+using Kcv.Linq;
 using MetroTrilithon.Mvvm;
 
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;

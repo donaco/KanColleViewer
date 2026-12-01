@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace MetroTrilithon.Lifetime
+namespace Kcv.Taskbar.Lifetime
 {
 	public sealed class CompositeDisposable : ICollection<IDisposable>, IDisposable
 	{

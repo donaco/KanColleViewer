@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace MetroTrilithon.Mvvm
+namespace Kcv.Taskbar.Mvvm
 {
     // MetroTrilithon.Mvvm の内製化 (Phase 1)
     public class Notifier : INotifyPropertyChanged
