@@ -4,7 +4,7 @@ using System.Linq;
 using System.Management;
 using Microsoft.Win32;
 
-namespace MetroTrilithon.Desktop
+namespace Kcv.Desktop
 {
     public class SystemEnvironment
     {
@@ -38,7 +38,7 @@ namespace MetroTrilithon.Desktop
                 {
                     if (mo != null) this.CPU = mo["Name"]?.ToString();
                 }
-                this.DotNetVersion = Desktop.DotNetVersion.GetVersion();
+                this.DotNetVersion = global::Kcv.Desktop.DotNetVersion.GetVersion();
             }
             catch (Exception ex)
             {

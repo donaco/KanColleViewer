@@ -1,6 +1,6 @@
 using System;
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
-using MetroTrilithon.Serialization;
+using Kcv.Settings;
 
 namespace Grabacr07.KanColleViewer.ViewModels.Contents.Launcher
 {

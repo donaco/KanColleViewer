@@ -7,8 +7,8 @@ using Grabacr07.KanColleViewer.Composition;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleWrapper;
 using CommunityToolkit.Mvvm.ComponentModel;
-using MetroTrilithon.Lifetime;
-using MetroTrilithon.Mvvm;
+using Kcv.Lifetime;
+using Kcv.Mvvm;
 
 namespace Grabacr07.KanColleViewer.Models
 {

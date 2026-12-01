@@ -16,7 +16,7 @@ using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleViewer.Models.WebView2;
 using Grabacr07.KanColleWrapper;
 using Kcv.Interactivity;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Xaml.Behaviors;
 using AppResources = Grabacr07.KanColleViewer.Properties.Resources;

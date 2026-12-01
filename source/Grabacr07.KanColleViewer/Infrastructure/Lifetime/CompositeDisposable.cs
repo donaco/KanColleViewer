@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace MetroTrilithon.Lifetime
+namespace Kcv.Lifetime
 {
 	/// <summary>
 	/// 複数の <see cref="IDisposable"/> を一括管理し、<see cref="Dispose"/> 時に全て解放する内製クラスです。

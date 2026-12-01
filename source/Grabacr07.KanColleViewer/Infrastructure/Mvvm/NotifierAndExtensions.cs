@@ -4,7 +4,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
 
-namespace MetroTrilithon.Mvvm
+namespace Kcv.Mvvm
 {
     // MetroTrilithon.Mvvm の内製化 (Phase 1)
     // StatefulModel.EventListeners.PropertyChangedEventListener の代替実装も含む
@@ -117,7 +117,7 @@ namespace MetroTrilithon.Mvvm
     }
 
     /// <summary>
-    /// ViewModel や ICollection に AddTo できるオーバーロードを MetroTrilithon.Mvvm 名前空間で提供します。
+    /// ViewModel や ICollection に AddTo できるオーバーロードを Kcv.Mvvm 名前空間で提供します。
     /// </summary>
     public static class DisposableExtensionsForMvvm
     {

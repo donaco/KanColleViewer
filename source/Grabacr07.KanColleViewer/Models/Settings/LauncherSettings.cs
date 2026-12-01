@@ -1,6 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
-using MetroTrilithon.Serialization;
+using Kcv.Settings;
 
 namespace Grabacr07.KanColleViewer.Models.Settings
 {

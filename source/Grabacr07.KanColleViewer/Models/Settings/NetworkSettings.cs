@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Grabacr07.KanColleWrapper;
-using MetroTrilithon.Serialization;
+using Kcv.Settings;
 
 namespace Grabacr07.KanColleViewer.Models.Settings
 {

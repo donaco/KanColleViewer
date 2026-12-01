@@ -8,7 +8,7 @@ using System.Reactive.Threading.Tasks;
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleWrapper;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 
 namespace Grabacr07.KanColleViewer.ViewModels.Catalogs
 {
