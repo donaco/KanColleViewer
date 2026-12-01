@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Grabacr07.KanColleViewer.Composition;
 using Grabacr07.KanColleViewer.ViewModels.Settings;
-using MetroTrilithon.UI.Controls;
+using Kcv.Controls;
 
 namespace Grabacr07.KanColleViewer.Views.Settings
 {

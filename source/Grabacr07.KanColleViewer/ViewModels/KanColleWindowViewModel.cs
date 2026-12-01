@@ -12,7 +12,7 @@ using Grabacr07.KanColleViewer.Properties;
 using Grabacr07.KanColleViewer.ViewModels.Settings;
 using Grabacr07.KanColleViewer.Views;
 using Grabacr07.KanColleViewer.Views.Controls;
-using MetroTrilithon.UI.Controls;
+using Kcv.Controls;
 using MetroTrilithon.Mvvm;
 namespace Grabacr07.KanColleViewer.ViewModels
 {

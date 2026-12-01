@@ -21,7 +21,7 @@ using System.Windows.Markup;
 	ResourceDictionaryLocation.SourceAssembly)]
 
 // MetroTrilithon.UI.Controls を内製化 XAML 名前空間を再定義
-[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/controls", "MetroTrilithon.UI.Controls")]
+[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/controls", "Kcv.Controls")]
 
 // 内製コントロール (PromptTextBox, PromptComboBox, ExpanderButton, Int32Rule 等) を kcvc に登録
 [assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls", "Grabacr07.KanColleViewer.Views.Controls")]

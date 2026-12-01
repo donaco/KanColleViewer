@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace MetroTrilithon.UI.Converters
+namespace Kcv.Converters
 {
     // MetroTrilithon.Desktop Converters の内製化 (Phase 1)
 
