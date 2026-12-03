@@ -5,8 +5,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Grabacr07.KanColleViewer.Models.Settings;
-using MetroTrilithon.Lifetime;
-using MetroTrilithon.UI.Controls;
+using Kcv.Controls;
+using Kcv.Lifetime;
 
 namespace Grabacr07.KanColleViewer.Views
 {

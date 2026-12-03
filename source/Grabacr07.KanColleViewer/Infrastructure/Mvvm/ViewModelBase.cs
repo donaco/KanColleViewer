@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using MetroTrilithon.Lifetime;
-using MetroTrilithon.Mvvm;
+using Kcv.Lifetime;
+using Kcv.Mvvm;
 
 namespace Grabacr07.KanColleViewer.Infrastructure.Mvvm
 {

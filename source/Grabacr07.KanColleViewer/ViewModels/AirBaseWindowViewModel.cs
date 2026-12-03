@@ -2,7 +2,7 @@ using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleViewer.ViewModels.Contents.AirBases;
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;

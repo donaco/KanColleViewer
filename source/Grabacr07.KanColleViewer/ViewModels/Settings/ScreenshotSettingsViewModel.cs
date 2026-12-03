@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleViewer.Properties;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
 namespace Grabacr07.KanColleViewer.ViewModels.Settings

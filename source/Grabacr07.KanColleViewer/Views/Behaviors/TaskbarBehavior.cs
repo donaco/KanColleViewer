@@ -1,7 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Shell;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 using Microsoft.Xaml.Behaviors;
 
 namespace Grabacr07.KanColleViewer.Views.Behaviors

@@ -16,7 +16,7 @@ using Grabacr07.KanColleViewer.Services;
 using Grabacr07.KanColleViewer.ViewModels;
 using Grabacr07.KanColleViewer.Views;
 using Grabacr07.KanColleWrapper;
-using MetroTrilithon.Lifetime; // Phase 1: Infrastructure/Lifetime に内製化済み
+using Kcv.Lifetime;
 
 namespace Grabacr07.KanColleViewer
 {

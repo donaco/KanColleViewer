@@ -5,7 +5,7 @@ using System.Windows.Media;
 using System.Windows.Shell;
 using Microsoft.Xaml.Behaviors;
 
-namespace MetroTrilithon.UI.Interactivity
+namespace Kcv.Interactivity
 {
     // Livet.Messaging.InteractionMessage の内製代替
     public abstract class InteractionMessage : Freezable

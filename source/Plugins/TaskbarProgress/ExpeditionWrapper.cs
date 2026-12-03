@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Grabacr07.KanColleWrapper.Models;
-using MetroTrilithon.Lifetime;
-using MetroTrilithon.Mvvm;
+using Kcv.Taskbar.Lifetime;
+using Kcv.Taskbar.Mvvm;
 
 namespace Grabacr07.KanColleViewer.Plugins
 {

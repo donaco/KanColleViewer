@@ -5,9 +5,9 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Shell;
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
-using MetroTrilithon.Serialization;
+using Kcv.Settings;
 
-namespace MetroTrilithon.Mvvm
+namespace Kcv.Mvvm
 {
     /// <summary>
     /// ウィンドウにアタッチされる ViewModel の基底クラスです。

@@ -10,9 +10,9 @@ using System.Windows.Documents;
 using System.Windows.Markup;
 
 // MetroTrilithon.UI.Controls (CallMethodButton / SortButton / TabHeader / RichTextView / HyperlinkEx / RichText系)
-namespace MetroTrilithon.UI.Controls
+namespace Kcv.Controls
 {
-    // RichText 系（PluginViewModel / RichText.cs から MetroTrilithon.UI.Controls で参照される）
+    // RichText 系（PluginViewModel / RichText.cs から Kcv.Controls で参照される）
     public abstract class RichText
     {
         public string? Text { get; set; }

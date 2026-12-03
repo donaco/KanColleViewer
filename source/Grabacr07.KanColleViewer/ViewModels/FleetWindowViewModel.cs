@@ -2,7 +2,7 @@ using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleViewer.ViewModels.Contents.Fleets;
 using Grabacr07.KanColleWrapper;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 using System;
 using System.Collections.Generic;
 using System.Linq;

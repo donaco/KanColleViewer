@@ -11,7 +11,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Xaml;
 
-namespace MetroTrilithon.Serialization
+namespace Kcv.Settings
 {
     public interface ISerializationProvider
     {
@@ -176,9 +176,11 @@ namespace MetroTrilithon.Serialization
         private static T GetDefaultValue() => default!;
     }
 
+    [SettingsGroupName("MetroTrilithon.Serialization.ApplicationSettingsProvider")]
     public class ApplicationSettingsProvider : ApplicationSettingsBase, ISerializationProvider
     {
-        public static ISerializationProvider Default { get; } = new ApplicationSettingsProvider(typeof(ApplicationSettingsProvider).FullName + "." + nameof(Default));
+        // 既存の設定キーを維持します。
+        public static ISerializationProvider Default { get; } = new ApplicationSettingsProvider("MetroTrilithon.Serialization.ApplicationSettingsProvider.Default");
 
         public bool IsLoaded { get; private set; }
 

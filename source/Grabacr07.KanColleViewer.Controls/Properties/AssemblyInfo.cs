@@ -23,9 +23,9 @@ using System.Windows.Markup;
 [assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/kancolleviewer/converters", "Grabacr07.KanColleViewer.Converters")]
 [assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/kancolleviewer/interactivity", "Grabacr07.KanColleViewer.Interactivity")]
 // Phase 1: MetroTrilithon.UI.Controls を KanColleViewer.Controls に内製化
-[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/controls", "MetroTrilithon.UI.Controls")]
-[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/converters", "MetroTrilithon.UI.Converters")]
-[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/interactivity", "MetroTrilithon.UI.Interactivity")]
+[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/controls", "Kcv.Controls")]
+[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/converters", "Kcv.Converters")]
+[assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2015/personal/interactivity", "Kcv.Interactivity")]
 // Phase 4: MetroWindow / CaptionButton 等を内製化し metro: namespace に登録
 [assembly: XmlnsDefinition("http://schemes.grabacr.net/winfx/2014/controls", "Grabacr07.KanColleViewer.Controls.Metro")]
 

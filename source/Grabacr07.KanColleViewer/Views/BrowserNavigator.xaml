@@ -7,7 +7,7 @@
 			 xmlns:metro="http://schemes.grabacr.net/winfx/2014/controls"
 				 xmlns:controls="clr-namespace:Grabacr07.KanColleViewer.Views.Controls"
 				 xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
-			 xmlns:metro2="clr-namespace:MetroTrilithon.UI.Controls;assembly=KanColleViewer.Controls"
+			 xmlns:metro2="clr-namespace:Kcv.Controls;assembly=KanColleViewer.Controls"
 			 xmlns:root="clr-namespace:Grabacr07.KanColleViewer"
 			 xmlns:models="clr-namespace:Grabacr07.KanColleViewer.Models"
 			 xmlns:viewModels="clr-namespace:Grabacr07.KanColleViewer.ViewModels"

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reactive.Disposables;
 using System.Threading.Tasks;
 using Grabacr07.KanColleWrapper.Internal;
-using MetroTrilithon.Linq;
+using Kcv.Linq;
 
 namespace Grabacr07.KanColleWrapper.Models
 {

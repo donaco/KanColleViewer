@@ -11,7 +11,7 @@
 			 xmlns:converters="clr-namespace:Grabacr07.KanColleViewer.Views.Converters"
 			 xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
 			 xmlns:views="clr-namespace:Grabacr07.KanColleViewer.Views"
-			 xmlns:metro2="clr-namespace:MetroTrilithon.UI.Controls;assembly=KanColleViewer.Controls"
+			 xmlns:metro2="clr-namespace:Kcv.Controls;assembly=KanColleViewer.Controls"
 			 mc:Ignorable="d"
 			 d:DesignWidth="800"
 			 d:DesignHeight="400"

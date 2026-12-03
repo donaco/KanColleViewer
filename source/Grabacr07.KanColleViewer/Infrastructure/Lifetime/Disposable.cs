@@ -1,6 +1,6 @@
 using System;
 
-namespace MetroTrilithon.Lifetime
+namespace Kcv.Lifetime
 {
     // MetroTrilithon.Lifetime の内製化 (Phase 1)
     public static class Disposable

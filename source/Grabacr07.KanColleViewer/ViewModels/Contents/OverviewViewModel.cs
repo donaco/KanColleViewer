@@ -7,7 +7,7 @@ using Grabacr07.KanColleViewer.ViewModels.Catalogs;
 using Grabacr07.KanColleViewer.ViewModels.Contents.Launcher;
 using Grabacr07.KanColleViewer.ViewModels.Settings;
 using Grabacr07.KanColleViewer.Views.Catalogs;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 
 namespace Grabacr07.KanColleViewer.ViewModels.Contents
 {

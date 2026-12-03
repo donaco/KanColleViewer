@@ -3,7 +3,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
-namespace MetroTrilithon.Threading.Tasks
+namespace Kcv.Threading
 {
     public class TaskLog
     {

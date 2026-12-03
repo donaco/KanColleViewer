@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MetroTrilithon.Linq
+namespace Kcv.Linq
 {
     // MetroTrilithon.Linq の内製化 (Phase 1)
     public static class EnumerableEx

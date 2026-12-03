@@ -4,7 +4,7 @@ using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleViewer.ViewModels.Contents;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleViewer.Infrastructure.Lifetime;
-using MetroTrilithon.Mvvm;
+using Kcv.Mvvm;
 
 namespace Grabacr07.KanColleViewer.ViewModels
 {
