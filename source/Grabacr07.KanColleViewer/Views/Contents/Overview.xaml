@@ -15,7 +15,6 @@
 			 xmlns:controls="clr-namespace:Grabacr07.KanColleViewer.Views.Controls"
 			 xmlns:catalogs="clr-namespace:Grabacr07.KanColleViewer.Views.Catalogs"
 			 xmlns:models="clr-namespace:Grabacr07.KanColleViewer.Models"
-			 xmlns:wrapper="clr-namespace:Grabacr07.KanColleWrapper.Models;assembly=KanColleWrapper"
 			 xmlns:behaviors="clr-namespace:Grabacr07.KanColleViewer.Views.Behaviors"
 			 xmlns:settings="clr-namespace:Grabacr07.KanColleViewer.Models.Settings"
 			 mc:Ignorable="d"
@@ -501,13 +500,9 @@
 											<ColumnDefinition Width="*" />
 										</Grid.ColumnDefinitions>
 										<Rectangle x:Name="CategoryIndicator"
-												   Width="14"
+												   Width="10"
 												   Height="10"
-												   HorizontalAlignment="Right"
-												   VerticalAlignment="Center"
-												   Fill="Transparent"
-												   StrokeThickness="8"
-												   IsHitTestVisible="False" />
+												   VerticalAlignment="Center" />
 										<Rectangle Width="10"
 												   Height="10"
 												   HorizontalAlignment="Left"
@@ -523,24 +518,6 @@
 												   Margin="4,0,0,0" />
 									</Grid>
 									<DataTemplate.Triggers>
-										<DataTrigger Binding="{Binding Progress, Mode=OneWay}"
-													 Value="{x:Static wrapper:QuestProgress.Progress50}">
-											<Setter TargetName="CategoryIndicator"
-													Property="Stroke"
-													Value="#FF33cc33" />
-										</DataTrigger>
-										<DataTrigger Binding="{Binding Progress, Mode=OneWay}"
-													 Value="{x:Static wrapper:QuestProgress.Progress80}">
-											<Setter TargetName="CategoryIndicator"
-													Property="Stroke"
-													Value="#FF206040" />
-										</DataTrigger>
-										<DataTrigger Binding="{Binding State, Mode=OneWay}"
-													 Value="{x:Static wrapper:QuestState.Accomplished}">
-											<Setter TargetName="CategoryIndicator"
-													Property="Stroke"
-													Value="#FF3399cc" />
-										</DataTrigger>
 										<DataTrigger Binding="{Binding IsUntaken}"
 													 Value="True">
 											<Setter TargetName="Title"
