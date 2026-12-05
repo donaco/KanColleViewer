@@ -245,6 +245,8 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		/// </summary>
 		public void ShowAirBaseWindow()
 		{
+			Grabacr07.KanColleViewer.ViewModels.AirBaseWindowViewModel? vm = null;
+			Grabacr07.KanColleViewer.Views.AirBaseWindow? window = null;
 			try
 			{
 				// 既存のウィンドウがあり、閉じられていない場合はアクティブにする
@@ -259,18 +261,36 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 				}
 
 				// 新しいウィンドウを作成
-				var vm = new Grabacr07.KanColleViewer.ViewModels.AirBaseWindowViewModel(this);
-				var window = new Grabacr07.KanColleViewer.Views.AirBaseWindow { DataContext = vm };
+				vm = new Grabacr07.KanColleViewer.ViewModels.AirBaseWindowViewModel(this);
+				window = new Grabacr07.KanColleViewer.Views.AirBaseWindow();
+				window.DataContext = vm;
 
 				// ウィンドウが閉じられたらインスタンスをクリア
-				window.Closed += (s, e) => airBaseWindowInstance = null;
+				window.Closed += (s, e) =>
+				{
+					if (ReferenceEquals(airBaseWindowInstance, s)) airBaseWindowInstance = null;
+				};
 
 				airBaseWindowInstance = window;
 				window.Show();
 			}
 			catch (Exception ex)
 			{
+				if (window != null)
+				{
+					try
+					{
+						window.Close();
+					}
+					catch (Exception closeEx)
+					{
+						System.Diagnostics.Debug.WriteLine($"Error closing AirBaseWindow after display failure: {closeEx}");
+					}
+				}
+				if (ReferenceEquals(airBaseWindowInstance, window)) airBaseWindowInstance = null;
+				vm?.Dispose();
 				System.Diagnostics.Debug.WriteLine($"Error in ShowAirBaseWindow: {ex}");
+				Grabacr07.KanColleViewer.Models.StatusService.Current.Notify("基地詳細ウィンドウを表示できませんでした: " + ex.Message);
 			}
 		}
 

@@ -1,10 +1,12 @@
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleViewer.ViewModels.Contents.AirBases;
+using Grabacr07.KanColleViewer.Infrastructure.Lifetime;
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
 using Kcv.Mvvm;
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows.Input;
 
@@ -108,7 +110,7 @@ namespace Grabacr07.KanColleViewer.ViewModels
 
 			// SourceのプロパティChangedをサブスクライブ
 			// AirBases の更新のみ監視し、SelectedAirBase は連動させない
-			this.source.PropertyChanged += (sender, e) =>
+			PropertyChangedEventHandler handler = (sender, e) =>
 			{
 				if (e.PropertyName == nameof(AirBasesViewModel.AirBases))
 				{
@@ -136,6 +138,8 @@ namespace Grabacr07.KanColleViewer.ViewModels
 				}
 				// SelectedAirBase の変更は監視しない（連動させない）
 			};
+			this.source.PropertyChanged += handler;
+			this.CompositeDisposable.Add(new DelegateDisposable(() => this.source.PropertyChanged -= handler));
 		}
 
 		/// <summary>
