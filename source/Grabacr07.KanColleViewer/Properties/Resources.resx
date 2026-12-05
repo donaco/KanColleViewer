@@ -603,7 +603,7 @@
     <value>Ver5.0.0以降で正常に利用できることを確認してから削除してください。
 
 次回起動時に、以下のフォルダーとその中の全てのデータを削除します。
-旧Verのログイン情報や設定が可能性があります。旧Verのアプリは終了してください。
+旧Verのログイン情報や設定が失われる可能性があります。削除後は元に戻せません。旧Verのアプリは終了してください。
 WebView2 フォルダーと親フォルダーは削除しません。
 
 ［削除する］は次回起動時の削除を予約します。その場では削除しません。再起動前にチェックを外すと取り消せます。</value>
@@ -616,6 +616,9 @@ WebView2 フォルダーと親フォルダーは削除しません。
   </data>
   <data name="Ui_Browser_LegacyData_WebView2Missing" xml:space="preserve">
     <value>起動時に WebView2 フォルダーが存在しなかったか、現在存在しないため、旧版のデータは削除しません。</value>
+  </data>
+  <data name="Ui_Browser_LegacyData_MapHpSettingsMissing" xml:space="preserve">
+    <value>MapHPViewer の新しい設定ファイルがないため、旧設定を削除できません。移行結果を確認してください。</value>
   </data>
   <data name="Ui_Browser_LegacyData_DeleteFailed" xml:space="preserve">
     <value>旧Verのデータを削除できませんでした。削除予約を解除しました。自動再試行はしません。

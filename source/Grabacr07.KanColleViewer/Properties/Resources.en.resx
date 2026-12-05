@@ -602,7 +602,7 @@
   <data name="Ui_Browser_LegacyData_Warning" xml:space="preserve">
     <value>Before deleting the old data, confirm that version 5.0.0 or later works correctly.
 
-The Chromium folder below and all its contents will be deleted on the next startup. Login information and settings from the old version may be lost. This cannot be undone. Close the old version of the application.
+The folders below and all their contents will be deleted on the next startup. Login information and settings from the old version may be lost. This cannot be undone. Close the old version of the application.
 The WebView2 folder and the parent folder will not be deleted.
 
 [Delete] schedules deletion for the next startup; nothing is deleted immediately. Uncheck before restarting to cancel.</value>
@@ -615,6 +615,9 @@ The WebView2 folder and the parent folder will not be deleted.
   </data>
   <data name="Ui_Browser_LegacyData_WebView2Missing" xml:space="preserve">
     <value>The WebView2 folder did not exist at startup or no longer exists. Old version data will not be deleted.</value>
+  </data>
+  <data name="Ui_Browser_LegacyData_MapHpSettingsMissing" xml:space="preserve">
+    <value>The new MapHPViewer settings file is missing, so the old settings cannot be deleted. Check the migration result.</value>
   </data>
   <data name="Ui_Browser_LegacyData_DeleteFailed" xml:space="preserve">
     <value>Could not delete old version data. The scheduled deletion has been canceled and will not be retried automatically.

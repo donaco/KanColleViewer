@@ -22,6 +22,17 @@ namespace Grabacr07.KanColleViewer.Models
 			Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
 			"terry_u16");
 
+		public string LegacyMapHpDataFolder { get; } = Path.Combine(
+			Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+			"cat-ears.net");
+
+		private string LegacyMapHpSettingsFile =>
+			Path.Combine(this.LegacyMapHpDataFolder, "MapHPViewer", "Settings.xaml");
+
+		private string MapHpSettingsFile => Path.Combine(
+			Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+			ProductInfo.Company, ProductInfo.Product, "Plugins", "MapHPViewer", "Settings.xaml");
+
 		private bool webView2ExistedOnStartup;
 		private bool deleteOnStartup;
 		private bool isDeletionAvailable;
@@ -40,9 +51,28 @@ namespace Grabacr07.KanColleViewer.Models
 			Providers.LegacyRoamingCompanyDirectoryPath,
 			this.LegacyPluginDataFolder,
 			Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "terry_u16"),
+			this.LegacyMapHpDataFolder,
 		};
 
 		private bool HasLegacyData => this.DeletionTargets.Any(Directory.Exists);
+
+		private static bool SettingsFileExists(string path)
+		{
+			try
+			{
+				if ((File.GetAttributes(path) & FileAttributes.Directory) != 0)
+					throw new IOException($"設定ファイルの場所がフォルダーです: {path}");
+				return true;
+			}
+			catch (FileNotFoundException)
+			{
+				return false;
+			}
+			catch (DirectoryNotFoundException)
+			{
+				return false;
+			}
+		}
 
 		internal void Prepare()
 		{
@@ -65,8 +95,13 @@ namespace Grabacr07.KanColleViewer.Models
 				{
 					throw new IOException(ResourceService.Current["Ui_Browser_LegacyData_WebView2Missing"]);
 				}
+				var mapHpSettingsMissingMessage = ResourceService.Current["Ui_Browser_LegacyData_MapHpSettingsMissing"];
 				await Task.Run(() =>
 				{
+					deletionPath = this.LegacyMapHpSettingsFile;
+					if (SettingsFileExists(this.LegacyMapHpSettingsFile) && !SettingsFileExists(this.MapHpSettingsFile))
+						throw new IOException(mapHpSettingsMissingMessage);
+
 					foreach (var path in this.DeletionTargets)
 					{
 						deletionPath = path;

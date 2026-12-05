@@ -602,7 +602,7 @@
   <data name="Ui_Browser_LegacyData_Warning" xml:space="preserve">
     <value>请确认 Ver5.0.0 及以上版本可以正常使用后，再删除旧版数据。
 
-下次启动时，将删除以下 Chromium 文件夹及其全部内容。旧版的登录信息和设置可能会丢失。删除后无法恢复。请退出旧版应用程序。
+下次启动时，将删除以下文件夹及其全部内容。旧版的登录信息和设置可能会丢失。删除后无法恢复。请退出旧版应用程序。
 不会删除 WebView2 文件夹和父文件夹。
 
 ［删除］仅预约在下次启动时删除，不会立即删除。重启前取消勾选即可取消预约。</value>
@@ -615,6 +615,9 @@
   </data>
   <data name="Ui_Browser_LegacyData_WebView2Missing" xml:space="preserve">
     <value>启动时 WebView2 文件夹不存在，或目前已不存在，因此不会删除旧版数据。</value>
+  </data>
+  <data name="Ui_Browser_LegacyData_MapHpSettingsMissing" xml:space="preserve">
+    <value>新的 MapHPViewer 设置文件不存在，无法删除旧设置。请检查迁移结果。</value>
   </data>
   <data name="Ui_Browser_LegacyData_DeleteFailed" xml:space="preserve">
     <value>无法删除旧版数据。已取消删除预约，不会自动重试。

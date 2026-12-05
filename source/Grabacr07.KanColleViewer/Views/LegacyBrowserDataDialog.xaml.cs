@@ -31,6 +31,12 @@ namespace Grabacr07.KanColleViewer.Views
 			this.OpenFolder(LegacyBrowserData.Current.LegacyPluginDataFolder);
 		}
 
+		private void HandleOpenLegacyMapHpDataFolderClick(object sender, RoutedEventArgs e)
+		{
+			e.Handled = true;
+			this.OpenFolder(LegacyBrowserData.Current.LegacyMapHpDataFolder);
+		}
+
 		private void OpenFolder(string path)
 		{
 			try
