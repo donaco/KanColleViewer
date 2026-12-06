@@ -256,7 +256,7 @@ namespace Grabacr07.KanColleViewer.Services
 
 		private static string DataDirectoryPath => Path.Combine(
 			Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-			"grabacr.net", "KanColleViewer", "Plugins", "MaterialChartPlugin");
+			"grabacr.net", "KanColleViewer");
 
 		private static string FilePath(string id) => Path.Combine(DataDirectoryPath, $"senka-{id}.json");
 
