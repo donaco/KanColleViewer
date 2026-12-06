@@ -77,7 +77,7 @@
 								<Run Text=":" />
 							</TextBlock>
 							<TextBlock Grid.Column="1"
-									   Text="{Binding Value, Mode=OneWay}"
+									   Text="{Binding ValueText, Mode=OneWay}"
 									   Style="{DynamicResource EmphaticTextStyleKey}"
 									   HorizontalAlignment="Right"
 									   VerticalAlignment="Bottom"/>

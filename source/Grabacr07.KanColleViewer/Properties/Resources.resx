@@ -228,6 +228,9 @@
   <data name="Materials_ImprovementMaterials" xml:space="preserve">
     <value>改修資材</value>
   </data>
+  <data name="Materials_Senka" xml:space="preserve">
+    <value>戦果</value>
+  </data>
   <data name="Materials_RemodelingBlueprint" xml:space="preserve"><value>改装設計図</value></data>
   <data name="Materials_ActionReport" xml:space="preserve"><value>戦闘詳報</value></data>
   <data name="Materials_ArsenalResources" xml:space="preserve"><value>工廠資源</value></data>

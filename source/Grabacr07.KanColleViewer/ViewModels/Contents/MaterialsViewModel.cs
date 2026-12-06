@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Grabacr07.KanColleViewer.Infrastructure.Lifetime;
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
+using Grabacr07.KanColleViewer.Services;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
 using Kcv.Mvvm;
@@ -99,6 +100,8 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 				improvement,
 			};
 
+			var senka = new MaterialViewModel("Senka", "Materials_Senka", isSenka: true).AddTo(this);
+			var senkaProvider = SenkaService.Current;
 			var itemyard = KanColleClient.Current.Homeport.Itemyard;
 			var baseMaterialCount = this.Values.Count;
 			var useItems = new[]
@@ -140,6 +143,12 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 			}
 
 			UpdateUseItems();
+			this.Values.Add(senka);
+			void UpdateSenka() => this.InvokeOnUIDispatcher(() => senka.SenkaValue = senkaProvider.CurrentSenka);
+			EventHandler senkaChangedHandler = (_, _) => UpdateSenka();
+			senkaProvider.SenkaChanged += senkaChangedHandler;
+			this.CompositeDisposable.Add(new DelegateDisposable(() => senkaProvider.SenkaChanged -= senkaChangedHandler));
+			UpdateSenka();
 			this._SelectedItem1 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial1) ?? repair;
 			this._SelectedItem2 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial2) ?? build;
 
@@ -162,10 +171,28 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 		public class MaterialViewModel : ViewModelBase
 		{
 			private readonly string resourceKey;
+			private readonly bool isSenka;
+			private long? _SenkaValue;
 
 			public string Key { get; }
 
 			public string Display => ResourceService.Current[this.resourceKey];
+
+			public string ValueText => this.isSenka
+				? this.SenkaValue?.ToString("N0") ?? "—"
+				: this.Value.ToString();
+
+			public long? SenkaValue
+			{
+				get => _SenkaValue;
+				set
+				{
+					if (_SenkaValue == value) return;
+					_SenkaValue = value;
+					this.RaisePropertyChanged();
+					this.RaisePropertyChanged(nameof(this.ValueText));
+				}
+			}
 
 			#region Value 変更通知プロパティ
 
@@ -180,20 +207,26 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 					{
 						this._Value = value;
 						this.RaisePropertyChanged();
+						this.RaisePropertyChanged(nameof(this.ValueText));
 					}
 				}
 			}
 
 			#endregion
 
-			public MaterialViewModel(string key, string resourceKey)
+			public MaterialViewModel(string key, string resourceKey, bool isSenka = false)
 			{
 				this.Key = key;
 				this.resourceKey = resourceKey;
+				this.isSenka = isSenka;
 
 				System.ComponentModel.PropertyChangedEventHandler cultureChangedHandler = (s, e) =>
 				{
-					if (e.PropertyName == nameof(ResourceService.Resources)) this.RaisePropertyChanged(nameof(this.Display));
+					if (e.PropertyName == nameof(ResourceService.Resources))
+					{
+						this.RaisePropertyChanged(nameof(this.Display));
+						this.RaisePropertyChanged(nameof(this.ValueText));
+					}
 				};
 				ResourceService.Current.PropertyChanged += cultureChangedHandler;
 				this.CompositeDisposable.Add(new DelegateDisposable(() => ResourceService.Current.PropertyChanged -= cultureChangedHandler));

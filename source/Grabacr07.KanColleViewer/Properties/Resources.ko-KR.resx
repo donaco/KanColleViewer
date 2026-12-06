@@ -228,6 +228,9 @@
   <data name="Materials_ImprovementMaterials" xml:space="preserve">
     <value>개수자재</value>
   </data>
+  <data name="Materials_Senka" xml:space="preserve">
+    <value>전과</value>
+  </data>
   <data name="Materials_RemodelingBlueprint" xml:space="preserve"><value>개장설계도</value></data>
   <data name="Materials_ActionReport" xml:space="preserve"><value>전투상보</value></data>
   <data name="Materials_ArsenalResources" xml:space="preserve"><value>공창자원</value></data>

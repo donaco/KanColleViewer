@@ -1,0 +1,23 @@
+using System;
+using System.Collections.Generic;
+
+namespace Grabacr07.KanColleViewer.Composition;
+
+/// <summary>
+/// 推定戦果を KanColleViewer の画面へ公開するプラグイン機能です。
+/// </summary>
+[PluginFeature]
+public interface ISenkaProvider
+{
+	/// <summary>現在の推定戦果を整数で取得します。未記録の場合は null です。</summary>
+	long? CurrentSenka { get; }
+
+	/// <summary>指定期間の推定戦果の時系列を取得します。</summary>
+	IReadOnlyList<SenkaDataPoint> GetSenkaSeries(DateTimeOffset now, TimeSpan period);
+
+	/// <summary>推定戦果が更新されたときに発生します。</summary>
+	event EventHandler? SenkaChanged;
+}
+
+/// <summary>推定戦果のグラフ表示点です。</summary>
+public sealed record SenkaDataPoint(DateTime Time, double Value);
