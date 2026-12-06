@@ -167,6 +167,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Catalogs
 						selector.SafeUpdate(!previous.IsAscending);
 					}
 
+					selector.SelectableColumns = sortables.ToArray();
 					selector.SafeUpdate(selectedColumn != null && sortables.Contains(selectedColumn) ? selectedColumn : sortables.FirstOrDefault() ?? ShipCatalogSortWorker.NoneColumn);
 				}
 				else
