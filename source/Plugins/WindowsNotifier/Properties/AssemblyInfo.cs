@@ -14,5 +14,13 @@ using System.Runtime.Versioning;
 [assembly: ComVisible(false)]
 [assembly: Guid("16253877-0DA9-4BB1-97A0-2115110DD8E8")]
 
-[assembly: AssemblyVersion("2.5.0")]
-[assembly: AssemblyFileVersion("2.5.0")]
+[assembly: AssemblyVersion(Grabacr07.KanColleViewer.Plugins.PluginVersion.Value)]
+[assembly: AssemblyFileVersion(Grabacr07.KanColleViewer.Plugins.PluginVersion.Value)]
+
+namespace Grabacr07.KanColleViewer.Plugins
+{
+	internal static class PluginVersion
+	{
+		public const string Value = "2.5.0";
+	}
+}

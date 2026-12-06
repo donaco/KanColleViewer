@@ -15,5 +15,13 @@ using System.Windows;
 	ResourceDictionaryLocation.None,
 	ResourceDictionaryLocation.SourceAssembly)]
 
-[assembly: AssemblyVersion("2.5.0")]
-[assembly: AssemblyFileVersion("2.5.0")]
+[assembly: AssemblyVersion(Grabacr07.KanColleViewer.Plugins.PluginVersion.Value)]
+[assembly: AssemblyFileVersion(Grabacr07.KanColleViewer.Plugins.PluginVersion.Value)]
+
+namespace Grabacr07.KanColleViewer.Plugins
+{
+	internal static class PluginVersion
+	{
+		public const string Value = "2.5.0";
+	}
+}

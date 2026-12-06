@@ -15,4 +15,12 @@ using System.Windows;
 	ResourceDictionaryLocation.None,
 	ResourceDictionaryLocation.SourceAssembly)]
 
-[assembly: AssemblyVersion("2.5.0")]
+[assembly: AssemblyVersion(Counter.PluginVersion.Value)]
+
+namespace Counter
+{
+	internal static class PluginVersion
+	{
+		public const string Value = "2.5.0";
+	}
+}
