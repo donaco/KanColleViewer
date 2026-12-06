@@ -2,6 +2,8 @@
 #* text eol=crlf
 
 # Custom for Visual Studio
+source/Grabacr07.KanColleViewer/Properties/Resources.ko-KR.resx text eol=lf
+source/Grabacr07.KanColleViewer/Properties/Resources.zh-CN.resx text eol=lf
 *.cs     diff=csharp
 *.sln    merge=union
 *.csproj merge=union
