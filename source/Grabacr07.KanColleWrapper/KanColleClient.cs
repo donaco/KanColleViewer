@@ -410,6 +410,19 @@ namespace Grabacr07.KanColleWrapper
 					// JSON としてパース不能・想定外構造のレスポンスは無視してスキップ
 				}
 
+				var path = new Uri(url).AbsolutePath;
+				if (path == "/kcsapi/api_req_sortie/battleresult"
+					|| path == "/kcsapi/api_req_combined_battle/battleresult"
+					|| path == "/kcsapi/api_req_battle_midnight/battleresult"
+					|| path == "/kcsapi/api_req_quest/clearitemget")
+				{
+					try
+					{
+						this.Proxy.PublishSession(path, normalized);
+					}
+					catch (Exception ex) { LogError("ProcessCaptured/PublishSession", ex); }
+				}
+
 				// （ProcessCaptured 内のハンドラ呼び出し群を以下に置換）
 				// map/start を先に判定し、出撃フラグや該当艦隊の状態を反映します。
 				if (TryHandleMapStart(url, normalizedRequestBody, normalized)) return;
