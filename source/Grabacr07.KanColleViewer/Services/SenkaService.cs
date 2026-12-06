@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Text.Json;
+using System.Windows;
 using Grabacr07.KanColleViewer.Composition;
 using Grabacr07.KanColleWrapper;
 using Newtonsoft.Json.Linq;
@@ -25,6 +26,7 @@ namespace Grabacr07.KanColleViewer.Services
 		private long pendingBattleExperience;
 		private bool failed;
 		private bool warnedBeforePort;
+		private bool warnedInvalidApi;
 
 		public event EventHandler? SenkaChanged;
 
@@ -67,6 +69,11 @@ namespace Grabacr07.KanColleViewer.Services
 		private void HandleSession(ApiSession session)
 		{
 			var changed = false;
+			var notifyBeforePort = false;
+			lock (gate)
+			{
+				if (failed) return;
+			}
 			try
 			{
 				var root = JObject.Parse(session.Response.Body);
@@ -84,8 +91,7 @@ namespace Grabacr07.KanColleViewer.Services
 						if (string.IsNullOrEmpty(id) || id.Any(c => c < '0' || c > '9'))
 							throw new InvalidDataException("提督 ID が不正です。");
 						var experience = ReadNonNegativeInt(basic["api_experience"], "api_experience");
-						if (memberId != id) Load(id);
-						if (failed) return;
+						if (memberId != id) RunHistoryOperation(() => Load(id), "読み込み");
 
 						if (lastAdmiralExperience.HasValue)
 						{
@@ -98,7 +104,7 @@ namespace Grabacr07.KanColleViewer.Services
 
 						lastAdmiralExperience = experience;
 						pendingBattleExperience = 0;
-						Save();
+						RunHistoryOperation(Save, "保存");
 						changed = true;
 					}
 					else
@@ -108,8 +114,7 @@ namespace Grabacr07.KanColleViewer.Services
 							if (!warnedBeforePort)
 							{
 								warnedBeforePort = true;
-								Trace.WriteLine("Senka: Skipping events received before the first port response.");
-								AppNotificationService.Show("戦果の記録について", "提督情報を取得する前の戦果は記録できません。母港を表示してください。", () => { }, ex => Trace.WriteLine(ex));
+								notifyBeforePort = true;
 							}
 							return;
 						}
@@ -153,23 +158,85 @@ namespace Grabacr07.KanColleViewer.Services
 								}
 							}
 						}
-						if (changed) Save();
+						if (changed) RunHistoryOperation(Save, "保存");
 					}
 				}
 			}
-			catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException
-				|| ex is JsonException || ex is Newtonsoft.Json.JsonException || ex is FormatException
-				|| ex is InvalidOperationException || ex is OverflowException || ex is ArgumentException)
+			catch (SenkaHistoryException ex)
 			{
-				lock (gate) failed = true;
-				Trace.WriteLine($"Senka: Tracking stopped to protect the history file. {ex}");
-				AppNotificationService.Show("戦果の記録を停止しました", $"戦果履歴の読み込み・保存または API の解析に失敗しました。元のファイルは保持します。\n{ex.Message}", () => { }, notifyException => Trace.WriteLine(notifyException));
+				Trace.WriteLine($"Senka: Tracking stopped due to a history error. {ex}");
+				ShowErrorDialog("戦果の記録を停止しました", $"戦果履歴の{ex.Operation}に失敗したため、記録を停止しました。\nアプリを再起動してください。\n\n{ex.InnerException?.Message}");
 				changed = true;
+			}
+			catch (Exception ex) when (ex is InvalidDataException || ex is Newtonsoft.Json.JsonException
+				|| ex is FormatException || ex is InvalidOperationException || ex is OverflowException || ex is ArgumentException)
+			{
+				var notify = false;
+				lock (gate)
+				{
+					if (!failed && !warnedInvalidApi)
+					{
+						warnedInvalidApi = true;
+						notify = true;
+					}
+				}
+				Trace.WriteLine($"Senka: Skipping invalid API response ({session.Request.PathAndQuery}). {ex}");
+				if (notify)
+					ShowErrorDialog("戦果の記録について", $"API の解析に失敗したため、一部の戦果を記録できませんでした。記録は続行しますが、表示値に不足が生じる可能性があります。\n\n対象: {session.Request.PathAndQuery}\n理由: {ex.Message}");
+			}
+			finally
+			{
+				if (notifyBeforePort)
+				{
+					Trace.WriteLine("Senka: Skipping events received before the first port response.");
+					AppNotificationService.Show("戦果の記録について", "提督情報を取得する前の戦果は記録できません。母港を表示してください。", () => { }, ex => Trace.WriteLine(ex));
+				}
 			}
 			if (changed) SenkaChanged?.Invoke(this, EventArgs.Empty);
 		}
 
-		private static int ReadNonNegativeInt(JToken token, string name)
+		private void RunHistoryOperation(Action operation, string description)
+		{
+			try
+			{
+				operation();
+			}
+			catch (Exception ex) when (ex is IOException || ex is InvalidDataException || ex is UnauthorizedAccessException
+				|| ex is JsonException || ex is InvalidOperationException || ex is ArgumentException
+				|| ex is FormatException || ex is OverflowException || ex is NotSupportedException
+				|| ex is System.Security.SecurityException)
+			{
+				failed = true;
+				throw new SenkaHistoryException(description, ex);
+			}
+		}
+
+		private static void ShowErrorDialog(string title, string message)
+		{
+			Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+			{
+				var application = Application.Current;
+				var owner = application.Windows.OfType<Window>().FirstOrDefault(window => window.IsActive)
+					?? (application.MainWindow?.IsVisible == true ? application.MainWindow : null);
+				if (owner != null)
+					MessageBox.Show(owner, message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
+				else
+					MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
+			}));
+		}
+
+		private sealed class SenkaHistoryException : Exception
+		{
+			public string Operation { get; }
+
+			public SenkaHistoryException(string operation, Exception innerException)
+				: base($"戦果履歴の{operation}に失敗しました。", innerException)
+			{
+				Operation = operation;
+			}
+		}
+
+		private static int ReadNonNegativeInt(JToken? token, string name)
 		{
 			if (token == null || token.Type != JTokenType.Integer)
 				throw new InvalidDataException($"{name} が不正です。");
