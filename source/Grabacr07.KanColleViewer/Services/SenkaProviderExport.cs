@@ -19,5 +19,7 @@ namespace Grabacr07.KanColleViewer.Services
 
 		public IReadOnlyList<SenkaDataPoint> GetSenkaSeries(DateTimeOffset now, TimeSpan period)
 			=> SenkaService.Current.GetSenkaSeries(now, period);
+
+		public bool SetCurrentSenka(int value) => SenkaService.Current.SetCurrentSenka(value);
 	}
 }

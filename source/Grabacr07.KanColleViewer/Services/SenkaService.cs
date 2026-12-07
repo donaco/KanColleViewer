@@ -66,6 +66,44 @@ namespace Grabacr07.KanColleViewer.Services
 			}
 		}
 
+		public bool SetCurrentSenka(int value)
+		{
+			if (value < 0 || value > 9999) throw new ArgumentOutOfRangeException(nameof(value));
+
+			string? unavailableMessage = null;
+			try
+			{
+				lock (gate)
+				{
+					if (failed)
+						unavailableMessage = "戦果の記録が停止しているため、修正できません。アプリを再起動してください。";
+					else if (memberId == null)
+						unavailableMessage = "提督情報を取得していないため、修正できません。母港を表示してください。";
+					else
+					{
+						events.Add(new SenkaEvent { Time = DateTimeOffset.UtcNow, Kind = SenkaEventKind.ManualCorrection, Value = value });
+						RunHistoryOperation(Save, "保存");
+					}
+				}
+			}
+			catch (SenkaHistoryException ex)
+			{
+				Trace.WriteLine($"Senka: Tracking stopped due to a history error. {ex}");
+				ShowErrorDialog("戦果の記録を停止しました", $"戦果履歴の{ex.Operation}に失敗したため、記録を停止しました。\nアプリを再起動してください。\n\n{ex.InnerException?.Message}");
+				SenkaChanged?.Invoke(this, EventArgs.Empty);
+				return false;
+			}
+
+			if (unavailableMessage != null)
+			{
+				ShowErrorDialog("戦果を修正できません", unavailableMessage);
+				return false;
+			}
+
+			SenkaChanged?.Invoke(this, EventArgs.Empty);
+			return true;
+		}
+
 		private void HandleSession(ApiSession session)
 		{
 			var changed = false;
@@ -308,7 +346,7 @@ namespace Grabacr07.KanColleViewer.Services
 			return japanTime >= month.AddMonths(1).AddDays(-1).AddHours(cutoffHour) ? month.AddMonths(1) : month;
 		}
 
-		public enum SenkaEventKind { BattleExperience, ExtraOperation, Special, OtherExperience }
+		public enum SenkaEventKind { BattleExperience, ExtraOperation, Special, OtherExperience, ManualCorrection }
 
 		public sealed class SenkaEvent
 		{
@@ -343,8 +381,13 @@ namespace Grabacr07.KanColleViewer.Services
 				var points = new List<SenkaDataPoint>();
 				var month = OperationMonth(ToJapanTime(entries[0].Time), 22);
 				double carry = 0;
+				double? correctedValue = null;
+				double normalAtCorrection = 0;
+				long specialAtCorrection = 0;
 
-				double Current() => carry + normal.GetValueOrDefault(month) + special.GetValueOrDefault(month);
+				double Current() => correctedValue.HasValue
+					? correctedValue.Value + (normal.GetValueOrDefault(month) - normalAtCorrection) + (special.GetValueOrDefault(month) - specialAtCorrection)
+					: carry + normal.GetValueOrDefault(month) + special.GetValueOrDefault(month);
 				void AddPoint(DateTimeOffset time, double value) => points.Add(new SenkaDataPoint(time.LocalDateTime, value));
 				DateTimeOffset Cutoff(DateTime operationMonth) => new(operationMonth.AddMonths(1).AddDays(-1).AddHours(22), TimeSpan.FromHours(9));
 				void Advance(DateTimeOffset until)
@@ -356,6 +399,7 @@ namespace Grabacr07.KanColleViewer.Services
 						var previous = month;
 						month = month.AddMonths(1);
 						carry = month.Month == 1 ? 0 : experience.GetValueOrDefault(month.Year) / 50000.0 + special.GetValueOrDefault(previous) / 35.0;
+						correctedValue = null;
 						AddPoint(cutoff, Current());
 					}
 				}
@@ -381,6 +425,11 @@ namespace Grabacr07.KanColleViewer.Services
 							break;
 						case SenkaEventKind.OtherExperience:
 							experience[local.Year] = experience.GetValueOrDefault(local.Year) + entry.Value;
+							break;
+						case SenkaEventKind.ManualCorrection:
+							correctedValue = entry.Value;
+							normalAtCorrection = normal.GetValueOrDefault(month);
+							specialAtCorrection = special.GetValueOrDefault(month);
 							break;
 						default:
 							throw new ArgumentOutOfRangeException(nameof(entry.Kind));

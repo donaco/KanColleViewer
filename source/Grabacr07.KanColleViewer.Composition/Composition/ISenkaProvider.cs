@@ -15,6 +15,9 @@ public interface ISenkaProvider
 	/// <summary>指定期間の推定戦果の時系列を取得します。</summary>
 	IReadOnlyList<SenkaDataPoint> GetSenkaSeries(DateTimeOffset now, TimeSpan period);
 
+	/// <summary>現在の推定戦果を 0～9999 の整数に修正します。保存できなかった場合は false です。</summary>
+	bool SetCurrentSenka(int value);
+
 	/// <summary>推定戦果が更新されたときに発生します。</summary>
 	event EventHandler? SenkaChanged;
 }
