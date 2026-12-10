@@ -159,7 +159,9 @@
 						   Margin="8,0,0,0"
 						   FontSize="12"
 						   Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BooleanToVisibilityConverter}}">
-					<metro2:HyperlinkEx Uri="{Binding UpdateUri}">
+					<metro2:HyperlinkEx Uri="{Binding UpdateUri}"
+									   FontSize="16"
+									   Foreground="#FF3399">
 						<Run Text="{Binding UpdateStatusText, Mode=OneWay}" />
 					</metro2:HyperlinkEx>
 				</TextBlock>

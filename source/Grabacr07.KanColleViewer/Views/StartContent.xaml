@@ -284,9 +284,11 @@
 											   Visibility="{Binding IsUpdateAvailable, Converter={StaticResource UniversalBooleanToVisibilityConverter}, ConverterParameter='Collapsed:Visible'}" />
 									<!-- 更新あり (クリックでリリースページへ) -->
 									<TextBlock VerticalAlignment="Center"
-											   Margin="8,0,0,0"
-											   Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BooleanToVisibilityConverter}}">
-										<metro2:HyperlinkEx Uri="{Binding UpdateUri}">
+										   Margin="8,0,0,0"
+										   Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BooleanToVisibilityConverter}}">
+										<metro2:HyperlinkEx Uri="{Binding UpdateUri}"
+													   FontSize="16"
+													   Foreground="#FF3399">
 											<Run Text="{Binding UpdateStatusText, Mode=OneWay}" />
 										</metro2:HyperlinkEx>
 									</TextBlock>

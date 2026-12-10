@@ -475,11 +475,29 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   戦闘詳報 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_ActionReport {
+            get {
+                return ResourceManager.GetString("Materials_ActionReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   弾薬 に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Materials_Ammunition {
             get {
                 return ResourceManager.GetString("Materials_Ammunition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   工廠資源 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_ArsenalResources {
+            get {
+                return ResourceManager.GetString("Materials_ArsenalResources", resourceCulture);
             }
         }
         
@@ -511,6 +529,15 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   菱餅 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_HishiMochi {
+            get {
+                return ResourceManager.GetString("Materials_HishiMochi", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   改修資材 に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Materials_ImprovementMaterials {
@@ -538,11 +565,119 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   新型航空兵装資材 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_NewAerialArmamentMaterial {
+            get {
+                return ResourceManager.GetString("Materials_NewAerialArmamentMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   新型航空機設計図 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_NewAircraftBlueprint {
+            get {
+                return ResourceManager.GetString("Materials_NewAircraftBlueprint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   新型兵装資材 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_NewArmamentMaterial {
+            get {
+                return ResourceManager.GetString("Materials_NewArmamentMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   新型砲熕兵装資材 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_NewGunArmamentMaterial {
+            get {
+                return ResourceManager.GetString("Materials_NewGunArmamentMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   新型噴進装備開発資材 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_NewRocketDevelopmentMaterial {
+            get {
+                return ResourceManager.GetString("Materials_NewRocketDevelopmentMaterial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   海外艦最新技術 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_OverseasShipTechnology {
+            get {
+                return ResourceManager.GetString("Materials_OverseasShipTechnology", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   南瓜 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_Pumpkin {
+            get {
+                return ResourceManager.GetString("Materials_Pumpkin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   改装設計図 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_RemodelingBlueprint {
+            get {
+                return ResourceManager.GetString("Materials_RemodelingBlueprint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   秋刀魚 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_Saury {
+            get {
+                return ResourceManager.GetString("Materials_Saury", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   戦果 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_Senka {
+            get {
+                return ResourceManager.GetString("Materials_Senka", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   節分の豆 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_SetsubunBeans {
+            get {
+                return ResourceManager.GetString("Materials_SetsubunBeans", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   鋼鉄 に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Materials_Steel {
             get {
                 return ResourceManager.GetString("Materials_Steel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   てるてる坊主 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Materials_TeruTeruBozu {
+            get {
+                return ResourceManager.GetString("Materials_TeruTeruBozu", resourceCulture);
             }
         }
         
@@ -1559,6 +1694,15 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   MapHPViewer の新しい設定ファイルがないため、旧設定を削除できません。移行結果を確認してください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Browser_LegacyData_MapHpSettingsMissing {
+            get {
+                return ResourceManager.GetString("Ui_Browser_LegacyData_MapHpSettingsMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   削除対象フォルダーを開けませんでした。
         ///
         ///対象: {0}
@@ -1583,7 +1727,7 @@ namespace Grabacr07.KanColleViewer.Properties {
         ///   Ver5.0.0以降で正常に利用できることを確認してから削除してください。
         ///
         ///次回起動時に、以下のフォルダーとその中の全てのデータを削除します。
-        ///旧Verのログイン情報や設定が可能性があります。旧Verのアプリは終了してください。
+        ///旧Verのログイン情報や設定が失われる可能性があります。削除後は元に戻せません。旧Verのアプリは終了してください。
         ///WebView2 フォルダーと親フォルダーは削除しません。
         ///
         ///［削除する］は次回起動時の削除を予約します。その場では削除しません。再起動前にチェックを外すと取り消せます。 に類似しているローカライズされた文字列を検索します。
@@ -3701,7 +3845,7 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
-        ///   アップデートがあります ({0}) に類似しているローカライズされた文字列を検索します。
+        ///   アップデートがあります⚓️ ({0}) に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Ui_UpdateCheck_Status_Available {
             get {

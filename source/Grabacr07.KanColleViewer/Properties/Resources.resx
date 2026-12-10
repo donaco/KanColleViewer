@@ -1360,7 +1360,7 @@ WebView2 フォルダーと親フォルダーは削除しません。
     <value>確認中...</value>
   </data>
   <data name="Ui_UpdateCheck_Status_Available" xml:space="preserve">
-    <value>アップデートがあります ({0})</value>
+    <value>アップデートがあります⚓️ ({0})</value>
   </data>
   <data name="Ui_UpdateCheck_Status_UpToDate" xml:space="preserve">
     <value>最新版です</value>
