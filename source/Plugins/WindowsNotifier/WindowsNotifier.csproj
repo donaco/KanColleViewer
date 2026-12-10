@@ -28,6 +28,10 @@
     <None Include="app.config" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
+  </ItemGroup>
+
   <Target Name="CopyToHostPlugins" AfterTargets="Build">
     <ItemGroup>
       <_PluginFilesToCopy Include="$(TargetPath)" />
