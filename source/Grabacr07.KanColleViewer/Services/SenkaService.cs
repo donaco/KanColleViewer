@@ -50,10 +50,12 @@ namespace Grabacr07.KanColleViewer.Services
 		}
 
 		private static bool IsObservedPath(string path) =>
-			path == "/kcsapi/api_port/port" || path == "/kcsapi/api_req_map/next"
+			path == "/kcsapi/api_port/port"
+			|| path == "/kcsapi/api_req_map/next"
 			|| path == "/kcsapi/api_req_sortie/battleresult"
 			|| path == "/kcsapi/api_req_combined_battle/battleresult"
 			|| path == "/kcsapi/api_req_battle_midnight/battleresult"
+			|| path == "/kcsapi/api_req_practice/battle_result"
 			|| path == "/kcsapi/api_req_quest/clearitemget";
 
 		public IReadOnlyList<SenkaDataPoint> GetSenkaSeries(DateTimeOffset now, TimeSpan period)
@@ -158,7 +160,8 @@ namespace Grabacr07.KanColleViewer.Services
 						}
 
 						var path = session.Request.PathAndQuery;
-						if (path.EndsWith("/battleresult", StringComparison.Ordinal))
+						if (path.EndsWith("/battleresult", StringComparison.Ordinal)
+							|| path == "/kcsapi/api_req_practice/battle_result")
 						{
 							var exp = ReadNonNegativeInt(data["api_get_exp"], "api_get_exp");
 							var exmapToken = data["api_get_exmap_rate"];
