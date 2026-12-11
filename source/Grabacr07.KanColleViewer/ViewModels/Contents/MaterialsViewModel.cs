@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Reactive.Linq;
 using System.Threading.Tasks;
+using Grabacr07.KanColleViewer.Composition;
 using Grabacr07.KanColleViewer.Infrastructure.Lifetime;
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
@@ -144,10 +146,11 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 
 			UpdateUseItems();
 			this.Values.Add(senka);
-			void UpdateSenka() => this.InvokeOnUIDispatcher(() => senka.SenkaValue = senkaProvider.CurrentSenka);
+			void UpdateSenka() => this.InvokeOnUIDispatcher(() => senka.SenkaValue = senkaProvider.CurrentSenkaExact);
 			EventHandler senkaChangedHandler = (_, _) => UpdateSenka();
 			senkaProvider.SenkaChanged += senkaChangedHandler;
 			this.CompositeDisposable.Add(new DelegateDisposable(() => senkaProvider.SenkaChanged -= senkaChangedHandler));
+			this.CompositeDisposable.Add(Observable.Interval(TimeSpan.FromMinutes(1)).Subscribe(_ => UpdateSenka()));
 			UpdateSenka();
 			this._SelectedItem1 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial1) ?? repair;
 			this._SelectedItem2 = this.Values.FirstOrDefault(x => x.Key == KanColleSettings.DisplayMaterial2) ?? build;
@@ -172,17 +175,17 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 		{
 			private readonly string resourceKey;
 			private readonly bool isSenka;
-			private long? _SenkaValue;
+			private double? _SenkaValue;
 
 			public string Key { get; }
 
 			public string Display => ResourceService.Current[this.resourceKey];
 
 			public string ValueText => this.isSenka
-				? this.SenkaValue?.ToString("N0") ?? "—"
+				? this.SenkaValue is double senka ? Math.Truncate(SenkaDisplay.Round(senka)).ToString("N0") : "—"
 				: this.Value.ToString();
 
-			public long? SenkaValue
+			public double? SenkaValue
 			{
 				get => _SenkaValue;
 				set

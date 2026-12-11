@@ -30,7 +30,9 @@ namespace Grabacr07.KanColleViewer.Services
 
 		public event EventHandler? SenkaChanged;
 
-		public long? CurrentSenka
+		public long? CurrentSenka => CurrentSenkaExact is double value ? (long)Math.Truncate(value) : null;
+
+		public double? CurrentSenkaExact
 		{
 			get
 			{
@@ -367,10 +369,10 @@ namespace Grabacr07.KanColleViewer.Services
 
 		private static class SenkaCalculator
 		{
-			public static long CalculateCurrent(IEnumerable<SenkaEvent> history, DateTimeOffset now)
+			public static double CalculateCurrent(IEnumerable<SenkaEvent> history, DateTimeOffset now)
 			{
 				var series = CreateSeries(history, now, TimeSpan.Zero);
-				return series.Count == 0 ? 0 : (long)Math.Truncate(series[^1].Value);
+				return series.Count == 0 ? 0 : series[^1].Value;
 			}
 
 			public static IReadOnlyList<SenkaDataPoint> CreateSeries(IEnumerable<SenkaEvent> history, DateTimeOffset now, TimeSpan period)
@@ -416,11 +418,11 @@ namespace Grabacr07.KanColleViewer.Services
 					switch (entry.Kind)
 					{
 						case SenkaEventKind.BattleExperience:
-							normal[month] = normal.GetValueOrDefault(month) + entry.Value / 7000.0;
+							normal[month] = normal.GetValueOrDefault(month) + entry.Value * 7.0 / 10000.0;
 							experience[local.Year] = experience.GetValueOrDefault(local.Year) + entry.Value;
 							break;
 						case SenkaEventKind.ExtraOperation:
-							normal[month] = normal.GetValueOrDefault(month) + entry.Value;
+							special[month] = special.GetValueOrDefault(month) + entry.Value;
 							break;
 						case SenkaEventKind.Special:
 							var specialMonth = OperationMonth(local, 14);

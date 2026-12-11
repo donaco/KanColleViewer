@@ -22,5 +22,12 @@ public interface ISenkaProvider
 	event EventHandler? SenkaChanged;
 }
 
+/// <summary>推定戦果を表示するときの丸め処理です。</summary>
+public static class SenkaDisplay
+{
+	/// <summary>小数第３位を四捨五入します。</summary>
+	public static double Round(double value) => Math.Round(value, 2, MidpointRounding.AwayFromZero);
+}
+
 /// <summary>推定戦果のグラフ表示点です。</summary>
 public sealed record SenkaDataPoint(DateTime Time, double Value);
