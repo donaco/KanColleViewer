@@ -22,6 +22,8 @@
 	<UserControl.Resources>
 		<kcvv:HasFlagConverter x:Key="HasFlagConverter" />
 		<converters:RangeToBooleanConverter x:Key="RangeToBooleanConverter" />
+		<Style TargetType="{x:Type ToolTip}"
+			   BasedOn="{StaticResource ThemedToolTipStyleKey}" />
 	</UserControl.Resources>
 
 	<i:Interaction.Triggers>

@@ -25,6 +25,8 @@
 		<converters:StringToSlotItemIconTypeConverter x:Key="StringToSlotItemIconTypeConverter" />
 		<converters:RangeToBooleanConverter x:Key="RangeToBooleanConverter" />
 		<BooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+		<Style TargetType="{x:Type ToolTip}"
+			   BasedOn="{StaticResource ThemedToolTipStyleKey}" />
 		<Style x:Key="MaintenanceLevelTextStyle" TargetType="TextBlock" BasedOn="{StaticResource EmphaticTextStyleKey}">
 			<Setter Property="FontSize" Value="16" />
 		</Style>

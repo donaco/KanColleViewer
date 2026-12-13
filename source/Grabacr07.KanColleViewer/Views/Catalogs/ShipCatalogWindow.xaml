@@ -38,6 +38,8 @@
 			<ResourceDictionary.MergedDictionaries>
 				<ResourceDictionary Source="../Settings/Common.xaml" />
 			</ResourceDictionary.MergedDictionaries>
+			<Style TargetType="{x:Type ToolTip}"
+				   BasedOn="{StaticResource ThemedToolTipStyleKey}" />
 		</ResourceDictionary>
 	</metro:MetroWindow.Resources>
 

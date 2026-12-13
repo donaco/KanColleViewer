@@ -61,28 +61,8 @@
 						Value="5,0,5,10" />
 			</Style>
 
-			<Style TargetType="{x:Type ToolTip}">
-				<Setter Property="OverridesDefaultStyle"
-						Value="True" />
-				<Setter Property="HasDropShadow"
-						Value="True" />
-				<Setter Property="Foreground"
-						Value="{DynamicResource ActiveForegroundBrushKey}" />
-				<Setter Property="Template">
-					<Setter.Value>
-						<ControlTemplate TargetType="ToolTip">
-							<Border Name="Border"
-									BorderThickness=".99"
-									BorderBrush="{DynamicResource BorderBrushKey}"
-									Background="{DynamicResource BackgroundBrushKey}"
-									Padding="8,4"
-									SnapsToDevicePixels="True">
-								<ContentPresenter />
-							</Border>
-						</ControlTemplate>
-					</Setter.Value>
-				</Setter>
-			</Style>
+			<Style TargetType="{x:Type ToolTip}"
+				   BasedOn="{StaticResource ThemedToolTipStyleKey}" />
 
 			<Style TargetType="{x:Type TextBlock}"
 				   BasedOn="{StaticResource DefaultTextStyleKey}" />
