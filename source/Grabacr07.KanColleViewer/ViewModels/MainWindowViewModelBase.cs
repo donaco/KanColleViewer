@@ -85,7 +85,7 @@ namespace Grabacr07.KanColleViewer.ViewModels
 
 			Application.Instance?.Subscribe(nameof(Application.State), this.RaiseCanCloseChanged).AddTo(this);
 			KanColleClient.Current.Subscribe(nameof(KanColleClient.IsInSortie), this.RaiseCanCloseChanged).AddTo(this);
-			GeneralSettings.ExitConfirmationType.Subscribe(_ => this.RaiseCanCloseChanged());
+			GeneralSettings.ExitConfirmationType.Subscribe(_ => this.RaiseCanCloseChanged()).AddTo(this);
 		}
 
 

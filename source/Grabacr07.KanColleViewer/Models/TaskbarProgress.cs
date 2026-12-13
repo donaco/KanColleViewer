@@ -129,6 +129,14 @@ namespace Grabacr07.KanColleViewer.Models
 			this.OnPropertyChanged(nameof(this.Updated));
 		}
 
-		public void Dispose() => this.compositDisposable.Dispose();
+		public void Dispose()
+		{
+			this.compositDisposable.Dispose();
+			if (this.current != null)
+			{
+				this.current.Updated -= this.CurrentOnUpdated;
+				this.current = null;
+			}
+		}
 	}
 }

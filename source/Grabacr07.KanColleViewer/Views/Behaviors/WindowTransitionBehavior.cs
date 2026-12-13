@@ -45,13 +45,14 @@ namespace Grabacr07.KanColleViewer.Views.Behaviors
 			// ViewModel のイベントで閉じる
 			if (e.ViewModel is WindowViewModel wvm)
 			{
-				wvm.CloseRequested += (s, ev) =>
+				EventHandler closeHandler = (s, ev) => window.Close();
+				EventHandler activateHandler = (s, ev) => window.Activate();
+				wvm.CloseRequested += closeHandler;
+				wvm.ActivateRequested += activateHandler;
+				window.Closed += (s, ev) =>
 				{
-					window.Close();
-				};
-				wvm.ActivateRequested += (s, ev) =>
-				{
-					window.Activate();
+					wvm.CloseRequested -= closeHandler;
+					wvm.ActivateRequested -= activateHandler;
 				};
 			}
 
