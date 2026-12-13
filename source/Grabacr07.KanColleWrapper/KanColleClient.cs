@@ -414,6 +414,8 @@ namespace Grabacr07.KanColleWrapper
 				if (path == "/kcsapi/api_req_sortie/battleresult"
 					|| path == "/kcsapi/api_req_combined_battle/battleresult"
 					|| path == "/kcsapi/api_req_battle_midnight/battleresult"
+					|| path == "/kcsapi/api_req_practice/battle_result"
+					|| path == "/kcsapi/api_req_mission/result"
 					|| path == "/kcsapi/api_req_quest/clearitemget")
 				{
 					try
