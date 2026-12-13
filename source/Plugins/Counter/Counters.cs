@@ -1242,7 +1242,8 @@ namespace Counter
 			{
 				this.History.Clear();
 
-				foreach (var data in historyDataList)
+				// 保存データは新しい順に並んでいるため、上限を超えた古い分は読み込まない
+				foreach (var data in historyDataList.Take(this._maxHistory))
 				{
 					var record = new SortieRecord(
 						data.MapAreaId,

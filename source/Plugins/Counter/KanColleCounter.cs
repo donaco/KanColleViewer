@@ -41,8 +41,8 @@ namespace Counter
 						new MissionCounter(),
 						new SortieCounter(),
 					},
-					// --- 直近を表示(表示数を指定) ---
-					SortieHistory = new SortieHistoryCounter(int.MaxValue),
+					// --- 直近を表示(表示数を指定 int.MaxValue=無制限) ---
+					SortieHistory = new SortieHistoryCounter(100),
 				};
 				this.viewModel.SortieHistory.RecordAdded += this.SortieHistory_RecordAdded;
 
