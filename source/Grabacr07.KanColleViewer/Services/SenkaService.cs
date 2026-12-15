@@ -53,6 +53,7 @@ namespace Grabacr07.KanColleViewer.Services
 
 		private static bool IsObservedPath(string path) =>
 			path == "/kcsapi/api_port/port"
+			|| path == "/kcsapi/api_get_member/record"
 			|| path == "/kcsapi/api_req_map/next"
 			|| path == "/kcsapi/api_req_sortie/battleresult"
 			|| path == "/kcsapi/api_req_combined_battle/battleresult"
@@ -86,6 +87,8 @@ namespace Grabacr07.KanColleViewer.Services
 						unavailableMessage = "提督情報を取得していないため、修正できません。母港を表示してください。";
 					else
 					{
+						foreach (var entry in events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience))
+							entry.Kind = SenkaEventKind.OtherExperience;
 						events.Add(new SenkaEvent { Time = DateTimeOffset.UtcNow, Kind = SenkaEventKind.ManualCorrection, Value = value });
 						RunHistoryOperation(Save, "保存");
 					}
@@ -140,7 +143,7 @@ namespace Grabacr07.KanColleViewer.Services
 						{
 							var gained = (long)experience - lastAdmiralExperience.Value;
 							if (gained > pendingBattleExperience)
-								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.OtherExperience, Value = gained - pendingBattleExperience });
+								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.PendingOtherExperience, Value = gained - pendingBattleExperience });
 							else if (gained < pendingBattleExperience)
 								Trace.WriteLine("Senka: Admiral experience increase was less than the recorded battle experience.");
 						}
@@ -163,7 +166,43 @@ namespace Grabacr07.KanColleViewer.Services
 						}
 
 						var path = session.Request.PathAndQuery;
-						if (path.EndsWith("/battleresult", StringComparison.Ordinal)
+						if (path == "/kcsapi/api_get_member/record")
+						{
+							var id = data["api_member_id"]?.ToString();
+							if (!string.IsNullOrEmpty(id) && id != memberId)
+								throw new InvalidDataException("提督 ID が一致しません。");
+							var experienceArray = data["api_experience"] as JArray
+								?? throw new InvalidDataException("api_experience がありません。");
+							var experience = ReadNonNegativeInt(experienceArray.First, "api_experience[0]");
+
+							var gained = lastAdmiralExperience.HasValue
+								? (long)experience - lastAdmiralExperience.Value : 0;
+							if (lastAdmiralExperience.HasValue && gained < pendingBattleExperience)
+								throw new InvalidDataException("record の提督経験値が記録済みの経験値と一致しません。");
+
+							var pendingEntries = events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience).ToArray();
+							var pendingExperience = pendingEntries.Sum(e => e.Value);
+							var externalExperience = lastAdmiralExperience.HasValue ? gained - pendingBattleExperience : 0;
+							if (pendingExperience > 0)
+							{
+								foreach (var entry in pendingEntries)
+									entry.Kind = SenkaEventKind.OtherExperience;
+								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.NormalExperienceCorrection, Value = pendingExperience });
+								changed = true;
+							}
+							if (externalExperience > 0)
+							{
+								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.BattleExperience, Value = externalExperience });
+								changed = true;
+							}
+							if (lastAdmiralExperience != experience || pendingBattleExperience != 0)
+							{
+								lastAdmiralExperience = experience;
+								pendingBattleExperience = 0;
+								changed = true;
+							}
+						}
+						else if (path.EndsWith("/battleresult", StringComparison.Ordinal)
 							|| path == "/kcsapi/api_req_practice/battle_result"
 							|| path == "/kcsapi/api_req_mission/result")
 						{
@@ -353,7 +392,7 @@ namespace Grabacr07.KanColleViewer.Services
 			return japanTime >= month.AddMonths(1).AddDays(-1).AddHours(cutoffHour) ? month.AddMonths(1) : month;
 		}
 
-		public enum SenkaEventKind { BattleExperience, ExtraOperation, Special, OtherExperience, ManualCorrection }
+		public enum SenkaEventKind { BattleExperience, ExtraOperation, Special, OtherExperience, ManualCorrection, PendingOtherExperience, NormalExperienceCorrection }
 
 		public sealed class SenkaEvent
 		{
@@ -431,7 +470,11 @@ namespace Grabacr07.KanColleViewer.Services
 							special[specialMonth] = special.GetValueOrDefault(specialMonth) + entry.Value;
 							break;
 						case SenkaEventKind.OtherExperience:
+						case SenkaEventKind.PendingOtherExperience:
 							experience[local.Year] = experience.GetValueOrDefault(local.Year) + entry.Value;
+							break;
+						case SenkaEventKind.NormalExperienceCorrection:
+							normal[month] = normal.GetValueOrDefault(month) + entry.Value * 7.0 / 10000.0;
 							break;
 						case SenkaEventKind.ManualCorrection:
 							correctedValue = entry.Value;

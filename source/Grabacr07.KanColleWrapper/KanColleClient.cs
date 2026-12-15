@@ -411,7 +411,8 @@ namespace Grabacr07.KanColleWrapper
 				}
 
 				var path = new Uri(url).AbsolutePath;
-				if (path == "/kcsapi/api_req_sortie/battleresult"
+				if (path == "/kcsapi/api_get_member/record"
+					|| path == "/kcsapi/api_req_sortie/battleresult"
 					|| path == "/kcsapi/api_req_combined_battle/battleresult"
 					|| path == "/kcsapi/api_req_battle_midnight/battleresult"
 					|| path == "/kcsapi/api_req_practice/battle_result"
