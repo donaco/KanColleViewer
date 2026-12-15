@@ -137,21 +137,32 @@ namespace Grabacr07.KanColleViewer.Services
 						if (string.IsNullOrEmpty(id) || id.Any(c => c < '0' || c > '9'))
 							throw new InvalidDataException("提督 ID が不正です。");
 						var experience = ReadNonNegativeInt(basic["api_experience"], "api_experience");
-						if (memberId != id) RunHistoryOperation(() => Load(id), "読み込み");
+						if (memberId != id)
+						{
+							RunHistoryOperation(() => Load(id), "読み込み");
+							changed = true;
+						}
 
+						var stateChanged = lastAdmiralExperience != experience || pendingBattleExperience != 0;
 						if (lastAdmiralExperience.HasValue)
 						{
 							var gained = (long)experience - lastAdmiralExperience.Value;
 							if (gained > pendingBattleExperience)
+							{
 								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.PendingOtherExperience, Value = gained - pendingBattleExperience });
+								stateChanged = true;
+								changed = true;
+							}
 							else if (gained < pendingBattleExperience)
 								Trace.WriteLine("Senka: Admiral experience increase was less than the recorded battle experience.");
 						}
 
-						lastAdmiralExperience = experience;
-						pendingBattleExperience = 0;
-						RunHistoryOperation(Save, "保存");
-						changed = true;
+						if (stateChanged)
+						{
+							lastAdmiralExperience = experience;
+							pendingBattleExperience = 0;
+							RunHistoryOperation(Save, "保存");
+						}
 					}
 					else
 					{
