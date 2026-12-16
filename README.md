@@ -34,7 +34,6 @@ Microsoft Edge WebView2 を使った内蔵ブラウザーで艦これを表示�
 ### 動作環境
 * Windows 11
 * Windows 10
-* [.NET デスクトップ ランタイム 10.0.11](https://dotnet.microsoft.com/ja-jp/download/dotnet/thank-you/runtime-desktop-10.0.11-windows-x64-installer)
 * [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
 標準プラグインと必要なDLLは同梱されていますが、
