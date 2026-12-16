@@ -51,6 +51,7 @@ namespace Grabacr07.KanColleViewer
 		private InformationWindowViewModel? informationWindow;
 		private Window? primaryWindow;
 		private readonly HashSet<Window> followedWindows = new HashSet<Window>();
+		private readonly Dictionary<Window, WindowSnapper> windowSnappers = new Dictionary<Window, WindowSnapper>();
 		private readonly Dictionary<Window, Point> relativeWindowLocations = new Dictionary<Window, Point>();
 		private readonly HashSet<Window> adjustedTopmostWindows = new HashSet<Window>();
 		private static readonly DependencyPropertyDescriptor topmostDescriptor =
@@ -350,6 +351,7 @@ namespace Grabacr07.KanColleViewer
 			if (this.isDisposed || ReferenceEquals(window, this.primaryWindow) || window.DataContext is DialogViewModel) return;
 			if (!this.followedWindows.Add(window)) return;
 
+			this.windowSnappers.Add(window, new WindowSnapper(window, () => this.primaryWindow));
 			window.LocationChanged += this.HandleFollowedWindowLocationChanged;
 			window.Closed += this.HandleFollowedWindowClosed;
 			this.ObserveWindowZOrder(window);
@@ -686,6 +688,7 @@ namespace Grabacr07.KanColleViewer
 		{
 			if (!this.followedWindows.Remove(window)) return;
 
+			if (this.windowSnappers.Remove(window, out var snapper)) snapper.Dispose();
 			window.LocationChanged -= this.HandleFollowedWindowLocationChanged;
 			window.Closed -= this.HandleFollowedWindowClosed;
 			this.UnobserveWindowZOrder(window);
