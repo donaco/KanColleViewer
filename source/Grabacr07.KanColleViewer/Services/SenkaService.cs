@@ -98,7 +98,7 @@ namespace Grabacr07.KanColleViewer.Services
 			}
 			catch (SenkaHistoryException ex)
 			{
-				Trace.WriteLine($"Senka: Tracking stopped due to a history error. {ex}");
+				Trace.WriteLine($"Senka: 戦果履歴の処理エラーにより記録を停止しました。 {ex}");
 				ShowErrorDialog("戦果の記録を停止しました", $"戦果履歴の{ex.Operation}に失敗したため、記録を停止しました。\nアプリを再起動してください。\n\n{ex.InnerException?.Message}");
 				SenkaChanged?.Invoke(this, EventArgs.Empty);
 				return false;
@@ -117,6 +117,7 @@ namespace Grabacr07.KanColleViewer.Services
 		private void HandleSession(ApiSession session)
 		{
 			var changed = false;
+			var stateChanged = false;
 			var notifyBeforePort = false;
 			lock (gate)
 			{
@@ -183,19 +184,17 @@ namespace Grabacr07.KanColleViewer.Services
 								? (long)experience - lastAdmiralExperience.Value : 0;
 							if (lastAdmiralExperience.HasValue && gained < pendingBattleExperience)
 							{
-								// サーバー側への反映待ち（受信順序のずれ等）の可能性があるため、
-								// 1 回目は状態を変更せず様子見し、次回の record で再確認する。
-								// 同じ経験値のまま 2 回連続で矛盾した場合は恒久的なズレとみなし、
-								// サーバー側の値を正として再同期する。
+								// 同じ経験値で 2 回連続して矛盾を確認した場合に再同期する。
 								if (recordMismatchStreak == 0 || recordMismatchExperience != experience)
 								{
 									recordMismatchStreak = 1;
 									recordMismatchExperience = experience;
-									Trace.WriteLine("Senka: Admiral experience in record was less than the recorded battle experience. Waiting for the next record to resolve.");
+									stateChanged = true;
+									Trace.WriteLine("Senka: record の提督経験値が、未確定の戦果経験値を下回りました。次回の record を待って再確認します。");
 								}
 								else
 								{
-									Trace.WriteLine("Senka: Admiral experience mismatch persisted across records. Resynchronizing with the server value.");
+									Trace.WriteLine("Senka: record の経験値が連続して不整合だったため、サーバー値に合わせて再同期します。");
 									lastAdmiralExperience = experience;
 									pendingBattleExperience = 0;
 									recordMismatchStreak = 0;
@@ -207,8 +206,12 @@ namespace Grabacr07.KanColleViewer.Services
 							}
 							else
 							{
-								recordMismatchStreak = 0;
-								recordMismatchExperience = null;
+								if (recordMismatchStreak != 0)
+								{
+									recordMismatchStreak = 0;
+									recordMismatchExperience = null;
+									stateChanged = true;
+								}
 
 								var pendingEntries = events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience).ToArray();
 								var pendingExperience = pendingEntries.Sum(e => e.Value);
@@ -276,13 +279,13 @@ namespace Grabacr07.KanColleViewer.Services
 								}
 							}
 						}
-						if (changed) RunHistoryOperation(Save, "保存");
+						if (changed || stateChanged) RunHistoryOperation(Save, "保存");
 					}
 				}
 			}
 			catch (SenkaHistoryException ex)
 			{
-				Trace.WriteLine($"Senka: Tracking stopped due to a history error. {ex}");
+				Trace.WriteLine($"Senka: 戦果履歴の処理エラーにより記録を停止しました。 {ex}");
 				ShowErrorDialog("戦果の記録を停止しました", $"戦果履歴の{ex.Operation}に失敗したため、記録を停止しました。\nアプリを再起動してください。\n\n{ex.InnerException?.Message}");
 				changed = true;
 			}
@@ -298,7 +301,7 @@ namespace Grabacr07.KanColleViewer.Services
 						notify = true;
 					}
 				}
-				Trace.WriteLine($"Senka: Skipping invalid API response ({session.Request.PathAndQuery}). {ex}");
+				Trace.WriteLine($"Senka: 不正な API レスポンスをスキップしました ({session.Request.PathAndQuery})。 {ex}");
 				if (notify)
 					ShowErrorDialog("戦果の記録について", $"API の解析に失敗したため、一部の戦果を記録できませんでした。記録は続行しますが、表示値に不足が生じる可能性があります。\n\n対象: {session.Request.PathAndQuery}\n理由: {ex.Message}");
 			}
@@ -306,7 +309,7 @@ namespace Grabacr07.KanColleViewer.Services
 			{
 				if (notifyBeforePort)
 				{
-					Trace.WriteLine("Senka: Skipping events received before the first port response.");
+					Trace.WriteLine("Senka: 最初の port レスポンスより前に受信したイベントをスキップしました。");
 					AppNotificationService.Show("戦果の記録について", "提督情報を取得する前の戦果は記録できません。母港を表示してください。", () => { }, ex => Trace.WriteLine(ex));
 				}
 			}
@@ -385,12 +388,18 @@ namespace Grabacr07.KanColleViewer.Services
 				? JsonSerializer.Deserialize<SenkaState>(File.ReadAllText(path)) ?? throw new InvalidDataException("戦果履歴が空です。")
 				: new SenkaState();
 			if (state.Events == null || state.PendingBattleExperience < 0 || state.LastAdmiralExperience < 0
+				|| (state.RecordMismatchStreak != 0 && state.RecordMismatchStreak != 1)
+				|| (state.RecordMismatchStreak == 0) != (state.RecordMismatchExperience == null)
+				|| state.RecordMismatchExperience < 0
+				|| (state.RecordMismatchStreak != 0 && !state.LastAdmiralExperience.HasValue)
 				|| state.Events.Any(e => e == null || e.Value < 0 || !Enum.IsDefined(e.Kind) || e.Time == default)
 				|| state.Events.Zip(state.Events.Skip(1), (a, b) => a.Time > b.Time).Any(outOfOrder => outOfOrder))
 				throw new InvalidDataException("戦果履歴の形式が不正です。");
 			events = state.Events;
 			lastAdmiralExperience = state.LastAdmiralExperience;
 			pendingBattleExperience = state.PendingBattleExperience;
+			recordMismatchStreak = state.RecordMismatchStreak;
+			recordMismatchExperience = state.RecordMismatchExperience;
 			memberId = id;
 			warnedBeforePort = false;
 		}
@@ -402,7 +411,14 @@ namespace Grabacr07.KanColleViewer.Services
 			var temporary = Path.Combine(DataDirectoryPath, Path.GetRandomFileName());
 			try
 			{
-				var state = new SenkaState { Events = events, LastAdmiralExperience = lastAdmiralExperience, PendingBattleExperience = pendingBattleExperience };
+				var state = new SenkaState
+				{
+					Events = events,
+					LastAdmiralExperience = lastAdmiralExperience,
+					PendingBattleExperience = pendingBattleExperience,
+					RecordMismatchStreak = recordMismatchStreak,
+					RecordMismatchExperience = recordMismatchExperience,
+				};
 				using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
 				{
 					JsonSerializer.Serialize(stream, state);
@@ -442,6 +458,8 @@ namespace Grabacr07.KanColleViewer.Services
 			public List<SenkaEvent> Events { get; set; } = new();
 			public int? LastAdmiralExperience { get; set; }
 			public long PendingBattleExperience { get; set; }
+			public int RecordMismatchStreak { get; set; }
+			public int? RecordMismatchExperience { get; set; }
 		}
 
 		private static class SenkaCalculator
