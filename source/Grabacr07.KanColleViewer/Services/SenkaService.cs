@@ -24,6 +24,8 @@ namespace Grabacr07.KanColleViewer.Services
 		private string? memberId;
 		private int? lastAdmiralExperience;
 		private long pendingBattleExperience;
+		private int recordMismatchStreak;
+		private int? recordMismatchExperience;
 		private bool failed;
 		private bool warnedBeforePort;
 		private bool warnedInvalidApi;
@@ -169,7 +171,7 @@ namespace Grabacr07.KanColleViewer.Services
 						if (path == "/kcsapi/api_get_member/record")
 						{
 							var id = data["api_member_id"]?.ToString();
-							if (!string.IsNullOrEmpty(id) && id != memberId)
+							if (string.IsNullOrEmpty(id) || id != memberId)
 								throw new InvalidDataException("提督 ID が一致しません。");
 							var experienceArray = data["api_experience"] as JArray
 								?? throw new InvalidDataException("api_experience がありません。");
@@ -178,28 +180,55 @@ namespace Grabacr07.KanColleViewer.Services
 							var gained = lastAdmiralExperience.HasValue
 								? (long)experience - lastAdmiralExperience.Value : 0;
 							if (lastAdmiralExperience.HasValue && gained < pendingBattleExperience)
-								throw new InvalidDataException("record の提督経験値が記録済みの経験値と一致しません。");
+							{
+								// サーバー側への反映待ち（受信順序のずれ等）の可能性があるため、
+								// 1 回目は状態を変更せず様子見し、次回の record で再確認する。
+								// 同じ経験値のまま 2 回連続で矛盾した場合は恒久的なズレとみなし、
+								// サーバー側の値を正として再同期する。
+								if (recordMismatchStreak == 0 || recordMismatchExperience != experience)
+								{
+									recordMismatchStreak = 1;
+									recordMismatchExperience = experience;
+									Trace.WriteLine("Senka: Admiral experience in record was less than the recorded battle experience. Waiting for the next record to resolve.");
+								}
+								else
+								{
+									Trace.WriteLine("Senka: Admiral experience mismatch persisted across records. Resynchronizing with the server value.");
+									lastAdmiralExperience = experience;
+									pendingBattleExperience = 0;
+									recordMismatchStreak = 0;
+									recordMismatchExperience = null;
+									changed = true;
+									AppNotificationService.Show("戦果の記録について", "戦果集計にズレが生じたため、提督経験値をサーバーの値に合わせて再同期しました。", () => { }, ex => Trace.WriteLine(ex));
+								}
+								// この回の record は確定値を保留しているため、通常戦果への反映は行わない。
+							}
+							else
+							{
+								recordMismatchStreak = 0;
+								recordMismatchExperience = null;
 
-							var pendingEntries = events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience).ToArray();
-							var pendingExperience = pendingEntries.Sum(e => e.Value);
-							var externalExperience = lastAdmiralExperience.HasValue ? gained - pendingBattleExperience : 0;
-							if (pendingExperience > 0)
-							{
-								foreach (var entry in pendingEntries)
-									entry.Kind = SenkaEventKind.OtherExperience;
-								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.NormalExperienceCorrection, Value = pendingExperience });
-								changed = true;
-							}
-							if (externalExperience > 0)
-							{
-								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.BattleExperience, Value = externalExperience });
-								changed = true;
-							}
-							if (lastAdmiralExperience != experience || pendingBattleExperience != 0)
-							{
-								lastAdmiralExperience = experience;
-								pendingBattleExperience = 0;
-								changed = true;
+								var pendingEntries = events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience).ToArray();
+								var pendingExperience = pendingEntries.Sum(e => e.Value);
+								var externalExperience = lastAdmiralExperience.HasValue ? gained - pendingBattleExperience : 0;
+								if (pendingExperience > 0)
+								{
+									foreach (var entry in pendingEntries)
+										entry.Kind = SenkaEventKind.OtherExperience;
+									events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.NormalExperienceCorrection, Value = pendingExperience });
+									changed = true;
+								}
+								if (externalExperience > 0)
+								{
+									events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.BattleExperience, Value = externalExperience });
+									changed = true;
+								}
+								if (lastAdmiralExperience != experience || pendingBattleExperience != 0)
+								{
+									lastAdmiralExperience = experience;
+									pendingBattleExperience = 0;
+									changed = true;
+								}
 							}
 						}
 						else if (path.EndsWith("/battleresult", StringComparison.Ordinal)
