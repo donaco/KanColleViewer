@@ -143,25 +143,14 @@ namespace Grabacr07.KanColleViewer.Services
 							changed = true;
 						}
 
-						var stateChanged = lastAdmiralExperience != experience || pendingBattleExperience != 0;
-						if (lastAdmiralExperience.HasValue)
-						{
-							var gained = (long)experience - lastAdmiralExperience.Value;
-							if (gained > pendingBattleExperience)
-							{
-								events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.PendingOtherExperience, Value = gained - pendingBattleExperience });
-								stateChanged = true;
-								changed = true;
-							}
-							else if (gained < pendingBattleExperience)
-								Trace.WriteLine("Senka: Admiral experience increase was less than the recorded battle experience.");
-						}
-
-						if (stateChanged)
+						// 経験値の差分確認・補正は api_get_member/record に一本化し、
+						// 頻回に受信する port では提督 ID の初期化のみ行う（動作の重さを避けるため）。
+						if (!lastAdmiralExperience.HasValue)
 						{
 							lastAdmiralExperience = experience;
 							pendingBattleExperience = 0;
 							RunHistoryOperation(Save, "保存");
+							changed = true;
 						}
 					}
 					else
