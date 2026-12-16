@@ -175,7 +175,9 @@ namespace Grabacr07.KanColleViewer.Services
 								throw new InvalidDataException("提督 ID が一致しません。");
 							var experienceArray = data["api_experience"] as JArray
 								?? throw new InvalidDataException("api_experience がありません。");
-							var experience = ReadNonNegativeInt(experienceArray.First, "api_experience[0]");
+							if (experienceArray.Count == 0)
+								throw new InvalidDataException("api_experience が空です。");
+							var experience = ReadNonNegativeInt(experienceArray[0], "api_experience[0]");
 
 							var gained = lastAdmiralExperience.HasValue
 								? (long)experience - lastAdmiralExperience.Value : 0;
@@ -213,6 +215,9 @@ namespace Grabacr07.KanColleViewer.Services
 								var externalExperience = lastAdmiralExperience.HasValue ? gained - pendingBattleExperience : 0;
 								if (pendingExperience > 0)
 								{
+									// PendingOtherExperience は、外部プレイや記録の遅延が発生した際に一時的に保存される
+									// "通常戦果に含めないが、年間の繰り越しには影響する経験値" を表す状態で、
+									// record 取得時に通常戦果の補正として昇格させる。
 									foreach (var entry in pendingEntries)
 										entry.Kind = SenkaEventKind.OtherExperience;
 									events.Add(new SenkaEvent { Time = now, Kind = SenkaEventKind.NormalExperienceCorrection, Value = pendingExperience });
@@ -421,6 +426,8 @@ namespace Grabacr07.KanColleViewer.Services
 			return japanTime >= month.AddMonths(1).AddDays(-1).AddHours(cutoffHour) ? month.AddMonths(1) : month;
 		}
 
+		// 既存のシリアライズ済み値と衝突させないよう、既存メンバーの番号は維持したまま
+		// 末尾に追加する。これらは履歴の後方互換性を保つためのイベント種別である。
 		public enum SenkaEventKind { BattleExperience, ExtraOperation, Special, OtherExperience, ManualCorrection, PendingOtherExperience, NormalExperienceCorrection }
 
 		public sealed class SenkaEvent
