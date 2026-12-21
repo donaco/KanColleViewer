@@ -132,4 +132,36 @@
   <data name="Quest_Title_Untaken" xml:space="preserve">
     <value>(未接受的任务)</value>
   </data>
+  <data name="Counter_Title" xml:space="preserve"><value>计数器</value></data>
+  <data name="Counter_Note" xml:space="preserve"><value>仅统计应用程序运行期间发生的次数。</value></data>
+  <data name="Counter_Settings" xml:space="preserve"><value>显示设置</value></data>
+  <data name="Counter_RecordCounters" xml:space="preserve"><value>记录计数器</value></data>
+  <data name="Counter_RecordHistory" xml:space="preserve"><value>记录战斗历史和出击次数</value></data>
+  <data name="Counter_BossOnly" xml:space="preserve"><value>仅记录首领和返港点</value></data>
+  <data name="Counter_ShowAir" xml:space="preserve"><value>显示制空状态</value></data>
+  <data name="Counter_OpenWindow" xml:space="preserve"><value>在独立窗口中显示</value></data>
+  <data name="Counter_Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="Counter_ResetAll" xml:space="preserve"><value>全部重置</value></data>
+  <data name="Counter_History" xml:space="preserve"><value>战斗历史</value></data>
+  <data name="Counter_AreaCounts" xml:space="preserve"><value>各海域出击次数</value></data>
+  <data name="Counter_Screenshot" xml:space="preserve"><value>保存窗口截图</value></data>
+  <data name="Counter_TopMost" xml:space="preserve"><value>始终置顶</value></data>
+  <data name="Counter_Boss" xml:space="preserve"><value>[首领]</value></data>
+  <data name="Counter_Return" xml:space="preserve"><value>[返港]</value></data>
+  <data name="Counter_AirRaid" xml:space="preserve"><value>[防空]</value></data>
+  <data name="Counter_AirBattle" xml:space="preserve"><value>[航空]</value></data>
+  <data name="Counter_AirParity" xml:space="preserve"><value>[均势]</value></data>
+  <data name="Counter_AirSupremacy" xml:space="preserve"><value>[确保]</value></data>
+  <data name="Counter_AirSuperior" xml:space="preserve"><value>[优势]</value></data>
+  <data name="Counter_AirInferior" xml:space="preserve"><value>[劣势]</value></data>
+  <data name="Counter_AirIncapability" xml:space="preserve"><value>[丧失]</value></data>
+  <data name="Counter_SameCourse" xml:space="preserve"><value>[同航]</value></data>
+  <data name="Counter_OppositeCourse" xml:space="preserve"><value>[反航]</value></data>
+  <data name="Counter_TAdvantage" xml:space="preserve"><value>[T有利]</value></data>
+  <data name="Counter_TDisadvantage" xml:space="preserve"><value>[T不利]</value></data>
+  <data name="Counter_AirSupremacyShort" xml:space="preserve"><value>确</value></data>
+  <data name="Counter_AirSuperiorShort" xml:space="preserve"><value>优</value></data>
+  <data name="Counter_HostMissing" xml:space="preserve"><value>找不到 KanColleViewer 主程序集。</value></data>
+  <data name="Counter_TypeMissing" xml:space="preserve"><value>找不到 {0}。</value></data>
+  <data name="Counter_WindowSizeMissing" xml:space="preserve"><value>无法获取窗口大小。</value></data>
 </root>

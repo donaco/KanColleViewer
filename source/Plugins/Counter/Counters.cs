@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
 using Grabacr07.KanColleWrapper.Models.Raw;
@@ -19,6 +20,11 @@ namespace Counter
 		protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
 		{
 			this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+		}
+
+		internal void RefreshLocalizedText()
+		{
+			this.OnPropertyChanged(string.Empty);
 		}
 	}
 
@@ -268,7 +274,7 @@ namespace Counter
 					var info = MapCellNameProvider.GetCellInfo(this.MapAreaId, this.MapInfoNo, this.CellNo.Value);
 					if (info != null && info.IsBoss)
 					{
-						return "[ボス]";
+						return ResourceService.Current["Counter_Boss"];
 					}
 				}
 				return string.Empty;
@@ -286,7 +292,7 @@ namespace Counter
 				if (this.CellNo.HasValue
 					&& MapCellNameProvider.IsKikoCell(this.MapAreaId, this.MapInfoNo, this.CellNo.Value))
 				{
-					return "[帰港]";
+					return ResourceService.Current["Counter_Return"];
 				}
 				return string.Empty;
 			}
@@ -297,7 +303,7 @@ namespace Counter
 		/// </summary>
 		public string DestructionText
 		{
-			get { return this.IsDestruction ? "[防空]" : string.Empty; }
+			get { return this.IsDestruction ? ResourceService.Current["Counter_AirRaid"] : string.Empty; }
 		}
 
 		/// <summary>
@@ -305,7 +311,7 @@ namespace Counter
 		/// </summary>
 		public string LdAirbattleText
 		{
-			get { return this.IsLdAirbattle ? "[航空]" : string.Empty; }
+			get { return this.IsLdAirbattle ? ResourceService.Current["Counter_AirBattle"] : string.Empty; }
 		}
 
 		/// <summary>
@@ -317,11 +323,11 @@ namespace Counter
 			{
 				switch (this.AirResult)
 				{
-					case AirSuperiority.AirParity: return "[均衡]";
-					case AirSuperiority.AirSupremacy: return "[確保]";
-					case AirSuperiority.AirSuperior: return "[優勢]";
-					case AirSuperiority.AirInferior: return "[劣勢]";
-					case AirSuperiority.AirIncapability: return "[喪失]";
+					case AirSuperiority.AirParity: return ResourceService.Current["Counter_AirParity"];
+					case AirSuperiority.AirSupremacy: return ResourceService.Current["Counter_AirSupremacy"];
+					case AirSuperiority.AirSuperior: return ResourceService.Current["Counter_AirSuperior"];
+					case AirSuperiority.AirInferior: return ResourceService.Current["Counter_AirInferior"];
+					case AirSuperiority.AirIncapability: return ResourceService.Current["Counter_AirIncapability"];
 					default: return string.Empty;
 				}
 			}
@@ -336,10 +342,10 @@ namespace Counter
 			{
 				switch (this.Engagement)
 				{
-					case BattleEngagement.SameCourse: return "[同航]";
-					case BattleEngagement.OppositeCourse: return "[反航]";
-					case BattleEngagement.TAdvantage: return "[有利]";
-					case BattleEngagement.TDisadvantage: return "[不利]";
+					case BattleEngagement.SameCourse: return ResourceService.Current["Counter_SameCourse"];
+					case BattleEngagement.OppositeCourse: return ResourceService.Current["Counter_OppositeCourse"];
+					case BattleEngagement.TAdvantage: return ResourceService.Current["Counter_TAdvantage"];
+					case BattleEngagement.TDisadvantage: return ResourceService.Current["Counter_TDisadvantage"];
 					default: return string.Empty;
 				}
 			}
@@ -579,12 +585,12 @@ namespace Counter
 		/// <summary>
 		/// 制空確保の表示テキスト（0の場合は空文字）
 		/// </summary>
-		public string AirSupremacyText => this.AirSupremacyCount > 0 ? $"確:{this.AirSupremacyCount}" : "";
+		public string AirSupremacyText => this.AirSupremacyCount > 0 ? $"{ResourceService.Current["Counter_AirSupremacyShort"]}:{this.AirSupremacyCount}" : "";
 
 		/// <summary>
 		/// 航空優勢の表示テキスト（0の場合は空文字）
 		/// </summary>
-		public string AirSuperiorText => this.AirSuperiorCount > 0 ? $"優:{this.AirSuperiorCount}" : "";
+		public string AirSuperiorText => this.AirSuperiorCount > 0 ? $"{ResourceService.Current["Counter_AirSuperiorShort"]}:{this.AirSuperiorCount}" : "";
 
 		/// <summary>
 		/// ボス表示テキスト（ボスセルなら "[ボス]"、そうでなければ空文字）
@@ -598,7 +604,7 @@ namespace Counter
 					var info = MapCellNameProvider.GetCellInfo(this.MapAreaId.Value, this.MapInfoNo.Value, this.CellNo.Value);
 					if (info != null && info.IsBoss)
 					{
-						return "[ボス]";
+						return ResourceService.Current["Counter_Boss"];
 					}
 				}
 				return string.Empty;
@@ -615,7 +621,7 @@ namespace Counter
 				if (this.MapAreaId.HasValue && this.MapInfoNo.HasValue && this.CellNo.HasValue
 					&& MapCellNameProvider.IsKikoCell(this.MapAreaId.Value, this.MapInfoNo.Value, this.CellNo.Value))
 				{
-					return "[帰港]";
+					return ResourceService.Current["Counter_Return"];
 				}
 				return string.Empty;
 			}
@@ -646,7 +652,7 @@ namespace Counter
 		/// <summary>
 		/// 防空戦表示テキスト（防空戦なら "[防空]"、そうでなければ空文字）。
 		/// </summary>
-		public string DestructionText => this.DestructionCount > 0 ? "[防空]" : string.Empty;
+		public string DestructionText => this.DestructionCount > 0 ? ResourceService.Current["Counter_AirRaid"] : string.Empty;
 
 		private readonly Dictionary<int, int> useItemCounts = new();
 
@@ -731,7 +737,7 @@ namespace Counter
 		/// <summary>
 		/// 航空マス表示テキスト（航空戦マスなら "[航空]"、そうでなければ空文字）。
 		/// </summary>
-		public string LdAirbattleText => this.LdAirbattleCount > 0 ? "[航空]" : string.Empty;
+		public string LdAirbattleText => this.LdAirbattleCount > 0 ? ResourceService.Current["Counter_AirBattle"] : string.Empty;
 
 		/// <summary>
 		/// カウントを 1 増加し、ランク別・制空別の集計も更新します。

@@ -132,4 +132,36 @@
   <data name="Quest_Title_Untaken" xml:space="preserve">
     <value>(미습득임무)</value>
   </data>
+  <data name="Counter_Title" xml:space="preserve"><value>카운터</value></data>
+  <data name="Counter_Note" xml:space="preserve"><value>애플리케이션 실행 중에 발생한 횟수만 집계합니다.</value></data>
+  <data name="Counter_Settings" xml:space="preserve"><value>표시 설정</value></data>
+  <data name="Counter_RecordCounters" xml:space="preserve"><value>카운터 기록</value></data>
+  <data name="Counter_RecordHistory" xml:space="preserve"><value>전투 기록 및 출격 횟수 기록</value></data>
+  <data name="Counter_BossOnly" xml:space="preserve"><value>보스 및 귀항 지점만 기록</value></data>
+  <data name="Counter_ShowAir" xml:space="preserve"><value>제공 상태 표시</value></data>
+  <data name="Counter_OpenWindow" xml:space="preserve"><value>별도 창으로 표시</value></data>
+  <data name="Counter_Reset" xml:space="preserve"><value>초기화</value></data>
+  <data name="Counter_ResetAll" xml:space="preserve"><value>모두 초기화</value></data>
+  <data name="Counter_History" xml:space="preserve"><value>전투 기록</value></data>
+  <data name="Counter_AreaCounts" xml:space="preserve"><value>해역별 출격 횟수</value></data>
+  <data name="Counter_Screenshot" xml:space="preserve"><value>창 스크린샷 저장</value></data>
+  <data name="Counter_TopMost" xml:space="preserve"><value>항상 위에 표시</value></data>
+  <data name="Counter_Boss" xml:space="preserve"><value>[보스]</value></data>
+  <data name="Counter_Return" xml:space="preserve"><value>[귀항]</value></data>
+  <data name="Counter_AirRaid" xml:space="preserve"><value>[방공]</value></data>
+  <data name="Counter_AirBattle" xml:space="preserve"><value>[항공]</value></data>
+  <data name="Counter_AirParity" xml:space="preserve"><value>[균형]</value></data>
+  <data name="Counter_AirSupremacy" xml:space="preserve"><value>[확보]</value></data>
+  <data name="Counter_AirSuperior" xml:space="preserve"><value>[우세]</value></data>
+  <data name="Counter_AirInferior" xml:space="preserve"><value>[열세]</value></data>
+  <data name="Counter_AirIncapability" xml:space="preserve"><value>[상실]</value></data>
+  <data name="Counter_SameCourse" xml:space="preserve"><value>[동항]</value></data>
+  <data name="Counter_OppositeCourse" xml:space="preserve"><value>[반항]</value></data>
+  <data name="Counter_TAdvantage" xml:space="preserve"><value>[T유리]</value></data>
+  <data name="Counter_TDisadvantage" xml:space="preserve"><value>[T불리]</value></data>
+  <data name="Counter_AirSupremacyShort" xml:space="preserve"><value>확보</value></data>
+  <data name="Counter_AirSuperiorShort" xml:space="preserve"><value>우세</value></data>
+  <data name="Counter_HostMissing" xml:space="preserve"><value>KanColleViewer 본체 어셈블리를 찾을 수 없습니다.</value></data>
+  <data name="Counter_TypeMissing" xml:space="preserve"><value>{0}을(를) 찾을 수 없습니다.</value></data>
+  <data name="Counter_WindowSizeMissing" xml:space="preserve"><value>창 크기를 가져올 수 없습니다.</value></data>
 </root>

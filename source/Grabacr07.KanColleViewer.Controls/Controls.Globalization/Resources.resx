@@ -132,4 +132,36 @@
   <data name="Quest_Title_Untaken" xml:space="preserve">
     <value>(未取得の任務)</value>
   </data>
+  <data name="Counter_Title" xml:space="preserve"><value>カウンター</value></data>
+  <data name="Counter_Note" xml:space="preserve"><value>※アプリケーションが起動している間に発生した回数のみをカウントしています。</value></data>
+  <data name="Counter_Settings" xml:space="preserve"><value>表示設定</value></data>
+  <data name="Counter_RecordCounters" xml:space="preserve"><value>カウンターを記録する</value></data>
+  <data name="Counter_RecordHistory" xml:space="preserve"><value>戦闘履歴、出撃数を記録する</value></data>
+  <data name="Counter_BossOnly" xml:space="preserve"><value>ボス/帰港マスのみを記録する</value></data>
+  <data name="Counter_ShowAir" xml:space="preserve"><value>制空状態を表示する</value></data>
+  <data name="Counter_OpenWindow" xml:space="preserve"><value>別ウィンドウで表示</value></data>
+  <data name="Counter_Reset" xml:space="preserve"><value>リセット</value></data>
+  <data name="Counter_ResetAll" xml:space="preserve"><value>全リセット</value></data>
+  <data name="Counter_History" xml:space="preserve"><value>戦闘履歴</value></data>
+  <data name="Counter_AreaCounts" xml:space="preserve"><value>海域ごとの出撃数</value></data>
+  <data name="Counter_Screenshot" xml:space="preserve"><value>ウィンドウのスクリーンショットを保存</value></data>
+  <data name="Counter_TopMost" xml:space="preserve"><value>常に最前面に表示</value></data>
+  <data name="Counter_Boss" xml:space="preserve"><value>[ボス]</value></data>
+  <data name="Counter_Return" xml:space="preserve"><value>[帰港]</value></data>
+  <data name="Counter_AirRaid" xml:space="preserve"><value>[防空]</value></data>
+  <data name="Counter_AirBattle" xml:space="preserve"><value>[航空]</value></data>
+  <data name="Counter_AirParity" xml:space="preserve"><value>[均衡]</value></data>
+  <data name="Counter_AirSupremacy" xml:space="preserve"><value>[確保]</value></data>
+  <data name="Counter_AirSuperior" xml:space="preserve"><value>[優勢]</value></data>
+  <data name="Counter_AirInferior" xml:space="preserve"><value>[劣勢]</value></data>
+  <data name="Counter_AirIncapability" xml:space="preserve"><value>[喪失]</value></data>
+  <data name="Counter_SameCourse" xml:space="preserve"><value>[同航]</value></data>
+  <data name="Counter_OppositeCourse" xml:space="preserve"><value>[反航]</value></data>
+  <data name="Counter_TAdvantage" xml:space="preserve"><value>[有利]</value></data>
+  <data name="Counter_TDisadvantage" xml:space="preserve"><value>[不利]</value></data>
+  <data name="Counter_AirSupremacyShort" xml:space="preserve"><value>確</value></data>
+  <data name="Counter_AirSuperiorShort" xml:space="preserve"><value>優</value></data>
+  <data name="Counter_HostMissing" xml:space="preserve"><value>KanColleViewer 本体アセンブリが見つかりません。</value></data>
+  <data name="Counter_TypeMissing" xml:space="preserve"><value>{0} が見つかりません。</value></data>
+  <data name="Counter_WindowSizeMissing" xml:space="preserve"><value>ウィンドウサイズを取得できませんでした。</value></data>
 </root>

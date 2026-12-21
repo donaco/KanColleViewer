@@ -132,4 +132,36 @@
   <data name="Quest_Title_Untaken" xml:space="preserve">
     <value>(Unknown quest)</value>
   </data>
+  <data name="Counter_Title" xml:space="preserve"><value>Counter</value></data>
+  <data name="Counter_Note" xml:space="preserve"><value>Only events occurring while the application is running are counted.</value></data>
+  <data name="Counter_Settings" xml:space="preserve"><value>Display settings</value></data>
+  <data name="Counter_RecordCounters" xml:space="preserve"><value>Record counters</value></data>
+  <data name="Counter_RecordHistory" xml:space="preserve"><value>Record battle history and sorties</value></data>
+  <data name="Counter_BossOnly" xml:space="preserve"><value>Record boss and return nodes only</value></data>
+  <data name="Counter_ShowAir" xml:space="preserve"><value>Show air status</value></data>
+  <data name="Counter_OpenWindow" xml:space="preserve"><value>Open in a separate window</value></data>
+  <data name="Counter_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Counter_ResetAll" xml:space="preserve"><value>Reset all</value></data>
+  <data name="Counter_History" xml:space="preserve"><value>Battle history</value></data>
+  <data name="Counter_AreaCounts" xml:space="preserve"><value>Sorties by area</value></data>
+  <data name="Counter_Screenshot" xml:space="preserve"><value>Save a screenshot of the window</value></data>
+  <data name="Counter_TopMost" xml:space="preserve"><value>Always on top</value></data>
+  <data name="Counter_Boss" xml:space="preserve"><value>[Boss]</value></data>
+  <data name="Counter_Return" xml:space="preserve"><value>[Ret]</value></data>
+  <data name="Counter_AirRaid" xml:space="preserve"><value>[Raid]</value></data>
+  <data name="Counter_AirBattle" xml:space="preserve"><value>[Air]</value></data>
+  <data name="Counter_AirParity" xml:space="preserve"><value>[AP]</value></data>
+  <data name="Counter_AirSupremacy" xml:space="preserve"><value>[AS+]</value></data>
+  <data name="Counter_AirSuperior" xml:space="preserve"><value>[AS]</value></data>
+  <data name="Counter_AirInferior" xml:space="preserve"><value>[AI]</value></data>
+  <data name="Counter_AirIncapability" xml:space="preserve"><value>[AD]</value></data>
+  <data name="Counter_SameCourse" xml:space="preserve"><value>[Para]</value></data>
+  <data name="Counter_OppositeCourse" xml:space="preserve"><value>[Head]</value></data>
+  <data name="Counter_TAdvantage" xml:space="preserve"><value>[T+]</value></data>
+  <data name="Counter_TDisadvantage" xml:space="preserve"><value>[T-]</value></data>
+  <data name="Counter_AirSupremacyShort" xml:space="preserve"><value>AS+</value></data>
+  <data name="Counter_AirSuperiorShort" xml:space="preserve"><value>AS</value></data>
+  <data name="Counter_HostMissing" xml:space="preserve"><value>The KanColleViewer application assembly could not be found.</value></data>
+  <data name="Counter_TypeMissing" xml:space="preserve"><value>{0} could not be found.</value></data>
+  <data name="Counter_WindowSizeMissing" xml:space="preserve"><value>Could not determine the window size.</value></data>
 </root>

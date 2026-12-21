@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 
 namespace Counter
 {
@@ -87,13 +88,13 @@ namespace Counter
 				?? assemblies.FirstOrDefault(x => x.GetType(typeName, false) != null);
 			if (assembly == null)
 			{
-				throw new InvalidOperationException("KanColleViewer 本体アセンブリが見つかりません。");
+				throw new InvalidOperationException(ResourceService.Current["Counter_HostMissing"]);
 			}
 
 			Type? type = assembly.GetType(typeName) ?? assemblies.Select(x => x.GetType(typeName, false)).FirstOrDefault(x => x != null);
 			if (type == null)
 			{
-				throw new InvalidOperationException(typeName + " が見つかりません。");
+				throw new InvalidOperationException(string.Format(ResourceService.Current["Counter_TypeMissing"], typeName));
 			}
 
 			return type;
@@ -109,7 +110,7 @@ namespace Counter
 			var height = this.ActualHeight;
 			if (width <= 0 || height <= 0)
 			{
-				throw new InvalidOperationException("ウィンドウサイズを取得できませんでした。");
+				throw new InvalidOperationException(ResourceService.Current["Counter_WindowSizeMissing"]);
 			}
 
 			var renderWidth = (int)(width * dpiX);

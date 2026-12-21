@@ -6,6 +6,7 @@
 			 xmlns:metro2="http://schemes.grabacr.net/winfx/2015/personal/controls"
 			 xmlns:wrapper="clr-namespace:Grabacr07.KanColleWrapper;assembly=KanColleWrapper"
 			 xmlns:counter="clr-namespace:Counter"
+			 xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
 			 mc:Ignorable="d"
 			 d:DataContext="{d:DesignInstance counter:CounterViewModel}"
 			 d:DesignHeight="400"
@@ -95,7 +96,8 @@
 		<DockPanel Margin="5,0,5,5">
 			<!-- フッター注意書き -->
 			<TextBlock DockPanel.Dock="Bottom"
-					   Text="※アプリケーションが起動している間に発生した回数のみをカウントしています。"
+					   Text="{Binding [Counter_Note], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+					   TextWrapping="Wrap"
 					   Style="{DynamicResource DefaultTextStyleKey}"
 					   Margin="10,8,10,0" />
 
@@ -109,34 +111,38 @@
 
 					<!-- 下段: 表示設定 -->
 					<GroupBox DockPanel.Dock="Bottom"
-							  Header="表示設定"
+							  Header="{Binding [Counter_Settings], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 							  Margin="0,5,0,0"
 							  Padding="8,8,8,8">
 						<StackPanel>
 							<CheckBox IsChecked="{Binding IsCounterEnabled, Mode=TwoWay}"
 									  Foreground="{DynamicResource ForegroundBrushKey}"
 									  Margin="0,2">
-								<TextBlock Text="カウンターを記録する"
+								<TextBlock Text="{Binding [Counter_RecordCounters], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+										   TextWrapping="Wrap"
 										   Style="{DynamicResource DefaultTextStyleKey}" />
 							</CheckBox>
 							<CheckBox IsChecked="{Binding IsSortieHistoryEnabled, Mode=TwoWay}"
 									  Foreground="{DynamicResource ForegroundBrushKey}"
 									  Margin="0,2">
-								<TextBlock Text="戦闘履歴、出撃数を記録する"
+								<TextBlock Text="{Binding [Counter_RecordHistory], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+										   TextWrapping="Wrap"
 										   Style="{DynamicResource DefaultTextStyleKey}" />
 							</CheckBox>
 							<CheckBox IsChecked="{Binding SortieHistory.BossOnly, Mode=TwoWay}"
 									  IsEnabled="{Binding IsSortieHistoryEnabled}"
 									  Foreground="{DynamicResource ForegroundBrushKey}"
 									  Margin="16,2,0,2">
-								<TextBlock Text="ボス/帰港マスのみを記録する"
+								<TextBlock Text="{Binding [Counter_BossOnly], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+										   TextWrapping="Wrap"
 										   Style="{DynamicResource DefaultTextStyleKey}" />
 							</CheckBox>
 							<CheckBox IsChecked="{Binding ShowAirSuperiority, Mode=TwoWay}"
 								  IsEnabled="{Binding IsSortieHistoryEnabled}"
 								  Foreground="{DynamicResource ForegroundBrushKey}"
 								  Margin="0,2">
-								<TextBlock Text="制空状態を表示する"
+								<TextBlock Text="{Binding [Counter_ShowAir], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+									   TextWrapping="Wrap"
 									   Style="{DynamicResource DefaultTextStyleKey}" />
 							</CheckBox>
 
@@ -147,7 +153,7 @@
 									Visibility="{Binding IsPopupMode, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
 
 							<!-- ポップアップボタン（ポップアップ内では非表示） -->
-							<metro2:CallMethodButton Content="別ウィンドウで表示"
+							<metro2:CallMethodButton Content="{Binding [Counter_OpenWindow], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 													 MethodName="OpenPopupWindow"
 													 HorizontalAlignment="Stretch"
 													 Margin="0,0,0,0"
@@ -157,7 +163,7 @@
 					</GroupBox>
 
 					<!-- 上段: カウンター -->
-					<GroupBox Header="カウンター"
+					<GroupBox Header="{Binding [Counter_Title], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 							  Padding="8"
 							  IsEnabled="{Binding IsCounterEnabled}"
 							  Style="{StaticResource DisableableGroupBoxStyle}">
@@ -185,8 +191,8 @@
 														 Style="{DynamicResource EmphaticTextElementStyleKey}" />
 												</TextBlock>
 												<metro2:CallMethodButton Grid.Column="2"
-																		 Content="リセット"
-																		 MethodName="Reset" />
+																			 Content="{Binding [Counter_Reset], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+																			 MethodName="Reset" />
 											</Grid>
 										</Border>
 									</DataTemplate>
@@ -197,7 +203,7 @@
 							<StackPanel Orientation="Horizontal"
 										HorizontalAlignment="Right"
 										Margin="2,2,2,0">
-								<metro2:CallMethodButton Content="全リセット"
+								<metro2:CallMethodButton Content="{Binding [Counter_ResetAll], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 													 MethodName="ResetAllCounters"
 													 Padding="2,3,2,3" />
 							</StackPanel>
@@ -206,7 +212,7 @@
 				</DockPanel>
 
 				<!-- ========== 第2列: 直近の戦闘結果 ========== -->
-				<GroupBox Header="戦闘履歴"
+				<GroupBox Header="{Binding [Counter_History], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 						  Margin="5,0,5,5"
 						  Padding="8"
 						  IsEnabled="{Binding IsSortieHistoryEnabled}"
@@ -218,7 +224,7 @@
 									HorizontalAlignment="Right"
 									Margin="0,8,0,0"
 									Visibility="{Binding SortieHistory, Converter={StaticResource NullToCollapsedConverter}}">
-							<metro2:CallMethodButton Content="リセット"
+							<metro2:CallMethodButton Content="{Binding [Counter_Reset], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 													 Padding="10,6"
 													 MethodName="ResetHistory"
 													 DataContext="{Binding SortieHistory}" />
@@ -226,7 +232,7 @@
 
 						<!-- 戦闘履歴リスト -->
 						<ScrollViewer VerticalScrollBarVisibility="Auto"
-									  HorizontalScrollBarVisibility="Disabled"
+									  HorizontalScrollBarVisibility="Auto"
 									  CanContentScroll="True"
 									  MaxHeight="277"
 									  VerticalAlignment="Top">
@@ -352,7 +358,7 @@
 				</GroupBox>
 
 				<!-- ========== 第3列: 海域ごとの出撃数 ========== -->
-				<GroupBox Header="海域ごとの出撃数"
+				<GroupBox Header="{Binding [Counter_AreaCounts], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 						  Margin="5,0,5,5"
 						  Padding="8"
 						  IsEnabled="{Binding IsSortieHistoryEnabled}"
@@ -364,7 +370,7 @@
 									HorizontalAlignment="Right"
 									Margin="0,8,0,0"
 									Visibility="{Binding SortieHistory, Converter={StaticResource NullToCollapsedConverter}}">
-							<metro2:CallMethodButton Content="リセット"
+							<metro2:CallMethodButton Content="{Binding [Counter_Reset], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 													 Padding="10,6"
 													 MethodName="ResetAreaCounts"
 													 DataContext="{Binding SortieHistory}" />
@@ -372,7 +378,7 @@
 
 						<!-- 出撃数リスト -->
 						<ScrollViewer VerticalScrollBarVisibility="Auto"
-									  HorizontalScrollBarVisibility="Disabled"
+									  HorizontalScrollBarVisibility="Auto"
 									  CanContentScroll="True"
 									  MaxHeight="277"
 									  VerticalAlignment="Top">

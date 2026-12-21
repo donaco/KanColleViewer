@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using static Counter.SortieAreaCount;
 
 namespace Counter
@@ -13,6 +16,19 @@ namespace Counter
 		/// ポップアップウィンドウのインスタンスを保持します（多重起動防止用）。
 		/// </summary>
 		private CounterWindow? _popupWindow;
+
+		public CounterViewModel()
+		{
+			PropertyChangedEventManager.AddHandler(ResourceService.Current, this.OnCultureChanged, "Item[]");
+		}
+
+		private void OnCultureChanged(object? sender, PropertyChangedEventArgs e)
+		{
+			if (this.SortieHistory == null) return;
+
+			foreach (var record in this.SortieHistory.History) record.RefreshLocalizedText();
+			foreach (var area in this.SortieHistory.AreaCounts) area.RefreshLocalizedText();
+		}
 
 		#region Counters 変更通知プロパティ
 
