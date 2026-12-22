@@ -133,6 +133,37 @@
     <value>(未接受的任务)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>使用 Windows 的横幅通知或气球提示显示通知。</value></data>
+  <data name="MasterData_Description" xml:space="preserve"><value>查看通过 start2 获取的舰队收藏主数据。</value></data>
+  <data name="MasterData_Title" xml:space="preserve"><value>主数据列表</value></data>
+  <data name="MasterData_Header" xml:space="preserve"><value>查看舰队收藏的主数据。</value></data>
+  <data name="MasterData_Load" xml:space="preserve"><value>加载主数据</value></data>
+  <data name="MasterData_SaveCsv" xml:space="preserve"><value>保存为 CSV</value></data>
+  <data name="MasterData_SaveXml" xml:space="preserve"><value>保存为 XML</value></data>
+  <data name="MasterData_Category" xml:space="preserve"><value>类别：</value></data>
+  <data name="MasterData_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="MasterData_Detail" xml:space="preserve"><value>详情</value></data>
+  <data name="MasterData_ExportCsv" xml:space="preserve"><value>导出 CSV</value></data>
+  <data name="MasterData_ExportXml" xml:space="preserve"><value>导出 XML</value></data>
+  <data name="MasterData_CsvFilter" xml:space="preserve"><value>CSV 文件 (*.csv)|*.csv</value></data>
+  <data name="MasterData_XmlFilter" xml:space="preserve"><value>XML 文件 (*.xml)|*.xml</value></data>
+  <data name="MasterData_Ships" xml:space="preserve"><value>舰娘</value></data>
+  <data name="MasterData_DeepSeaShips" xml:space="preserve"><value>深海栖舰</value></data>
+  <data name="MasterData_ShipTypes" xml:space="preserve"><value>舰种</value></data>
+  <data name="MasterData_Equipment" xml:space="preserve"><value>装备</value></data>
+  <data name="MasterData_DeepSeaEquipment" xml:space="preserve"><value>深海装备</value></data>
+  <data name="MasterData_EquipmentTypes" xml:space="preserve"><value>装备类型</value></data>
+  <data name="MasterData_UseItems" xml:space="preserve"><value>消耗道具</value></data>
+  <data name="MasterData_PayItems" xml:space="preserve"><value>付费道具</value></data>
+  <data name="MasterData_Missions" xml:space="preserve"><value>任务（远征）</value></data>
+  <data name="MasterData_MapAreas" xml:space="preserve"><value>海域</value></data>
+  <data name="MasterData_Maps" xml:space="preserve"><value>地图</value></data>
+  <data name="MasterData_Furniture" xml:space="preserve"><value>家具</value></data>
+  <data name="MasterData_Bgm" xml:space="preserve"><value>BGM</value></data>
+  <data name="MasterData_ShipDetail" xml:space="preserve"><value>{0} / 耐久: {1} / 装甲: {2} / 火力: {3} / 雷装: {4} / 对空: {5}</value></data>
+  <data name="MasterData_SortDetail" xml:space="preserve"><value>排序: {0}</value></data>
+  <data name="MasterData_EquipmentDetail" xml:space="preserve"><value>{0} / 火力: {1} / 雷装: {2} / 对空: {3} / 装甲: {4} / 命中: {5} / 回避: {6} / 索敌: {7}</value></data>
+  <data name="MasterData_PriceDetail" xml:space="preserve"><value>{0} 日元 / {1}</value></data>
+  <data name="MasterData_FurnitureDetail" xml:space="preserve"><value>家具币：{0} / 家具职人: {1} / {2}</value></data>
   <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} 插件设置</value></data>
   <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>任务栏远征监视器</value></data>
   <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>在任务栏指示器中显示远征进度。</value></data>

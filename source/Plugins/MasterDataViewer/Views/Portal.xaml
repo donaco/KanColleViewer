@@ -5,6 +5,7 @@
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:metro2="http://schemes.grabacr.net/winfx/2015/personal/controls"
 			 xmlns:viewModels="clr-namespace:Grabacr07.KanColleViewer.Plugins.ViewModels"
+			 xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
 			 mc:Ignorable="d"
 			 d:DesignHeight="500"
 			 d:DesignWidth="400"
@@ -32,44 +33,46 @@
 
 		<!-- ヘッダー -->
 		<TextBlock Grid.Row="0"
-				   Text="艦これのマスター データを閲覧します。"
+				   Text="{Binding [MasterData_Header], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+				   TextWrapping="Wrap"
 				   Style="{DynamicResource HeaderTextStyleKey}"
 				   Margin="2,0,0,8" />
 
 		<!-- ボタン行 -->
-		<StackPanel Grid.Row="1"
-					Orientation="Horizontal"
-					Margin="0,0,0,8">
-			<metro2:CallMethodButton Content="マスター データを読み込む"
+		<WrapPanel Grid.Row="1"
+				   Margin="0,0,0,8">
+			<metro2:CallMethodButton Content="{Binding [MasterData_Load], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									 MethodName="Load"
 									 Padding="12,8"
 									 Margin="0,0,6,0" />
-			<metro2:CallMethodButton Content="CSV で保存"
+			<metro2:CallMethodButton Content="{Binding [MasterData_SaveCsv], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									 MethodName="ExportCsv"
 									 Padding="12,4"
 									 Margin="0,0,6,0"
 									 Visibility="{Binding IsLoaded, Converter={StaticResource BooleanToVisibilityConverter}}" />
-			<metro2:CallMethodButton Content="XML で保存"
+			<metro2:CallMethodButton Content="{Binding [MasterData_SaveXml], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									 MethodName="ExportXml"
 									 Padding="12,4"
 									 Margin="0,0,6,0"
 									 Visibility="{Binding IsLoaded, Converter={StaticResource BooleanToVisibilityConverter}}" />
-			<metro2:CallMethodButton Content="別ウィンドウで表示"
+			<metro2:CallMethodButton Content="{Binding [Counter_OpenWindow], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									 MethodName="ShowPopupWindow"
 									 Padding="12,4"
 									 Margin="0,0,6,0" />
-		</StackPanel>
+		</WrapPanel>
 
 		<!-- カテゴリ選択 -->
 		<StackPanel Grid.Row="2"
 					Orientation="Horizontal"
 					Margin="0,0,0,8"
 					Visibility="{Binding IsLoaded, Converter={StaticResource BooleanToVisibilityConverter}}">
-			<TextBlock Text="カテゴリ:"
+			<TextBlock Text="{Binding [MasterData_Category], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 					   VerticalAlignment="Center"
 					   Margin="0,0,8,0" />
 			<ComboBox ItemsSource="{Binding Categories}"
-					  SelectedItem="{Binding SelectedCategory}"
+					  DisplayMemberPath="DisplayName"
+					  SelectedValuePath="Key"
+					  SelectedValue="{Binding SelectedCategory}"
 					  MinWidth="140" />
 		</StackPanel>
 
@@ -86,10 +89,10 @@
 					<GridViewColumn Header="ID"
 									Width="50"
 									DisplayMemberBinding="{Binding Id}" />
-					<GridViewColumn Header="名前"
+					<GridViewColumn Header="{Binding [MasterData_Name], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									Width="250"
 									DisplayMemberBinding="{Binding Name}" />
-					<GridViewColumn Header="詳細"
+					<GridViewColumn Header="{Binding [MasterData_Detail], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									Width="450"
 									DisplayMemberBinding="{Binding Detail}" />
 				</GridView>

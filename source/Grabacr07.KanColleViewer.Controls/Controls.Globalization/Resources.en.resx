@@ -133,6 +133,37 @@
     <value>(Unknown quest)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>Displays notifications using Windows toast or balloon notifications.</value></data>
+  <data name="MasterData_Description" xml:space="preserve"><value>View KanColle master data obtained from start2.</value></data>
+  <data name="MasterData_Title" xml:space="preserve"><value>Master Data</value></data>
+  <data name="MasterData_Header" xml:space="preserve"><value>View KanColle master data.</value></data>
+  <data name="MasterData_Load" xml:space="preserve"><value>Load master data</value></data>
+  <data name="MasterData_SaveCsv" xml:space="preserve"><value>Save as CSV</value></data>
+  <data name="MasterData_SaveXml" xml:space="preserve"><value>Save as XML</value></data>
+  <data name="MasterData_Category" xml:space="preserve"><value>Category:</value></data>
+  <data name="MasterData_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="MasterData_Detail" xml:space="preserve"><value>Details</value></data>
+  <data name="MasterData_ExportCsv" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="MasterData_ExportXml" xml:space="preserve"><value>Export XML</value></data>
+  <data name="MasterData_CsvFilter" xml:space="preserve"><value>CSV files (*.csv)|*.csv</value></data>
+  <data name="MasterData_XmlFilter" xml:space="preserve"><value>XML files (*.xml)|*.xml</value></data>
+  <data name="MasterData_Ships" xml:space="preserve"><value>Ships</value></data>
+  <data name="MasterData_DeepSeaShips" xml:space="preserve"><value>Abyssal ships</value></data>
+  <data name="MasterData_ShipTypes" xml:space="preserve"><value>Ship types</value></data>
+  <data name="MasterData_Equipment" xml:space="preserve"><value>Equipment</value></data>
+  <data name="MasterData_DeepSeaEquipment" xml:space="preserve"><value>Abyssal equipment</value></data>
+  <data name="MasterData_EquipmentTypes" xml:space="preserve"><value>Equipment types</value></data>
+  <data name="MasterData_UseItems" xml:space="preserve"><value>Consumables</value></data>
+  <data name="MasterData_PayItems" xml:space="preserve"><value>Paid items</value></data>
+  <data name="MasterData_Missions" xml:space="preserve"><value>Missions (expeditions)</value></data>
+  <data name="MasterData_MapAreas" xml:space="preserve"><value>Sea areas</value></data>
+  <data name="MasterData_Maps" xml:space="preserve"><value>Maps</value></data>
+  <data name="MasterData_Furniture" xml:space="preserve"><value>Furniture</value></data>
+  <data name="MasterData_Bgm" xml:space="preserve"><value>BGM</value></data>
+  <data name="MasterData_ShipDetail" xml:space="preserve"><value>{0} / HP: {1} / Armor: {2} / Firepower: {3} / Torpedo: {4} / AA: {5}</value></data>
+  <data name="MasterData_SortDetail" xml:space="preserve"><value>Sort order: {0}</value></data>
+  <data name="MasterData_EquipmentDetail" xml:space="preserve"><value>{0} / Firepower: {1} / Torpedo: {2} / AA: {3} / Armor: {4} / Accuracy: {5} / Evasion: {6} / LOS: {7}</value></data>
+  <data name="MasterData_PriceDetail" xml:space="preserve"><value>{0} yen / {1}</value></data>
+  <data name="MasterData_FurnitureDetail" xml:space="preserve"><value>Coins: {0} / Furniture fairy: {1} / {2}</value></data>
   <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} plugin settings</value></data>
   <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>Taskbar Expedition Monitor</value></data>
   <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>Reports expedition progress to the taskbar indicator.</value></data>

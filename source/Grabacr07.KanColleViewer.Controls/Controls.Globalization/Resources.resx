@@ -133,6 +133,37 @@
     <value>(未取得の任務)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>Windows OS の機能 (トースト通知・バルーン通知) を使用して通知します。</value></data>
+  <data name="MasterData_Description" xml:space="preserve"><value>start2 で取得される、艦これのマスター データを閲覧するためのビュー機能を提供します。</value></data>
+  <data name="MasterData_Title" xml:space="preserve"><value>マスターデータ一覧</value></data>
+  <data name="MasterData_Header" xml:space="preserve"><value>艦これのマスター データを閲覧します。</value></data>
+  <data name="MasterData_Load" xml:space="preserve"><value>マスター データを読み込む</value></data>
+  <data name="MasterData_SaveCsv" xml:space="preserve"><value>CSV で保存</value></data>
+  <data name="MasterData_SaveXml" xml:space="preserve"><value>XML で保存</value></data>
+  <data name="MasterData_Category" xml:space="preserve"><value>カテゴリ:</value></data>
+  <data name="MasterData_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="MasterData_Detail" xml:space="preserve"><value>詳細</value></data>
+  <data name="MasterData_ExportCsv" xml:space="preserve"><value>CSV エクスポート</value></data>
+  <data name="MasterData_ExportXml" xml:space="preserve"><value>XML エクスポート</value></data>
+  <data name="MasterData_CsvFilter" xml:space="preserve"><value>CSV ファイル (*.csv)|*.csv</value></data>
+  <data name="MasterData_XmlFilter" xml:space="preserve"><value>XML ファイル (*.xml)|*.xml</value></data>
+  <data name="MasterData_Ships" xml:space="preserve"><value>艦娘</value></data>
+  <data name="MasterData_DeepSeaShips" xml:space="preserve"><value>深海棲艦</value></data>
+  <data name="MasterData_ShipTypes" xml:space="preserve"><value>艦種</value></data>
+  <data name="MasterData_Equipment" xml:space="preserve"><value>装備</value></data>
+  <data name="MasterData_DeepSeaEquipment" xml:space="preserve"><value>深海装備</value></data>
+  <data name="MasterData_EquipmentTypes" xml:space="preserve"><value>装備タイプ</value></data>
+  <data name="MasterData_UseItems" xml:space="preserve"><value>消費アイテム</value></data>
+  <data name="MasterData_PayItems" xml:space="preserve"><value>課金アイテム</value></data>
+  <data name="MasterData_Missions" xml:space="preserve"><value>任務 (遠征)</value></data>
+  <data name="MasterData_MapAreas" xml:space="preserve"><value>海域</value></data>
+  <data name="MasterData_Maps" xml:space="preserve"><value>マップ</value></data>
+  <data name="MasterData_Furniture" xml:space="preserve"><value>家具</value></data>
+  <data name="MasterData_Bgm" xml:space="preserve"><value>BGM</value></data>
+  <data name="MasterData_ShipDetail" xml:space="preserve"><value>{0} / 耐久: {1} / 装甲: {2} / 火力: {3} / 雷装: {4} / 対空: {5}</value></data>
+  <data name="MasterData_SortDetail" xml:space="preserve"><value>ソート順: {0}</value></data>
+  <data name="MasterData_EquipmentDetail" xml:space="preserve"><value>{0} / 火力: {1} / 雷装: {2} / 対空: {3} / 装甲: {4} / 命中: {5} / 回避: {6} / 索敵: {7}</value></data>
+  <data name="MasterData_PriceDetail" xml:space="preserve"><value>{0} 円 / {1}</value></data>
+  <data name="MasterData_FurnitureDetail" xml:space="preserve"><value>コイン：{0} / 職人: {1} / {2}</value></data>
   <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} プラグイン設定</value></data>
   <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>タスク バー遠征モニター</value></data>
   <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>遠征の状況をタスク バー インジケーターに報告します。</value></data>

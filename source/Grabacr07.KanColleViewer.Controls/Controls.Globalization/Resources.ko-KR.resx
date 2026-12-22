@@ -133,6 +133,37 @@
     <value>(미습득임무)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>Windows의 토스트 알림 또는 풍선 알림을 사용하여 알립니다.</value></data>
+  <data name="MasterData_Description" xml:space="preserve"><value>start2에서 가져온 칸코레 마스터 데이터를 볼 수 있습니다.</value></data>
+  <data name="MasterData_Title" xml:space="preserve"><value>마스터 데이터 목록</value></data>
+  <data name="MasterData_Header" xml:space="preserve"><value>칸코레 마스터 데이터를 봅니다.</value></data>
+  <data name="MasterData_Load" xml:space="preserve"><value>마스터 데이터 불러오기</value></data>
+  <data name="MasterData_SaveCsv" xml:space="preserve"><value>CSV로 저장</value></data>
+  <data name="MasterData_SaveXml" xml:space="preserve"><value>XML로 저장</value></data>
+  <data name="MasterData_Category" xml:space="preserve"><value>분류:</value></data>
+  <data name="MasterData_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="MasterData_Detail" xml:space="preserve"><value>상세</value></data>
+  <data name="MasterData_ExportCsv" xml:space="preserve"><value>CSV 내보내기</value></data>
+  <data name="MasterData_ExportXml" xml:space="preserve"><value>XML 내보내기</value></data>
+  <data name="MasterData_CsvFilter" xml:space="preserve"><value>CSV 파일 (*.csv)|*.csv</value></data>
+  <data name="MasterData_XmlFilter" xml:space="preserve"><value>XML 파일 (*.xml)|*.xml</value></data>
+  <data name="MasterData_Ships" xml:space="preserve"><value>함선</value></data>
+  <data name="MasterData_DeepSeaShips" xml:space="preserve"><value>심해서함</value></data>
+  <data name="MasterData_ShipTypes" xml:space="preserve"><value>함종</value></data>
+  <data name="MasterData_Equipment" xml:space="preserve"><value>장비</value></data>
+  <data name="MasterData_DeepSeaEquipment" xml:space="preserve"><value>심해 장비</value></data>
+  <data name="MasterData_EquipmentTypes" xml:space="preserve"><value>장비 종류</value></data>
+  <data name="MasterData_UseItems" xml:space="preserve"><value>소모 아이템</value></data>
+  <data name="MasterData_PayItems" xml:space="preserve"><value>유료 아이템</value></data>
+  <data name="MasterData_Missions" xml:space="preserve"><value>임무 (원정)</value></data>
+  <data name="MasterData_MapAreas" xml:space="preserve"><value>해역</value></data>
+  <data name="MasterData_Maps" xml:space="preserve"><value>맵</value></data>
+  <data name="MasterData_Furniture" xml:space="preserve"><value>가구</value></data>
+  <data name="MasterData_Bgm" xml:space="preserve"><value>BGM</value></data>
+  <data name="MasterData_ShipDetail" xml:space="preserve"><value>{0} / 내구: {1} / 장갑: {2} / 화력: {3} / 뇌장: {4} / 대공: {5}</value></data>
+  <data name="MasterData_SortDetail" xml:space="preserve"><value>정렬 순서: {0}</value></data>
+  <data name="MasterData_EquipmentDetail" xml:space="preserve"><value>{0} / 화력: {1} / 뇌장: {2} / 대공: {3} / 장갑: {4} / 명중: {5} / 회피: {6} / 색적: {7}</value></data>
+  <data name="MasterData_PriceDetail" xml:space="preserve"><value>{0} 엔 / {1}</value></data>
+  <data name="MasterData_FurnitureDetail" xml:space="preserve"><value>가구 코인: {0} / 가구 장인: {1} / {2}</value></data>
   <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} 플러그인 설정</value></data>
   <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>작업 표시줄 원정 모니터</value></data>
   <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>원정 진행 상황을 작업 표시줄 표시기에 표시합니다.</value></data>

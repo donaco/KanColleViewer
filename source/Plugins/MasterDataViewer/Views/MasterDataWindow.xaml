@@ -7,9 +7,10 @@
 				   xmlns:metro2="http://schemes.grabacr.net/winfx/2015/personal/controls"
 				   xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
 				   xmlns:viewModels="clr-namespace:Grabacr07.KanColleViewer.Plugins.ViewModels"
+				   xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
 				   mc:Ignorable="d"
 				   d:DataContext="{d:DesignInstance viewModels:PortalViewModel}"
-				   Title="マスターデータ一覧"
+				   Title="{Binding [MasterData_Title], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 				   MinWidth ="250" Width="800"
 				   MinHeight="250" Height="600"
 				   FontSize="12"
@@ -55,7 +56,7 @@
 							  BandVisibility="Collapsed" />
 
 				<TextBlock Grid.Column="1"
-						   Text="マスターデータ一覧"
+						   Text="{Binding [MasterData_Title], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 						   Style="{DynamicResource CaptionTextStyleKey}"
 						   Margin="2,0,8,0" />
 
@@ -64,7 +65,7 @@
 							VerticalAlignment="Top"
 							WindowChrome.IsHitTestVisibleInChrome="True">
 					<metro:CaptionButton IsChecked="{Binding IsTopMost, Mode=TwoWay}"
-										 ToolTip="常に最前面に表示"
+										 ToolTip="{Binding [Counter_TopMost], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 										 Style="{DynamicResource PinButtonStyleKey}" />
 					<metro:SystemButtons HorizontalAlignment="Right"
 										 VerticalAlignment="Top" />
@@ -74,24 +75,25 @@
 		<!-- #endregion -->
 
 		<!-- #region カテゴリ選択 + エクスポート -->
-		<StackPanel Grid.Row="1"
-					Orientation="Horizontal"
-					Margin="8,8,8,8"
-					Visibility="{Binding IsLoaded, Converter={StaticResource BooleanToVisibilityConverter}}">
-			<TextBlock Text="カテゴリ:"
+		<WrapPanel Grid.Row="1"
+				   Margin="8,8,8,8"
+				   Visibility="{Binding IsLoaded, Converter={StaticResource BooleanToVisibilityConverter}}">
+			<TextBlock Text="{Binding [MasterData_Category], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 					   VerticalAlignment="Center"
 					   Margin="0,0,8,0" />
 			<ComboBox ItemsSource="{Binding Categories}"
-					  SelectedItem="{Binding SelectedCategory}"
+					  DisplayMemberPath="DisplayName"
+					  SelectedValuePath="Key"
+					  SelectedValue="{Binding SelectedCategory}"
 					  MinWidth="180" />
-			<metro2:CallMethodButton Content="CSV で保存"
+			<metro2:CallMethodButton Content="{Binding [MasterData_SaveCsv], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									 MethodName="ExportCsv"
 									 Padding="12,4"
 									 Margin="8,0,6,0" />
-			<metro2:CallMethodButton Content="XML で保存"
+			<metro2:CallMethodButton Content="{Binding [MasterData_SaveXml], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									 MethodName="ExportXml"
 									 Padding="12,4" />
-		</StackPanel>
+		</WrapPanel>
 		<!-- #endregion -->
 
 		<!-- #region データ一覧 -->
@@ -108,10 +110,10 @@
 					<GridViewColumn Header="ID"
 									Width="50"
 									DisplayMemberBinding="{Binding Id}" />
-					<GridViewColumn Header="名前"
+					<GridViewColumn Header="{Binding [MasterData_Name], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									Width="200"
 									DisplayMemberBinding="{Binding Name}" />
-					<GridViewColumn Header="詳細"
+					<GridViewColumn Header="{Binding [MasterData_Detail], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
 									Width="500"
 									DisplayMemberBinding="{Binding Detail}" />
 				</GridView>

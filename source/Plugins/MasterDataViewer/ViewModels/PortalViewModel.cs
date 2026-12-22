@@ -6,7 +6,10 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.CompilerServices;
+using System.Windows;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
 using Microsoft.Win32;
@@ -23,18 +26,22 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 		}
 		#region Categories 変更通知プロパティ
 
-		public string[] Categories
+		public MasterDataCategory[] Categories { get; } = new[]
 		{
-			get => field;
-			set
-			{
-				if (field != value)
-				{
-					field = value;
-					this.OnPropertyChanged();
-				}
-			}
-		} = System.Array.Empty<string>();
+			new MasterDataCategory("艦娘", "MasterData_Ships"),
+			new MasterDataCategory("深海棲艦", "MasterData_DeepSeaShips"),
+			new MasterDataCategory("艦種", "MasterData_ShipTypes"),
+			new MasterDataCategory("装備", "MasterData_Equipment"),
+			new MasterDataCategory("深海装備", "MasterData_DeepSeaEquipment"),
+			new MasterDataCategory("装備タイプ", "MasterData_EquipmentTypes"),
+			new MasterDataCategory("消費アイテム", "MasterData_UseItems"),
+			new MasterDataCategory("課金アイテム", "MasterData_PayItems"),
+			new MasterDataCategory("任務 (遠征)", "MasterData_Missions"),
+			new MasterDataCategory("海域", "MasterData_MapAreas"),
+			new MasterDataCategory("マップ", "MasterData_Maps"),
+			new MasterDataCategory("家具", "MasterData_Furniture"),
+			new MasterDataCategory("BGM", "MasterData_Bgm"),
+		};
 
 		#endregion
 
@@ -123,23 +130,18 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 
 		public PortalViewModel()
 		{
-			this.Categories = new[]
+			this.SelectedCategory = this.Categories[0].Key;
+			PropertyChangedEventManager.AddHandler(ResourceService.Current, this.OnCultureChanged, "Item[]");
+		}
+
+		private void OnCultureChanged(object? sender, PropertyChangedEventArgs e)
+		{
+			foreach (var category in this.Categories)
 			{
-				"艦娘",
-				"深海棲艦",
-				"艦種",
-				"装備",
-				"深海装備",
-				"装備タイプ",
-				"消費アイテム",
-				"課金アイテム",
-				"任務 (遠征)",
-				"海域",
-				"マップ",
-				"家具",
-				"BGM",
-			};
-			this.SelectedCategory = this.Categories[0];
+				category.RefreshDisplayName();
+			}
+
+			if (this.IsLoaded) this.UpdateItems();
 		}
 
 		/// <summary>
@@ -197,8 +199,8 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 
 			var dialog = new SaveFileDialog
 			{
-				Title = "CSV エクスポート",
-				Filter = "CSV ファイル (*.csv)|*.csv",
+				Title = ResourceService.Current["MasterData_ExportCsv"],
+				Filter = ResourceService.Current["MasterData_CsvFilter"],
 				FileName = $"MasterData_{this.SelectedCategory}_{DateTime.Now:yyyyMMdd_HHmmss}.csv",
 			};
 
@@ -216,7 +218,7 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 
 					foreach (var item in items)
 					{
-						writer.WriteLine($"{item.Id},{EscapeCsvField(item.Name)},{EscapeCsvField(item.Detail)}");
+						writer.WriteLine($"{item.Id},{EscapeCsvField(item.Name)},{EscapeCsvField(item.ExportDetail)}");
 					}
 				}
 			}
@@ -236,8 +238,8 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 
 			var dialog = new SaveFileDialog
 			{
-				Title = "XML エクスポート",
-				Filter = "XML ファイル (*.xml)|*.xml",
+				Title = ResourceService.Current["MasterData_ExportXml"],
+				Filter = ResourceService.Current["MasterData_XmlFilter"],
 				FileName = $"MasterData_{this.SelectedCategory}_{DateTime.Now:yyyyMMdd_HHmmss}.xml",
 			};
 
@@ -257,7 +259,7 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 							new XElement("Item",
 								new XElement("Id", item.Id),
 								new XElement("Name", item.Name ?? ""),
-								new XElement("Detail", item.Detail ?? "")
+								new XElement("Detail", item.ExportDetail ?? "")
 							)
 						)
 					)
@@ -323,6 +325,15 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 			return HtmlBreakRegex.Replace(text, string.Empty);
 		}
 
+		private static MasterDataItemViewModel CreateItem(int id, string name, string detailKey, params object?[] values)
+		{
+			var japaneseFormat = Resources.ResourceManager.GetString(detailKey, CultureInfo.InvariantCulture)
+				?? throw new InvalidOperationException($"Missing resource: {detailKey}");
+			return new MasterDataItemViewModel(id, name,
+				string.Format(ResourceService.Current[detailKey], values),
+				string.Format(japaneseFormat, values));
+		}
+
 		private void UpdateItems()
 		{
 			var master = KanColleClient.Current.Master;
@@ -341,10 +352,10 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 					this.Items = master.Ships.Values
 						.Where(x => x.Id <= DeepSeaThreshold)
 						.OrderBy(x => x.SortId)
-						.Select(x => new MasterDataItemViewModel(
+						.Select(x => CreateItem(
 							x.Id,
 							this.FormatShipName(x),
-							$"{x.ShipType.Name} / 耐久: {x.HP} / 装甲: {x.MaxArmer} / 火力: {x.MaxFirepower} / 雷装: {x.MaxTorpedo} / 対空: {x.MaxAA}"))
+							"MasterData_ShipDetail", x.ShipType.Name, x.HP, x.MaxArmer, x.MaxFirepower, x.MaxTorpedo, x.MaxAA))
 						.ToList();
 					break;
 
@@ -352,20 +363,20 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 					this.Items = master.Ships.Values
 						.Where(x => x.Id > DeepSeaThreshold)
 						.OrderBy(x => x.SortId)
-						.Select(x => new MasterDataItemViewModel(
+						.Select(x => CreateItem(
 							x.Id,
 							this.FormatShipName(x),
-							$"{x.ShipType.Name} / 耐久: {x.HP} / 装甲: {x.MaxArmer} / 火力: {x.MaxFirepower} / 雷装: {x.MaxTorpedo} / 対空: {x.MaxAA}"))
+							"MasterData_ShipDetail", x.ShipType.Name, x.HP, x.MaxArmer, x.MaxFirepower, x.MaxTorpedo, x.MaxAA))
 						.ToList();
 					break;
 
 				case "艦種":
 					this.Items = master.ShipTypes.Values
 						.OrderBy(x => x.Id)
-						.Select(x => new MasterDataItemViewModel(
+						.Select(x => CreateItem(
 							x.Id,
 							x.Name,
-							$"ソート順: {x.SortNumber}"))
+							"MasterData_SortDetail", x.SortNumber))
 						.ToList();
 					break;
 
@@ -373,10 +384,10 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 					this.Items = master.SlotItems.Values
 						.Where(x => x.Id <= DeepSeaThreshold)
 						.OrderBy(x => x.Id)
-						.Select(x => new MasterDataItemViewModel(
+						.Select(x => CreateItem(
 							x.Id,
 							x.Name,
-							$"{x.EquipType.Name} / 火力: {x.Firepower} / 雷装: {x.Torpedo} / 対空: {x.AA} / 装甲: {x.Armer} / 命中: {x.Hit} / 回避: {x.Evade} / 索敵: {x.ViewRange}"))
+							"MasterData_EquipmentDetail", x.EquipType.Name, x.Firepower, x.Torpedo, x.AA, x.Armer, x.Hit, x.Evade, x.ViewRange))
 						.ToList();
 					break;
 
@@ -384,10 +395,10 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 					this.Items = master.SlotItems.Values
 						.Where(x => x.Id > DeepSeaThreshold)
 						.OrderBy(x => x.Id)
-						.Select(x => new MasterDataItemViewModel(
+						.Select(x => CreateItem(
 							x.Id,
 							x.Name,
-							$"{x.EquipType.Name} / 火力: {x.Firepower} / 雷装: {x.Torpedo} / 対空: {x.AA} / 装甲: {x.Armer} / 命中: {x.Hit} / 回避: {x.Evade} / 索敵: {x.ViewRange}"))
+							"MasterData_EquipmentDetail", x.EquipType.Name, x.Firepower, x.Torpedo, x.AA, x.Armer, x.Hit, x.Evade, x.ViewRange))
 						.ToList();
 					break;
 
@@ -414,10 +425,10 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 				case "課金アイテム":
 					this.Items = master.PayItems.Values
 						.OrderBy(x => x.Id)
-						.Select(x => new MasterDataItemViewModel(
+						.Select(x => CreateItem(
 							x.Id,
 							x.Name,
-							$"{x.Price} 円 / {this.RemoveHtmlBreaks(x.Description)}"))
+							"MasterData_PriceDetail", x.Price, this.RemoveHtmlBreaks(x.Description)))
 						.ToList();
 					break;
 
@@ -454,10 +465,10 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 				case "家具":
 					this.Items = master.Furnitures.Values
 						.OrderBy(x => x.Id)
-						.Select(x => new MasterDataItemViewModel(
+						.Select(x => CreateItem(
 							x.Id,
 							x.Name,
-							$"コイン：{x.Price} / 職人: {(x.IsForSale ? "○" : "×")} / {this.RemoveHtmlBreaks(x.Description)}"))
+							"MasterData_FurnitureDetail", x.Price, x.IsForSale ? "○" : "×", this.RemoveHtmlBreaks(x.Description)))
 						.ToList();
 					break;
 
@@ -478,6 +489,23 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 		}
 	}
 
+	public class MasterDataCategory : INotifyPropertyChanged
+	{
+		private readonly string resourceKey;
+
+		public string Key { get; }
+		public string DisplayName => ResourceService.Current[this.resourceKey];
+		public event PropertyChangedEventHandler? PropertyChanged;
+
+		public MasterDataCategory(string key, string resourceKey)
+		{
+			this.Key = key;
+			this.resourceKey = resourceKey;
+		}
+
+		public void RefreshDisplayName() => this.PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(this.DisplayName)));
+	}
+
 	/// <summary>
 	/// マスターデータの 1 件分を表す ViewModel です。
 	/// </summary>
@@ -486,12 +514,14 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 		public int Id { get; }
 		public string Name { get; }
 		public string Detail { get; }
+		public string ExportDetail { get; }
 
-		public MasterDataItemViewModel(int id, string name, string detail)
+		public MasterDataItemViewModel(int id, string name, string detail, string? exportDetail = null)
 		{
 			this.Id = id;
 			this.Name = name;
 			this.Detail = detail;
+			this.ExportDetail = exportDetail ?? detail;
 		}
 	}
 }
