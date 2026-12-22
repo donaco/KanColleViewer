@@ -173,6 +173,10 @@
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>所有舰队均未远征时显示错误状态</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>计数器</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>提供计数功能和出击记录。</value></data>
+  <data name="Counter_SupplyCount" xml:space="preserve"><value>舰娘补给次数</value></data>
+  <data name="Counter_ItemDestroyCount" xml:space="preserve"><value>装备废弃次数</value></data>
+  <data name="Counter_MissionCount" xml:space="preserve"><value>远征成功次数</value></data>
+  <data name="Counter_SortieCount" xml:space="preserve"><value>出击次数</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>仅统计应用程序运行期间发生的次数。</value></data>
   <data name="Counter_Settings" xml:space="preserve"><value>显示设置</value></data>
   <data name="Counter_RecordCounters" xml:space="preserve"><value>记录计数器</value></data>

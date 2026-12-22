@@ -173,6 +173,10 @@
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>全艦隊が遠征に出ていないときにエラー扱いにする</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>カウンター</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>回数カウント機能や出撃履歴を提供します</value></data>
+  <data name="Counter_SupplyCount" xml:space="preserve"><value>艦娘に補給した回数</value></data>
+  <data name="Counter_ItemDestroyCount" xml:space="preserve"><value>装備を破棄した回数</value></data>
+  <data name="Counter_MissionCount" xml:space="preserve"><value>遠征に成功した回数</value></data>
+  <data name="Counter_SortieCount" xml:space="preserve"><value>海域に出撃した回数</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>※アプリケーションが起動している間に発生した回数のみをカウントしています。</value></data>
   <data name="Counter_Settings" xml:space="preserve"><value>表示設定</value></data>
   <data name="Counter_RecordCounters" xml:space="preserve"><value>カウンターを記録する</value></data>

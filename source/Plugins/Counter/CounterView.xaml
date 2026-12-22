@@ -185,7 +185,7 @@
 												</Grid.ColumnDefinitions>
 
 												<TextBlock>
-													<Run Text="{Binding Text, Mode=OneWay}" />
+													<Run Text="{Binding DisplayText, Mode=OneWay}" />
 													<Run Text=":" />
 													<Run Text="{Binding Count}"
 														 Style="{DynamicResource EmphaticTextElementStyleKey}" />

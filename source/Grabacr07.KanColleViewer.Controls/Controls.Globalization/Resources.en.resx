@@ -173,6 +173,10 @@
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>Show an error when no fleets are on expeditions</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>Counter</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>Provides counters and sortie history.</value></data>
+  <data name="Counter_SupplyCount" xml:space="preserve"><value>Ship resupplies</value></data>
+  <data name="Counter_ItemDestroyCount" xml:space="preserve"><value>Equipment scrapped</value></data>
+  <data name="Counter_MissionCount" xml:space="preserve"><value>Successful expeditions</value></data>
+  <data name="Counter_SortieCount" xml:space="preserve"><value>Sorties</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>Only events occurring while the application is running are counted.</value></data>
   <data name="Counter_Settings" xml:space="preserve"><value>Display settings</value></data>
   <data name="Counter_RecordCounters" xml:space="preserve"><value>Record counters</value></data>

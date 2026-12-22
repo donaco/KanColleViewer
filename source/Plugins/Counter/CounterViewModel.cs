@@ -24,6 +24,11 @@ namespace Counter
 
 		private void OnCultureChanged(object? sender, PropertyChangedEventArgs e)
 		{
+			if (this.Counters != null)
+			{
+				foreach (var counter in this.Counters) counter.RefreshLocalizedText();
+			}
+
 			if (this.SortieHistory == null) return;
 
 			foreach (var record in this.SortieHistory.History) record.RefreshLocalizedText();

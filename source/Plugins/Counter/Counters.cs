@@ -49,9 +49,12 @@ namespace Counter
 				{
 					this._Text = value;
 					this.OnPropertyChanged();
+					this.OnPropertyChanged(nameof(this.DisplayText));
 				}
 			}
 		}
+
+		public virtual string DisplayText => this.Text;
 		#endregion
 
 		#region Count 変更通知プロパティ
@@ -102,6 +105,8 @@ namespace Counter
 	/// <summary>補給をカウント</summary>
 	public class SupplyCounter : CounterBase
 	{
+		public override string DisplayText => ResourceService.Current["Counter_SupplyCount"];
+
 		public SupplyCounter()
 		{
 			// ← ハンドラーをフィールドに保持して登録解除できるようにする
@@ -122,6 +127,8 @@ namespace Counter
 	/// <summary>装備の破棄をカウント</summary>
 	public class ItemDestroyCounter : CounterBase
 	{
+		public override string DisplayText => ResourceService.Current["Counter_ItemDestroyCount"];
+
 		public ItemDestroyCounter()
 		{
 			EventHandler handler = (sender, e) =>
@@ -141,6 +148,8 @@ namespace Counter
 	/// <summary>遠征の成功をカウント</summary>
 	public class MissionCounter : CounterBase
 	{
+		public override string DisplayText => ResourceService.Current["Counter_MissionCount"];
+
 		public MissionCounter()
 		{
 			EventHandler handler = (sender, e) =>
@@ -160,6 +169,8 @@ namespace Counter
 	/// <summary>出撃をカウント</summary>
 	public class SortieCounter : CounterBase
 	{
+		public override string DisplayText => ResourceService.Current["Counter_SortieCount"];
+
 		public SortieCounter()
 		{
 			PropertyChangedEventHandler handler = (sender, e) =>
