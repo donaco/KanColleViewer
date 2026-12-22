@@ -63,7 +63,7 @@ namespace Grabacr07.KanColleViewer.Controls.Globalization
 		/// <param name="name">カルチャの名前。</param>
 		public void ChangeCulture(string name)
 		{
-			Resources.Culture = this.SupportedCultures.SingleOrDefault(x => x.Name == name);
+			Resources.Culture = this.SupportedCultures.SingleOrDefault(x => x.Name == name) ?? CultureInfo.InvariantCulture;
 			this.OnPropertyChanged(nameof(this.Resources));
 			this.OnPropertyChanged("Item[]");
 		}

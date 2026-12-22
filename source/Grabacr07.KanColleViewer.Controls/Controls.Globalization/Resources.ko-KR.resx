@@ -133,6 +133,7 @@
     <value>(미습득임무)</value>
   </data>
   <data name="Counter_Title" xml:space="preserve"><value>카운터</value></data>
+  <data name="Counter_Description" xml:space="preserve"><value>횟수 집계 기능과 출격 기록을 제공합니다.</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>애플리케이션 실행 중에 발생한 횟수만 집계합니다.</value></data>
   <data name="Counter_Settings" xml:space="preserve"><value>표시 설정</value></data>
   <data name="Counter_RecordCounters" xml:space="preserve"><value>카운터 기록</value></data>

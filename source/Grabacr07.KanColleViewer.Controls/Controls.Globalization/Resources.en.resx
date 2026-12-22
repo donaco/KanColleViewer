@@ -133,6 +133,7 @@
     <value>(Unknown quest)</value>
   </data>
   <data name="Counter_Title" xml:space="preserve"><value>Counter</value></data>
+  <data name="Counter_Description" xml:space="preserve"><value>Provides counters and sortie history.</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>Only events occurring while the application is running are counted.</value></data>
   <data name="Counter_Settings" xml:space="preserve"><value>Display settings</value></data>
   <data name="Counter_RecordCounters" xml:space="preserve"><value>Record counters</value></data>

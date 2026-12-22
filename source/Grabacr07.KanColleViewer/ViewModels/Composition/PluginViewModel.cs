@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 using Grabacr07.KanColleViewer.Composition;
 using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Views.Settings;
@@ -12,6 +14,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 {
 	public class PluginViewModel : ViewModelBase
 	{
+		private static readonly Guid CounterPluginId = new Guid("65BE3E80-8EC1-41BD-85E0-78AEFD45A757");
 		private readonly INotifier? notifier;
 
 		protected Plugin Plugin { get; }
@@ -20,7 +23,9 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 
 		public string Title => this.Plugin.Metadata.Title;
 
-		public string Description => this.Plugin.Metadata.Description;
+		public string Description => this.Plugin.Id == CounterPluginId
+			? Controls.Globalization.ResourceService.Current["Counter_Description"]
+			: this.Plugin.Metadata.Description;
 
 		public string Author => this.Plugin.Metadata.Author;
 
@@ -78,8 +83,18 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 		{
 			this.Plugin = plugin;
 
+			if (plugin.Id == CounterPluginId)
+			{
+				PropertyChangedEventManager.AddHandler(Controls.Globalization.ResourceService.Current, this.OnCultureChanged, "Item[]");
+			}
+
 			var notifiers = plugin.OfType<INotifier>().ToArray();
 			if (notifiers.Length >= 1) this.notifier = new AggregateNotifier(notifiers);
+		}
+
+		private void OnCultureChanged(object? sender, PropertyChangedEventArgs e)
+		{
+			this.RaisePropertyChanged(nameof(this.Description));
 		}
 
 		public void OpenSettings()
