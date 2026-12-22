@@ -171,6 +171,26 @@
   <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>원정 진행 상황</value></data>
   <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>함대에서 가장 손상된 함선의 HP</value></data>
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>모든 함대가 원정 중이 아닐 때 오류로 표시</value></data>
+  <data name="EventMap_Description" xml:space="preserve"><value>해역 HP를 표시합니다.</value></data>
+  <data name="EventMap_Title" xml:space="preserve"><value>해역 목록</value></data>
+  <data name="EventMap_ActiveMaps" xml:space="preserve"><value>공략 중인 해역 /</value></data>
+  <data name="EventMap_TransportCapacity" xml:space="preserve"><value>함대 수송력</value></data>
+  <data name="EventMap_NoMap" xml:space="preserve"><value>해역 없음</value></data>
+  <data name="EventMap_RemainingPrefix" xml:space="preserve"><value>남은 횟수: </value></data>
+  <data name="EventMap_RemainingSuffix" xml:space="preserve"><value>회</value></data>
+  <data name="EventMap_Loading" xml:space="preserve"><value>불러오는 중</value></data>
+  <data name="EventMap_Unsupported" xml:space="preserve"><value>미지원</value></data>
+  <data name="EventMap_Infinite" xml:space="preserve"><value>무한</value></data>
+  <data name="EventMap_SelectDifficulty" xml:space="preserve"><value>난이도를 선택하세요</value></data>
+  <data name="EventMap_NoteUpdate" xml:space="preserve"><value>※출격(해역 선택) 화면을 열 때 갱신됩니다.</value></data>
+  <data name="EventMap_NoteHp" xml:space="preserve"><value>※이벤트 해역 HP는 보스 기함의 HP가 감소하면 함께 감소합니다.</value></data>
+  <data name="EventMap_SettingsLoadFailed" xml:space="preserve"><value>MapHPViewer 설정을 불러오거나 이전하지 못했습니다. 설정 파일을 확인하세요.&#xA;&#xA;{0}</value></data>
+  <data name="EventMap_InvalidSettings" xml:space="preserve"><value>설정 파일 형식이 올바르지 않습니다: {0}</value></data>
+  <data name="EventMap_ValueRequired" xml:space="preserve"><value>값을 입력하세요.</value></data>
+  <data name="EventMap_NumberRequired" xml:space="preserve"><value>숫자를 입력하세요.</value></data>
+  <data name="EventMap_MinValue" xml:space="preserve"><value>{0} 이상의 숫자를 입력하세요.</value></data>
+  <data name="EventMap_MaxValue" xml:space="preserve"><value>{0} 이하의 숫자를 입력하세요.</value></data>
+  <data name="EventMap_UrlRequired" xml:space="preserve"><value>올바른 URL을 입력하세요.</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>카운터</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>횟수 집계 기능과 출격 기록을 제공합니다.</value></data>
   <data name="Counter_SupplyCount" xml:space="preserve"><value>함선 보급 횟수</value></data>

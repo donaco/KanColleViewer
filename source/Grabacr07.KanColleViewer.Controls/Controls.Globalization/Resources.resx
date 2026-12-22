@@ -171,6 +171,26 @@
   <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>遠征状況</value></data>
   <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>艦隊内の最大損害艦 HP</value></data>
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>全艦隊が遠征に出ていないときにエラー扱いにする</value></data>
+  <data name="EventMap_Description" xml:space="preserve"><value>Map HPを表示します。</value></data>
+  <data name="EventMap_Title" xml:space="preserve"><value>海域一覧</value></data>
+  <data name="EventMap_ActiveMaps" xml:space="preserve"><value>攻略中マップ /</value></data>
+  <data name="EventMap_TransportCapacity" xml:space="preserve"><value>艦隊の輸送力</value></data>
+  <data name="EventMap_NoMap" xml:space="preserve"><value>マップなし</value></data>
+  <data name="EventMap_RemainingPrefix" xml:space="preserve"><value>後</value></data>
+  <data name="EventMap_RemainingSuffix" xml:space="preserve"><value>回</value></data>
+  <data name="EventMap_Loading" xml:space="preserve"><value>読込中</value></data>
+  <data name="EventMap_Unsupported" xml:space="preserve"><value>未対応</value></data>
+  <data name="EventMap_Infinite" xml:space="preserve"><value>無限</value></data>
+  <data name="EventMap_SelectDifficulty" xml:space="preserve"><value>難易度を選択してください</value></data>
+  <data name="EventMap_NoteUpdate" xml:space="preserve"><value>※出撃(海域選択)画面を開いた際に更新されます。</value></data>
+  <data name="EventMap_NoteHp" xml:space="preserve"><value>※イベントマップのHPは、ボス旗艦のHPを削ると連動して減少します。</value></data>
+  <data name="EventMap_SettingsLoadFailed" xml:space="preserve"><value>MapHPViewer の設定の読み込みまたは移行に失敗しました。設定ファイルを確認してください。&#xA;&#xA;{0}</value></data>
+  <data name="EventMap_InvalidSettings" xml:space="preserve"><value>設定ファイルの形式が不正です: {0}</value></data>
+  <data name="EventMap_ValueRequired" xml:space="preserve"><value>値を入力してください。</value></data>
+  <data name="EventMap_NumberRequired" xml:space="preserve"><value>数値を入力してください。</value></data>
+  <data name="EventMap_MinValue" xml:space="preserve"><value>{0} 以上の数値を入力してください。</value></data>
+  <data name="EventMap_MaxValue" xml:space="preserve"><value>{0} 以下の数値を入力してください。</value></data>
+  <data name="EventMap_UrlRequired" xml:space="preserve"><value>URL 形式を入力して下さい。</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>カウンター</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>回数カウント機能や出撃履歴を提供します</value></data>
   <data name="Counter_SupplyCount" xml:space="preserve"><value>艦娘に補給した回数</value></data>

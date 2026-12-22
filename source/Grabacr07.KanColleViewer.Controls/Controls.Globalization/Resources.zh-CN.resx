@@ -171,6 +171,26 @@
   <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>远征进度</value></data>
   <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>舰队中受损最重舰娘的 HP</value></data>
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>所有舰队均未远征时显示错误状态</value></data>
+  <data name="EventMap_Description" xml:space="preserve"><value>显示海域 HP。</value></data>
+  <data name="EventMap_Title" xml:space="preserve"><value>海域列表</value></data>
+  <data name="EventMap_ActiveMaps" xml:space="preserve"><value>攻略中海域 /</value></data>
+  <data name="EventMap_TransportCapacity" xml:space="preserve"><value>舰队运输能力</value></data>
+  <data name="EventMap_NoMap" xml:space="preserve"><value>没有海域</value></data>
+  <data name="EventMap_RemainingPrefix" xml:space="preserve"><value>剩余 </value></data>
+  <data name="EventMap_RemainingSuffix" xml:space="preserve"><value> 次</value></data>
+  <data name="EventMap_Loading" xml:space="preserve"><value>加载中</value></data>
+  <data name="EventMap_Unsupported" xml:space="preserve"><value>未支持</value></data>
+  <data name="EventMap_Infinite" xml:space="preserve"><value>无限</value></data>
+  <data name="EventMap_SelectDifficulty" xml:space="preserve"><value>请选择难度</value></data>
+  <data name="EventMap_NoteUpdate" xml:space="preserve"><value>※打开出击（海域选择）画面时更新。</value></data>
+  <data name="EventMap_NoteHp" xml:space="preserve"><value>※活动海域 HP 会随着首领旗舰受到伤害而减少。</value></data>
+  <data name="EventMap_SettingsLoadFailed" xml:space="preserve"><value>无法加载或迁移 MapHPViewer 设置。请检查设置文件。&#xA;&#xA;{0}</value></data>
+  <data name="EventMap_InvalidSettings" xml:space="preserve"><value>设置文件格式无效：{0}</value></data>
+  <data name="EventMap_ValueRequired" xml:space="preserve"><value>请输入值。</value></data>
+  <data name="EventMap_NumberRequired" xml:space="preserve"><value>请输入数字。</value></data>
+  <data name="EventMap_MinValue" xml:space="preserve"><value>请输入大于或等于 {0} 的数字。</value></data>
+  <data name="EventMap_MaxValue" xml:space="preserve"><value>请输入小于或等于 {0} 的数字。</value></data>
+  <data name="EventMap_UrlRequired" xml:space="preserve"><value>请输入有效的 URL。</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>计数器</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>提供计数功能和出击记录。</value></data>
   <data name="Counter_SupplyCount" xml:space="preserve"><value>舰娘补给次数</value></data>

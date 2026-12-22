@@ -171,6 +171,26 @@
   <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>Expedition Progress</value></data>
   <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>HP of Most Damaged Ship in Fleet</value></data>
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>Show an error when no fleets are on expeditions</value></data>
+  <data name="EventMap_Description" xml:space="preserve"><value>Displays map HP.</value></data>
+  <data name="EventMap_Title" xml:space="preserve"><value>Maps</value></data>
+  <data name="EventMap_ActiveMaps" xml:space="preserve"><value>Active maps /</value></data>
+  <data name="EventMap_TransportCapacity" xml:space="preserve"><value>Fleet transport capacity</value></data>
+  <data name="EventMap_NoMap" xml:space="preserve"><value>No maps</value></data>
+  <data name="EventMap_RemainingPrefix" xml:space="preserve"><value>Remaining: </value></data>
+  <data name="EventMap_RemainingSuffix" xml:space="preserve"><value></value></data>
+  <data name="EventMap_Loading" xml:space="preserve"><value>Loading</value></data>
+  <data name="EventMap_Unsupported" xml:space="preserve"><value>Unsupported</value></data>
+  <data name="EventMap_Infinite" xml:space="preserve"><value>Infinite</value></data>
+  <data name="EventMap_SelectDifficulty" xml:space="preserve"><value>Select a difficulty</value></data>
+  <data name="EventMap_NoteUpdate" xml:space="preserve"><value>Updated when you open the sortie map selection screen.</value></data>
+  <data name="EventMap_NoteHp" xml:space="preserve"><value>Event map HP decreases as the boss flagship takes damage.</value></data>
+  <data name="EventMap_SettingsLoadFailed" xml:space="preserve"><value>Could not load or migrate MapHPViewer settings. Check the settings file.&#xA;&#xA;{0}</value></data>
+  <data name="EventMap_InvalidSettings" xml:space="preserve"><value>Invalid settings file format: {0}</value></data>
+  <data name="EventMap_ValueRequired" xml:space="preserve"><value>Enter a value.</value></data>
+  <data name="EventMap_NumberRequired" xml:space="preserve"><value>Enter a number.</value></data>
+  <data name="EventMap_MinValue" xml:space="preserve"><value>Enter a number greater than or equal to {0}.</value></data>
+  <data name="EventMap_MaxValue" xml:space="preserve"><value>Enter a number less than or equal to {0}.</value></data>
+  <data name="EventMap_UrlRequired" xml:space="preserve"><value>Enter a valid URL.</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>Counter</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>Provides counters and sortie history.</value></data>
   <data name="Counter_SupplyCount" xml:space="preserve"><value>Ship resupplies</value></data>

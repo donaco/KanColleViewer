@@ -19,6 +19,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 		private static readonly Guid ExpeditionProgressPluginId = new Guid("C8BF00A6-9FD4-4CC4-8FC5-ECCC5675CDEB");
 		private static readonly Guid HpProgressPluginId = new Guid("DA0E7091-F4A6-4467-9812-3C3E0DF946EA");
 		private static readonly Guid MasterDataViewerPluginId = new Guid("45BF5FE6-7D81-4978-8B8A-84FD80BBEC10");
+		private static readonly Guid EventMapHpViewerPluginId = new Guid("101436F4-9308-4892-A88A-19EFBDF2ED5F");
 		private readonly INotifier? notifier;
 		private readonly string? titleResourceKey;
 		private readonly string? descriptionResourceKey;
@@ -96,6 +97,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 				: plugin.Id == ExpeditionProgressPluginId ? "TaskbarProgress_ExpeditionDescription"
 				: plugin.Id == HpProgressPluginId ? "TaskbarProgress_HpDescription"
 				: plugin.Id == MasterDataViewerPluginId ? "MasterData_Description"
+				: plugin.Id == EventMapHpViewerPluginId ? "EventMap_Description"
 				: null;
 
 			if (this.titleResourceKey != null || this.descriptionResourceKey != null)
