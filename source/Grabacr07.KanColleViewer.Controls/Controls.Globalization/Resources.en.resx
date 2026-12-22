@@ -133,6 +133,13 @@
     <value>(Unknown quest)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>Displays notifications using Windows toast or balloon notifications.</value></data>
+  <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} plugin settings</value></data>
+  <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>Taskbar Expedition Monitor</value></data>
+  <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>Reports expedition progress to the taskbar indicator.</value></data>
+  <data name="TaskbarProgress_HpDescription" xml:space="preserve"><value>Reports the HP of the most damaged ship in the fleet to the taskbar indicator.</value></data>
+  <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>Expedition Progress</value></data>
+  <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>HP of Most Damaged Ship in Fleet</value></data>
+  <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>Show an error when no fleets are on expeditions</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>Counter</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>Provides counters and sortie history.</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>Only events occurring while the application is running are counted.</value></data>

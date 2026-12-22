@@ -133,6 +133,13 @@
     <value>(未取得の任務)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>Windows OS の機能 (トースト通知・バルーン通知) を使用して通知します。</value></data>
+  <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} プラグイン設定</value></data>
+  <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>タスク バー遠征モニター</value></data>
+  <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>遠征の状況をタスク バー インジケーターに報告します。</value></data>
+  <data name="TaskbarProgress_HpDescription" xml:space="preserve"><value>艦隊内の最大損害艦 HP をタスク バー インジケーターに報告します。</value></data>
+  <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>遠征状況</value></data>
+  <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>艦隊内の最大損害艦 HP</value></data>
+  <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>全艦隊が遠征に出ていないときにエラー扱いにする</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>カウンター</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>回数カウント機能や出撃履歴を提供します</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>※アプリケーションが起動している間に発生した回数のみをカウントしています。</value></data>

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using Grabacr07.KanColleViewer.Composition;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using Grabacr07.KanColleViewer.Plugins.Properties;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
@@ -31,7 +32,7 @@ namespace Grabacr07.KanColleViewer.Plugins
 
 		public string Id => guid + "-1";
 
-		public string DisplayName => "艦隊内の最大損害艦 HP";
+		public string DisplayName => ResourceService.Current["TaskbarProgress_HpDisplayName"];
 
 		public TaskbarItemProgressState State { get; private set; }
 

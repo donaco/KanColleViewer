@@ -4,13 +4,16 @@
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 			 xmlns:local="clr-namespace:Grabacr07.KanColleViewer.Plugins"
+			 xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
 			 mc:Ignorable="d"
 			 d:DesignWidth="300"
 			 d:DesignHeight="300"
 			 d:DataContext="{d:DesignInstance local:ExpeditionProgress}">
 	<StackPanel Margin="12">
-		<CheckBox Content="全艦隊が遠征に出ていないときにエラー扱いにする"
-				  IsChecked="{Binding ErrorIfAllWaiting}"
-				  Foreground="{DynamicResource ForegroundBrushKey}" />
+		<CheckBox IsChecked="{Binding ErrorIfAllWaiting}"
+				  Foreground="{DynamicResource ForegroundBrushKey}">
+			<TextBlock Text="{Binding [TaskbarProgress_ErrorIfAllWaiting], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"
+					   TextWrapping="Wrap" />
+		</CheckBox>
 	</StackPanel>
 </UserControl>

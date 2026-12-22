@@ -133,6 +133,13 @@
     <value>(未接受的任务)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>使用 Windows 的横幅通知或气球提示显示通知。</value></data>
+  <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} 插件设置</value></data>
+  <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>任务栏远征监视器</value></data>
+  <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>在任务栏指示器中显示远征进度。</value></data>
+  <data name="TaskbarProgress_HpDescription" xml:space="preserve"><value>在任务栏指示器中显示舰队中受损最重舰娘的 HP。</value></data>
+  <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>远征进度</value></data>
+  <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>舰队中受损最重舰娘的 HP</value></data>
+  <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>所有舰队均未远征时显示错误状态</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>计数器</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>提供计数功能和出击记录。</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>仅统计应用程序运行期间发生的次数。</value></data>

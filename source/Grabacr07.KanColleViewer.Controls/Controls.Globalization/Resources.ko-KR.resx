@@ -133,6 +133,13 @@
     <value>(미습득임무)</value>
   </data>
   <data name="WindowsNotifier_Description" xml:space="preserve"><value>Windows의 토스트 알림 또는 풍선 알림을 사용하여 알립니다.</value></data>
+  <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} 플러그인 설정</value></data>
+  <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>작업 표시줄 원정 모니터</value></data>
+  <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>원정 진행 상황을 작업 표시줄 표시기에 표시합니다.</value></data>
+  <data name="TaskbarProgress_HpDescription" xml:space="preserve"><value>함대에서 가장 손상된 함선의 HP를 작업 표시줄 표시기에 표시합니다.</value></data>
+  <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>원정 진행 상황</value></data>
+  <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>함대에서 가장 손상된 함선의 HP</value></data>
+  <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>모든 함대가 원정 중이 아닐 때 오류로 표시</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>카운터</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>횟수 집계 기능과 출격 기록을 제공합니다.</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>애플리케이션 실행 중에 발생한 횟수만 집계합니다.</value></data>

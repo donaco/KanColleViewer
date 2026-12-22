@@ -15,12 +15,12 @@ namespace Grabacr07.KanColleViewer.Views.Settings
 
 	public class SettingsText : FunctionLink<ISettings>
 	{
-		public string? Title { get; set; }
+		public Func<string>? GetTitle { get; set; }
 
 		public override void Click()
 		{
-			if (this.Function is null || this.Title is null) return;
-			var vm = new PluginSettingsWindowViewModel(this.Function, this.Title);
+			if (this.Function is null || this.GetTitle is null) return;
+			var vm = new PluginSettingsWindowViewModel(this.Function, this.GetTitle);
 			WindowService.Current.MainWindow.Transition(vm, typeof(PluginSettingsWindow));
 		}
 	}

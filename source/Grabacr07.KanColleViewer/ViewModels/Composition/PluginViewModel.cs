@@ -16,14 +16,19 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 	{
 		private static readonly Guid CounterPluginId = new Guid("65BE3E80-8EC1-41BD-85E0-78AEFD45A757");
 		private static readonly Guid WindowsNotifierPluginId = new Guid("6EDE38C8-412D-4A73-8FE3-A9D20EB9F0D2");
+		private static readonly Guid ExpeditionProgressPluginId = new Guid("C8BF00A6-9FD4-4CC4-8FC5-ECCC5675CDEB");
+		private static readonly Guid HpProgressPluginId = new Guid("DA0E7091-F4A6-4467-9812-3C3E0DF946EA");
 		private readonly INotifier? notifier;
+		private readonly string? titleResourceKey;
 		private readonly string? descriptionResourceKey;
 
 		protected Plugin Plugin { get; }
 
 		#region metadata
 
-		public string Title => this.Plugin.Metadata.Title;
+		public string Title => this.titleResourceKey != null
+			? Controls.Globalization.ResourceService.Current[this.titleResourceKey]
+			: this.Plugin.Metadata.Title;
 
 		public string Description => this.descriptionResourceKey != null
 			? Controls.Globalization.ResourceService.Current[this.descriptionResourceKey]
@@ -57,7 +62,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 			get
 			{
 				var settings = this.Plugin.OfType<ISettings>().FirstOrDefault();
-				if (settings != null) yield return new SettingsText { Function = settings, Title = this.Plugin.Metadata.Title, };
+				if (settings != null) yield return new SettingsText { Function = settings, GetTitle = () => this.Title, };
 
 				if (this.notifier != null) yield return new NotifierText { Function = this.notifier, TestMethod = this.TestNotifier, };
 
@@ -84,11 +89,14 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 		public PluginViewModel(Plugin plugin)
 		{
 			this.Plugin = plugin;
+			this.titleResourceKey = plugin.Id == ExpeditionProgressPluginId ? "TaskbarProgress_ExpeditionTitle" : null;
 			this.descriptionResourceKey = plugin.Id == CounterPluginId ? "Counter_Description"
 				: plugin.Id == WindowsNotifierPluginId ? "WindowsNotifier_Description"
+				: plugin.Id == ExpeditionProgressPluginId ? "TaskbarProgress_ExpeditionDescription"
+				: plugin.Id == HpProgressPluginId ? "TaskbarProgress_HpDescription"
 				: null;
 
-			if (this.descriptionResourceKey != null)
+			if (this.titleResourceKey != null || this.descriptionResourceKey != null)
 			{
 				PropertyChangedEventManager.AddHandler(Controls.Globalization.ResourceService.Current, this.OnCultureChanged, "Item[]");
 			}
@@ -99,6 +107,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 
 		private void OnCultureChanged(object? sender, PropertyChangedEventArgs e)
 		{
+			this.RaisePropertyChanged(nameof(this.Title));
 			this.RaisePropertyChanged(nameof(this.Description));
 		}
 
