@@ -74,9 +74,9 @@ namespace Grabacr07.KanColleViewer.Models
 			this.notifier.Notify(notify);
 		}
 
-		public INotification CreateTest(string header = "テスト通知", string body = "これは「提督業も忙しい！」のテスト通知です。", Action? activated = null, Action<Exception>? failed = null)
+		public INotification CreateTest(string? header = null, string? body = null, Action? activated = null, Action<Exception>? failed = null)
 		{
-			return Notification.Create(Notification.Types.Test, header, body, activated ?? WindowService.Current.MainWindow.Activate, failed);
+			return Notification.Create(Notification.Types.Test, header ?? ResourceService.Current["Ui_Notification_TestTitle"], body ?? ResourceService.Current["Ui_Notification_TestBody"], activated ?? WindowService.Current.MainWindow.Activate, failed);
 		}
 
 		#region Initialize() method parts

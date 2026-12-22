@@ -1041,6 +1041,12 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_ExitDialog_Confirmation" xml:space="preserve">
     <value>「提督業も忙しい！」を終了します。よろしいですか？</value>
   </data>
+  <data name="Ui_Notification_TestTitle" xml:space="preserve">
+    <value>テスト通知</value>
+  </data>
+  <data name="Ui_Notification_TestBody" xml:space="preserve">
+    <value>これは「提督業も忙しい！」のテスト通知です。</value>
+  </data>
   <data name="Ui_Notification_Advance" xml:space="preserve">
     <value>通知を早める</value>
   </data>

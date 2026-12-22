@@ -132,6 +132,7 @@
   <data name="Quest_Title_Untaken" xml:space="preserve">
     <value>(미습득임무)</value>
   </data>
+  <data name="WindowsNotifier_Description" xml:space="preserve"><value>Windows의 토스트 알림 또는 풍선 알림을 사용하여 알립니다.</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>카운터</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>횟수 집계 기능과 출격 기록을 제공합니다.</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>애플리케이션 실행 중에 발생한 횟수만 집계합니다.</value></data>

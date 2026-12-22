@@ -15,7 +15,9 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 	public class PluginViewModel : ViewModelBase
 	{
 		private static readonly Guid CounterPluginId = new Guid("65BE3E80-8EC1-41BD-85E0-78AEFD45A757");
+		private static readonly Guid WindowsNotifierPluginId = new Guid("6EDE38C8-412D-4A73-8FE3-A9D20EB9F0D2");
 		private readonly INotifier? notifier;
+		private readonly string? descriptionResourceKey;
 
 		protected Plugin Plugin { get; }
 
@@ -23,8 +25,8 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 
 		public string Title => this.Plugin.Metadata.Title;
 
-		public string Description => this.Plugin.Id == CounterPluginId
-			? Controls.Globalization.ResourceService.Current["Counter_Description"]
+		public string Description => this.descriptionResourceKey != null
+			? Controls.Globalization.ResourceService.Current[this.descriptionResourceKey]
 			: this.Plugin.Metadata.Description;
 
 		public string Author => this.Plugin.Metadata.Author;
@@ -82,8 +84,11 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 		public PluginViewModel(Plugin plugin)
 		{
 			this.Plugin = plugin;
+			this.descriptionResourceKey = plugin.Id == CounterPluginId ? "Counter_Description"
+				: plugin.Id == WindowsNotifierPluginId ? "WindowsNotifier_Description"
+				: null;
 
-			if (plugin.Id == CounterPluginId)
+			if (this.descriptionResourceKey != null)
 			{
 				PropertyChangedEventManager.AddHandler(Controls.Globalization.ResourceService.Current, this.OnCultureChanged, "Item[]");
 			}

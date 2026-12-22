@@ -1040,6 +1040,12 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_ExitDialog_Confirmation" xml:space="preserve">
     <value>칸코레 뷰어를 종료하시겠습니까?</value>
   </data>
+  <data name="Ui_Notification_TestTitle" xml:space="preserve">
+    <value>테스트 알림</value>
+  </data>
+  <data name="Ui_Notification_TestBody" xml:space="preserve">
+    <value>KanColleViewer의 테스트 알림입니다.</value>
+  </data>
   <data name="Ui_Notification_Advance" xml:space="preserve">
     <value>알림을 미리 표시</value>
   </data>

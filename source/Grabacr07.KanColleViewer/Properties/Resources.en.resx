@@ -1040,6 +1040,12 @@ Details: {1}</value>
   <data name="Ui_ExitDialog_Confirmation" xml:space="preserve">
     <value>Are you sure you want to exit KanColleViewer?</value>
   </data>
+  <data name="Ui_Notification_TestTitle" xml:space="preserve">
+    <value>Test notification</value>
+  </data>
+  <data name="Ui_Notification_TestBody" xml:space="preserve">
+    <value>This is a test notification from KanColleViewer.</value>
+  </data>
   <data name="Ui_Notification_Advance" xml:space="preserve">
     <value>Send notifications early</value>
   </data>

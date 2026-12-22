@@ -1040,6 +1040,12 @@
   <data name="Ui_ExitDialog_Confirmation" xml:space="preserve">
     <value>确定要退出 KanColleViewer 吗？</value>
   </data>
+  <data name="Ui_Notification_TestTitle" xml:space="preserve">
+    <value>测试通知</value>
+  </data>
+  <data name="Ui_Notification_TestBody" xml:space="preserve">
+    <value>这是一条来自 KanColleViewer 的测试通知。</value>
+  </data>
   <data name="Ui_Notification_Advance" xml:space="preserve">
     <value>提前发送通知</value>
   </data>

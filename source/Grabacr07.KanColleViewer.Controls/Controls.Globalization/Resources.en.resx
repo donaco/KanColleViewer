@@ -132,6 +132,7 @@
   <data name="Quest_Title_Untaken" xml:space="preserve">
     <value>(Unknown quest)</value>
   </data>
+  <data name="WindowsNotifier_Description" xml:space="preserve"><value>Displays notifications using Windows toast or balloon notifications.</value></data>
   <data name="Counter_Title" xml:space="preserve"><value>Counter</value></data>
   <data name="Counter_Description" xml:space="preserve"><value>Provides counters and sortie history.</value></data>
   <data name="Counter_Note" xml:space="preserve"><value>Only events occurring while the application is running are counted.</value></data>
