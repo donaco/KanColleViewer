@@ -1,11 +1,13 @@
 ﻿using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 
 [assembly: AssemblyTitle("KanColleViewer.Composition")]
 [assembly: AssemblyCompany("grabacr.net")]
 [assembly: AssemblyProduct("KanColleViewer.Composition")]
 [assembly: AssemblyDescription("Interfaces for KanColleViewer plugins.")]
 [assembly: AssemblyCopyright("Copyright © 2015 Grabacr07")]
+[assembly: SupportedOSPlatform("windows")]
 
 [assembly: ComVisible(false)]
 [assembly: Guid("12295FF1-4260-44E2-8B6A-51BC7F79FFCF")]

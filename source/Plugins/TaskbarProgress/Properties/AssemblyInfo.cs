@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using System.Windows;
 
 [assembly: AssemblyTitle("提督業も忙しい！ タスク バー インジケーター プラグイン")]
@@ -7,6 +8,7 @@ using System.Windows;
 [assembly: AssemblyCompany("grabacr.net")]
 [assembly: AssemblyProduct("KanColleViewer")]
 [assembly: AssemblyCopyright("Copyright © 2016 Grabacr07")]
+[assembly: SupportedOSPlatform("windows")]
 
 [assembly: ComVisible(false)]
 [assembly: Guid("F6C12535-C1AA-49B1-B924-4098D838CBE6")]

@@ -171,6 +171,60 @@
   <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>遠征状況</value></data>
   <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>艦隊内の最大損害艦 HP</value></data>
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>全艦隊が遠征に出ていないときにエラー扱いにする</value></data>
+  <data name="MaterialChart_Description" xml:space="preserve"><value>資材の推移をグラフで表示します。</value></data>
+  <data name="MaterialChart_Title" xml:space="preserve"><value>資源一覧</value></data>
+  <data name="MaterialChart_Fuel" xml:space="preserve"><value>燃料</value></data>
+  <data name="MaterialChart_Ammunition" xml:space="preserve"><value>弾薬</value></data>
+  <data name="MaterialChart_Steel" xml:space="preserve"><value>鋼材</value></data>
+  <data name="MaterialChart_Bauxite" xml:space="preserve"><value>ボーキサイト</value></data>
+  <data name="MaterialChart_Repair" xml:space="preserve"><value>高速修復材</value></data>
+  <data name="MaterialChart_Build" xml:space="preserve"><value>高速建造材</value></data>
+  <data name="MaterialChart_Limit" xml:space="preserve"><value>回復上限</value></data>
+  <data name="MaterialChart_Senka" xml:space="preserve"><value>戦果</value></data>
+  <data name="MaterialChart_SenkaEstimated" xml:space="preserve"><value>戦果（推定）</value></data>
+  <data name="MaterialChart_Period" xml:space="preserve"><value>グラフの表示期間</value></data>
+  <data name="MaterialChart_OneDay" xml:space="preserve"><value>1日</value></data>
+  <data name="MaterialChart_OneWeek" xml:space="preserve"><value>1週間</value></data>
+  <data name="MaterialChart_OneMonth" xml:space="preserve"><value>1ヶ月</value></data>
+  <data name="MaterialChart_ThreeMonths" xml:space="preserve"><value>3ヶ月</value></data>
+  <data name="MaterialChart_OneYear" xml:space="preserve"><value>1年</value></data>
+  <data name="MaterialChart_ThreeYears" xml:space="preserve"><value>3年</value></data>
+  <data name="MaterialChart_Import" xml:space="preserve"><value>インポート</value></data>
+  <data name="MaterialChart_Export" xml:space="preserve"><value>エクスポート</value></data>
+  <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>戦果修正</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>現在の戦果を入力してください（0～9999）。</value></data>
+  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>0～9999 の整数を入力してください。</value></data>
+  <data name="MaterialChart_SenkaNotReady" xml:space="preserve"><value>戦果修正の準備ができていません。</value></data>
+  <data name="MaterialChart_Apply" xml:space="preserve"><value>修正</value></data>
+  <data name="MaterialChart_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="MaterialChart_Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="MaterialChart_ImportFilter" xml:space="preserve"><value>データファイル(*.dat)|*dat|すべてのファイル(*.*)|*.*</value></data>
+  <data name="MaterialChart_ExportFilter" xml:space="preserve"><value>データファイル (*.dat)|*.dat|CSVファイル (*.csv)|*.csv</value></data>
+  <data name="MaterialChart_ImportTitle" xml:space="preserve"><value>インポートデータの選択</value></data>
+  <data name="MaterialChart_ExportTitle" xml:space="preserve"><value>エクスポート先の選択</value></data>
+  <data name="MaterialChart_ImportConfirm" xml:space="preserve"><value>インポートすると、現在のデータは上書きされます。&#xA;よろしいですか？</value></data>
+  <data name="MaterialChart_ConfirmTitle" xml:space="preserve"><value>上書き確認</value></data>
+  <data name="MaterialChart_MigrationFailed" xml:space="preserve"><value>MaterialChart のデータ移行に失敗しました。元のデータは削除していません。&#xD;&#xA;&#xD;&#xA;エラーの詳細: {0}</value></data>
+  <data name="MaterialChart_EmptyHistory" xml:space="preserve"><value>資材履歴が空です。</value></data>
+  <data name="MaterialChart_ImportLoadFailed" xml:space="preserve"><value>資材データを読み込めませんでした。現在の履歴は変更していません。</value></data>
+  <data name="MaterialChart_LoadFailedDetail" xml:space="preserve"><value>資材データを読み込めませんでした。元ファイルを保護するため、自動保存を停止しました。</value></data>
+  <data name="MaterialChart_LoadFailed" xml:space="preserve"><value>読み込み失敗</value></data>
+  <data name="MaterialChart_ErrorCause" xml:space="preserve"><value>{0} 原因: {1}: {2}</value></data>
+  <data name="MaterialChart_SaveFailed" xml:space="preserve"><value>保存失敗</value></data>
+  <data name="MaterialChart_ImportSaveFailed" xml:space="preserve"><value>インポートした資材データを保存できませんでした。自動保存を停止しました: {0}</value></data>
+  <data name="MaterialChart_ImportComplete" xml:space="preserve"><value>インポート完了</value></data>
+  <data name="MaterialChart_ImportSuccess" xml:space="preserve"><value>資材データのインポートに成功しました。</value></data>
+  <data name="MaterialChart_SaveFailedDetail" xml:space="preserve"><value>資材データの保存に失敗しました: {0}: {1}</value></data>
+  <data name="MaterialChart_OriginalProtected" xml:space="preserve"><value>資材履歴の読み込みに失敗したため、元ファイルへの保存はできません。</value></data>
+  <data name="MaterialChart_ExportComplete" xml:space="preserve"><value>エクスポート完了</value></data>
+  <data name="MaterialChart_ExportSuccess" xml:space="preserve"><value>資材データがエクスポートされました: {0}</value></data>
+  <data name="MaterialChart_ExportFailed" xml:space="preserve"><value>エクスポート失敗</value></data>
+  <data name="MaterialChart_ExportPermissionFailed" xml:space="preserve"><value>資材データのエクスポートに失敗しました。必要なアクセス権限がない可能性があります。</value></data>
+  <data name="MaterialChart_InvalidPathDetail" xml:space="preserve"><value>無効なファイルパスが指定されました: {0}</value></data>
+  <data name="MaterialChart_ExportFailedDetail" xml:space="preserve"><value>資材データのエクスポートに失敗しました: {0}</value></data>
+  <data name="MaterialChart_EmptyPath" xml:space="preserve"><value>ファイルパスが空です。</value></data>
+  <data name="MaterialChart_BadPath" xml:space="preserve"><value>ファイルパスが無効です: {0}</value></data>
+  <data name="MaterialChart_BlockedPath" xml:space="preserve"><value>このフォルダへの書き込みは許可されていません: {0}</value></data>
   <data name="EventMap_Description" xml:space="preserve"><value>Map HPを表示します。</value></data>
   <data name="EventMap_Title" xml:space="preserve"><value>海域一覧</value></data>
   <data name="EventMap_ActiveMaps" xml:space="preserve"><value>攻略中マップ /</value></data>

@@ -171,6 +171,60 @@
   <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>远征进度</value></data>
   <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>舰队中受损最重舰娘的 HP</value></data>
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>所有舰队均未远征时显示错误状态</value></data>
+  <data name="MaterialChart_Description" xml:space="preserve"><value>以图表显示资源变化。</value></data>
+  <data name="MaterialChart_Title" xml:space="preserve"><value>资源列表</value></data>
+  <data name="MaterialChart_Fuel" xml:space="preserve"><value>燃料</value></data>
+  <data name="MaterialChart_Ammunition" xml:space="preserve"><value>弹药</value></data>
+  <data name="MaterialChart_Steel" xml:space="preserve"><value>钢材</value></data>
+  <data name="MaterialChart_Bauxite" xml:space="preserve"><value>铝土</value></data>
+  <data name="MaterialChart_Repair" xml:space="preserve"><value>高速修复材</value></data>
+  <data name="MaterialChart_Build" xml:space="preserve"><value>高速建造材</value></data>
+  <data name="MaterialChart_Limit" xml:space="preserve"><value>自然恢复上限</value></data>
+  <data name="MaterialChart_Senka" xml:space="preserve"><value>战果</value></data>
+  <data name="MaterialChart_SenkaEstimated" xml:space="preserve"><value>战果（估计）</value></data>
+  <data name="MaterialChart_Period" xml:space="preserve"><value>图表时间范围</value></data>
+  <data name="MaterialChart_OneDay" xml:space="preserve"><value>1天</value></data>
+  <data name="MaterialChart_OneWeek" xml:space="preserve"><value>1周</value></data>
+  <data name="MaterialChart_OneMonth" xml:space="preserve"><value>1个月</value></data>
+  <data name="MaterialChart_ThreeMonths" xml:space="preserve"><value>3个月</value></data>
+  <data name="MaterialChart_OneYear" xml:space="preserve"><value>1年</value></data>
+  <data name="MaterialChart_ThreeYears" xml:space="preserve"><value>3年</value></data>
+  <data name="MaterialChart_Import" xml:space="preserve"><value>导入</value></data>
+  <data name="MaterialChart_Export" xml:space="preserve"><value>导出</value></data>
+  <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>修正战果</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>请输入当前战果（0～9999）。</value></data>
+  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>请输入 0～9999 的整数。</value></data>
+  <data name="MaterialChart_SenkaNotReady" xml:space="preserve"><value>战果修正尚未就绪。</value></data>
+  <data name="MaterialChart_Apply" xml:space="preserve"><value>修正</value></data>
+  <data name="MaterialChart_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="MaterialChart_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="MaterialChart_ImportFilter" xml:space="preserve"><value>数据文件 (*.dat)|*dat|所有文件 (*.*)|*.*</value></data>
+  <data name="MaterialChart_ExportFilter" xml:space="preserve"><value>数据文件 (*.dat)|*.dat|CSV 文件 (*.csv)|*.csv</value></data>
+  <data name="MaterialChart_ImportTitle" xml:space="preserve"><value>选择导入数据</value></data>
+  <data name="MaterialChart_ExportTitle" xml:space="preserve"><value>选择导出位置</value></data>
+  <data name="MaterialChart_ImportConfirm" xml:space="preserve"><value>导入将覆盖当前数据。&#xA;是否继续？</value></data>
+  <data name="MaterialChart_ConfirmTitle" xml:space="preserve"><value>确认覆盖</value></data>
+  <data name="MaterialChart_MigrationFailed" xml:space="preserve"><value>MaterialChart 数据迁移失败，原始数据未被删除。&#xD;&#xA;&#xD;&#xA;错误详情：{0}</value></data>
+  <data name="MaterialChart_EmptyHistory" xml:space="preserve"><value>资源历史为空。</value></data>
+  <data name="MaterialChart_ImportLoadFailed" xml:space="preserve"><value>无法加载资源数据，当前历史未更改。</value></data>
+  <data name="MaterialChart_LoadFailedDetail" xml:space="preserve"><value>无法加载资源数据。为保护原始文件，已停止自动保存。</value></data>
+  <data name="MaterialChart_LoadFailed" xml:space="preserve"><value>加载失败</value></data>
+  <data name="MaterialChart_ErrorCause" xml:space="preserve"><value>{0} 原因：{1}: {2}</value></data>
+  <data name="MaterialChart_SaveFailed" xml:space="preserve"><value>保存失败</value></data>
+  <data name="MaterialChart_ImportSaveFailed" xml:space="preserve"><value>无法保存导入的资源数据，已停止自动保存：{0}</value></data>
+  <data name="MaterialChart_ImportComplete" xml:space="preserve"><value>导入完成</value></data>
+  <data name="MaterialChart_ImportSuccess" xml:space="preserve"><value>资源数据导入成功。</value></data>
+  <data name="MaterialChart_SaveFailedDetail" xml:space="preserve"><value>无法保存资源数据：{0}: {1}</value></data>
+  <data name="MaterialChart_OriginalProtected" xml:space="preserve"><value>由于加载资源历史失败，无法保存到原始文件。</value></data>
+  <data name="MaterialChart_ExportComplete" xml:space="preserve"><value>导出完成</value></data>
+  <data name="MaterialChart_ExportSuccess" xml:space="preserve"><value>资源数据已导出至：{0}</value></data>
+  <data name="MaterialChart_ExportFailed" xml:space="preserve"><value>导出失败</value></data>
+  <data name="MaterialChart_ExportPermissionFailed" xml:space="preserve"><value>无法导出资源数据，可能缺少必要的访问权限。</value></data>
+  <data name="MaterialChart_InvalidPathDetail" xml:space="preserve"><value>指定的文件路径无效：{0}</value></data>
+  <data name="MaterialChart_ExportFailedDetail" xml:space="preserve"><value>无法导出资源数据：{0}</value></data>
+  <data name="MaterialChart_EmptyPath" xml:space="preserve"><value>文件路径为空。</value></data>
+  <data name="MaterialChart_BadPath" xml:space="preserve"><value>文件路径无效：{0}</value></data>
+  <data name="MaterialChart_BlockedPath" xml:space="preserve"><value>不允许写入此文件夹：{0}</value></data>
   <data name="EventMap_Description" xml:space="preserve"><value>显示海域 HP。</value></data>
   <data name="EventMap_Title" xml:space="preserve"><value>海域列表</value></data>
   <data name="EventMap_ActiveMaps" xml:space="preserve"><value>攻略中海域 /</value></data>

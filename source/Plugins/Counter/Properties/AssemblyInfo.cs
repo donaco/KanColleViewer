@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using System.Windows;
 
 [assembly: AssemblyTitle("提督業も忙しい！ カウンター プラグイン")]
@@ -7,6 +8,7 @@ using System.Windows;
 [assembly: AssemblyCompany("grabacr.net")]
 [assembly: AssemblyProduct("KanColleViewer")]
 [assembly: AssemblyCopyright("Copyright © 2014 Grabacr07")]
+[assembly: SupportedOSPlatform("windows")]
 
 [assembly: ComVisible(false)]
 [assembly: Guid("DC818924-FEFB-4C99-B6DE-337D06D2F094")]

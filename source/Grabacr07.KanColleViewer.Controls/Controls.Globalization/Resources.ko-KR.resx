@@ -171,6 +171,60 @@
   <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>원정 진행 상황</value></data>
   <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>함대에서 가장 손상된 함선의 HP</value></data>
   <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>모든 함대가 원정 중이 아닐 때 오류로 표시</value></data>
+  <data name="MaterialChart_Description" xml:space="preserve"><value>자원 변화를 그래프로 표시합니다.</value></data>
+  <data name="MaterialChart_Title" xml:space="preserve"><value>자원 목록</value></data>
+  <data name="MaterialChart_Fuel" xml:space="preserve"><value>연료</value></data>
+  <data name="MaterialChart_Ammunition" xml:space="preserve"><value>탄약</value></data>
+  <data name="MaterialChart_Steel" xml:space="preserve"><value>강재</value></data>
+  <data name="MaterialChart_Bauxite" xml:space="preserve"><value>보크사이트</value></data>
+  <data name="MaterialChart_Repair" xml:space="preserve"><value>고속수복재</value></data>
+  <data name="MaterialChart_Build" xml:space="preserve"><value>고속건조재</value></data>
+  <data name="MaterialChart_Limit" xml:space="preserve"><value>자연 회복 상한</value></data>
+  <data name="MaterialChart_Senka" xml:space="preserve"><value>전과</value></data>
+  <data name="MaterialChart_SenkaEstimated" xml:space="preserve"><value>전과 (추정)</value></data>
+  <data name="MaterialChart_Period" xml:space="preserve"><value>그래프 표시 기간</value></data>
+  <data name="MaterialChart_OneDay" xml:space="preserve"><value>1일</value></data>
+  <data name="MaterialChart_OneWeek" xml:space="preserve"><value>1주</value></data>
+  <data name="MaterialChart_OneMonth" xml:space="preserve"><value>1개월</value></data>
+  <data name="MaterialChart_ThreeMonths" xml:space="preserve"><value>3개월</value></data>
+  <data name="MaterialChart_OneYear" xml:space="preserve"><value>1년</value></data>
+  <data name="MaterialChart_ThreeYears" xml:space="preserve"><value>3년</value></data>
+  <data name="MaterialChart_Import" xml:space="preserve"><value>가져오기</value></data>
+  <data name="MaterialChart_Export" xml:space="preserve"><value>내보내기</value></data>
+  <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>전과 수정</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>현재 전과를 입력하세요 (0～9999).</value></data>
+  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>0～9999 사이의 정수를 입력하세요.</value></data>
+  <data name="MaterialChart_SenkaNotReady" xml:space="preserve"><value>전과 수정을 준비하지 못했습니다.</value></data>
+  <data name="MaterialChart_Apply" xml:space="preserve"><value>적용</value></data>
+  <data name="MaterialChart_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="MaterialChart_Unknown" xml:space="preserve"><value>알 수 없음</value></data>
+  <data name="MaterialChart_ImportFilter" xml:space="preserve"><value>데이터 파일 (*.dat)|*dat|모든 파일 (*.*)|*.*</value></data>
+  <data name="MaterialChart_ExportFilter" xml:space="preserve"><value>데이터 파일 (*.dat)|*.dat|CSV 파일 (*.csv)|*.csv</value></data>
+  <data name="MaterialChart_ImportTitle" xml:space="preserve"><value>가져올 데이터 선택</value></data>
+  <data name="MaterialChart_ExportTitle" xml:space="preserve"><value>내보낼 위치 선택</value></data>
+  <data name="MaterialChart_ImportConfirm" xml:space="preserve"><value>가져오면 현재 데이터를 덮어씁니다.&#xA;계속하시겠습니까?</value></data>
+  <data name="MaterialChart_ConfirmTitle" xml:space="preserve"><value>덮어쓰기 확인</value></data>
+  <data name="MaterialChart_MigrationFailed" xml:space="preserve"><value>MaterialChart 데이터 이전에 실패했습니다. 원본 데이터는 삭제되지 않았습니다.&#xD;&#xA;&#xD;&#xA;오류: {0}</value></data>
+  <data name="MaterialChart_EmptyHistory" xml:space="preserve"><value>자원 기록이 비어 있습니다.</value></data>
+  <data name="MaterialChart_ImportLoadFailed" xml:space="preserve"><value>자원 데이터를 불러오지 못했습니다. 현재 기록은 변경되지 않았습니다.</value></data>
+  <data name="MaterialChart_LoadFailedDetail" xml:space="preserve"><value>자원 데이터를 불러오지 못했습니다. 원본 파일을 보호하기 위해 자동 저장을 중지했습니다.</value></data>
+  <data name="MaterialChart_LoadFailed" xml:space="preserve"><value>불러오기 실패</value></data>
+  <data name="MaterialChart_ErrorCause" xml:space="preserve"><value>{0} 원인: {1}: {2}</value></data>
+  <data name="MaterialChart_SaveFailed" xml:space="preserve"><value>저장 실패</value></data>
+  <data name="MaterialChart_ImportSaveFailed" xml:space="preserve"><value>가져온 자원 데이터를 저장하지 못해 자동 저장을 중지했습니다: {0}</value></data>
+  <data name="MaterialChart_ImportComplete" xml:space="preserve"><value>가져오기 완료</value></data>
+  <data name="MaterialChart_ImportSuccess" xml:space="preserve"><value>자원 데이터를 가져왔습니다.</value></data>
+  <data name="MaterialChart_SaveFailedDetail" xml:space="preserve"><value>자원 데이터 저장 실패: {0}: {1}</value></data>
+  <data name="MaterialChart_OriginalProtected" xml:space="preserve"><value>자원 기록을 불러오지 못하여 원본 파일에 저장할 수 없습니다.</value></data>
+  <data name="MaterialChart_ExportComplete" xml:space="preserve"><value>내보내기 완료</value></data>
+  <data name="MaterialChart_ExportSuccess" xml:space="preserve"><value>자원 데이터를 내보냈습니다: {0}</value></data>
+  <data name="MaterialChart_ExportFailed" xml:space="preserve"><value>내보내기 실패</value></data>
+  <data name="MaterialChart_ExportPermissionFailed" xml:space="preserve"><value>자원 데이터를 내보내지 못했습니다. 필요한 접근 권한이 없을 수 있습니다.</value></data>
+  <data name="MaterialChart_InvalidPathDetail" xml:space="preserve"><value>잘못된 파일 경로입니다: {0}</value></data>
+  <data name="MaterialChart_ExportFailedDetail" xml:space="preserve"><value>자원 데이터를 내보내지 못했습니다: {0}</value></data>
+  <data name="MaterialChart_EmptyPath" xml:space="preserve"><value>파일 경로가 비어 있습니다.</value></data>
+  <data name="MaterialChart_BadPath" xml:space="preserve"><value>파일 경로가 올바르지 않습니다: {0}</value></data>
+  <data name="MaterialChart_BlockedPath" xml:space="preserve"><value>이 폴더에 쓸 수 없습니다: {0}</value></data>
   <data name="EventMap_Description" xml:space="preserve"><value>해역 HP를 표시합니다.</value></data>
   <data name="EventMap_Title" xml:space="preserve"><value>해역 목록</value></data>
   <data name="EventMap_ActiveMaps" xml:space="preserve"><value>공략 중인 해역 /</value></data>
