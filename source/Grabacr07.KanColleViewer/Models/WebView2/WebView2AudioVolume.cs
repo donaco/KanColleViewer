@@ -11,7 +11,11 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 {
 	internal static class WebView2AudioVolume
 	{
-		public static void Adjust(ISet<uint> processIds, int steps)
+		public static float Get(ISet<uint> processIds) => GetOrAdjust(processIds, null);
+
+		public static float Adjust(ISet<uint> processIds, int steps) => GetOrAdjust(processIds, steps);
+
+		private static float GetOrAdjust(ISet<uint> processIds, int? steps)
 		{
 			var deviceEnumeratorType = Type.GetTypeFromCLSID(new Guid(ComCLSIDs.MMDeviceEnumeratorCLSID))
 				?? throw new InvalidOperationException("音声デバイスの種類を取得できません。");
@@ -20,7 +24,8 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 			deviceEnumerator.EnumAudioEndpoints(EDataFlow.eRender, 1, out var devices).ThrowIfError();
 			devices.GetCount(out var deviceCount).ThrowIfError();
 
-			var adjusted = false;
+			float? displayedVolume = null;
+			var displayedActiveVolume = false;
 			for (uint deviceIndex = 0; deviceIndex < deviceCount; deviceIndex++)
 			{
 				devices.Item(deviceIndex, out var device).ThrowIfError();
@@ -41,15 +46,24 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 					if (!processIds.Contains(processId)) continue;
 
 					var volume = (ISimpleAudioVolume)session;
-					volume.GetMasterVolume(out var currentVolume).ThrowIfError();
-					var newVolume = Math.Clamp(currentVolume + steps * 0.05f, 0f, 1f);
-					volume.SetMasterVolume(newVolume, Guid.Empty).ThrowIfError();
-					adjusted = true;
+					if (steps is int adjustment)
+					{
+						volume.GetMasterVolume(out var currentVolume).ThrowIfError();
+						var newVolume = Math.Clamp(currentVolume + adjustment * 0.05f, 0f, 1f);
+						volume.SetMasterVolume(newVolume, Guid.Empty).ThrowIfError();
+					}
+					var isActive = state == AudioSessionState.AudioSessionStateActive;
+					if (displayedVolume is null || (isActive && !displayedActiveVolume))
+					{
+						volume.GetMasterVolume(out var actualVolume).ThrowIfError();
+						displayedVolume = actualVolume;
+						displayedActiveVolume = isActive;
+					}
 				}
 			}
 
-			if (!adjusted)
-				throw new InvalidOperationException("ブラウザーの音声セッションが見つかりません。音声の再生中にもう一度お試しください。");
+			return displayedVolume
+				?? throw new InvalidOperationException("ブラウザーの音声セッションが見つかりません。音声の再生中にもう一度お試しください。");
 		}
 	}
 }

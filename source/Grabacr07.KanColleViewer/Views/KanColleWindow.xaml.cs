@@ -56,7 +56,19 @@ namespace Grabacr07.KanColleViewer.Views
 				StatusService.Current.Notify("ブラウザーが利用できないため音量を変更できません。");
 				return;
 			}
-			this.browserHost.AdjustVolume(steps);
+			if (this.browserHost.AdjustVolume(steps) is float volume && sender is KanColleWindowButtons buttons)
+				buttons.ShowVolume(volume);
+		}
+
+		private void HandleVolumeDisplayRequested(object? sender, EventArgs e)
+		{
+			if (this.browserHost is null)
+			{
+				StatusService.Current.Notify("ブラウザーが利用できないため音量を表示できません。");
+				return;
+			}
+			if (this.browserHost.GetVolume() is float volume && sender is KanColleWindowButtons buttons)
+				buttons.ShowVolume(volume);
 		}
 
 		private void HandleKanColleHostSizeChangeRequested(object? sender, Size size)

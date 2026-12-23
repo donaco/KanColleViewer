@@ -10,15 +10,62 @@
 			 d:DataContext="{d:DesignInstance vm:KanColleWindowViewModel}">
 
 	<StackPanel Orientation="Horizontal">
-		<metro2:CallMethodButton DataContext="{Binding Volume}"
+		<metro2:CallMethodButton x:Name="volumeButton"
+								 DataContext="{Binding Volume}"
 								 MethodName="ToggleMute"
 								 Click="HandleVolumeClick"
+								 MouseEnter="HandleVolumeMouseEnter"
+								 MouseLeave="HandleVolumeMouseLeave"
 								 MouseWheel="HandleVolumeMouseWheel"
 								 Style="{DynamicResource CircleButtonStyleKey}"
 								 Width="42"
 								 Height="42"
 								 Margin="6"
 								 Padding="-0.75">
+			<metro2:CallMethodButton.Template>
+				<ControlTemplate TargetType="{x:Type Button}">
+					<Border x:Name="border"
+							Background="{TemplateBinding Background}"
+							BorderBrush="{TemplateBinding BorderBrush}"
+							BorderThickness="{TemplateBinding BorderThickness}"
+							CornerRadius="100"
+							SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+						<Grid>
+							<Ellipse x:Name="volumeIndicator" Fill="{DynamicResource AccentBrushKey}" IsHitTestVisible="False">
+								<Ellipse.OpacityMask>
+									<LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+										<GradientStop Color="White" Offset="0" />
+										<GradientStop Color="White" Offset="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, FallbackValue=0, TargetNullValue=0}" />
+										<GradientStop Color="Transparent" Offset="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, FallbackValue=0, TargetNullValue=0}" />
+										<GradientStop Color="Transparent" Offset="1" />
+									</LinearGradientBrush>
+								</Ellipse.OpacityMask>
+							</Ellipse>
+							<ContentPresenter Margin="{TemplateBinding Padding}"
+											  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+											  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+						</Grid>
+					</Border>
+					<ControlTemplate.Triggers>
+						<DataTrigger Binding="{Binding IsMute}" Value="True">
+							<Setter TargetName="volumeIndicator" Property="Visibility" Value="Collapsed" />
+						</DataTrigger>
+						<Trigger Property="IsMouseOver" Value="True">
+							<Setter TargetName="border" Property="Background" Value="{DynamicResource ActiveBackgroundBrushKey}" />
+							<Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource CircleButtonBorderBrushKey}" />
+							<Setter Property="Foreground" Value="{DynamicResource ActiveForegroundBrushKey}" />
+						</Trigger>
+						<Trigger Property="IsPressed" Value="True">
+							<Setter TargetName="border" Property="Background" Value="{DynamicResource AccentBrushKey}" />
+							<Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource AccentBrushKey}" />
+							<Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrushKey}" />
+						</Trigger>
+						<Trigger Property="IsEnabled" Value="False">
+							<Setter Property="Opacity" Value="0.6" />
+						</Trigger>
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+			</metro2:CallMethodButton.Template>
 			<Viewbox Margin="8">
 				<Path Stretch="Uniform"
 					  Fill="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Button}}, Path=Foreground}"

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows;
 using System.Windows.Input;
 using Grabacr07.KanColleViewer.Models.Settings;
@@ -11,11 +11,23 @@ namespace Grabacr07.KanColleViewer.Views
 		private int accumulatedWheelDelta;
 
 		public event EventHandler<int>? VolumeChangeRequested;
+		public event EventHandler? VolumeDisplayRequested;
 
 		public KanColleWindowButtons()
 		{
 			this.InitializeComponent();
+			this.volumeButton.Tag = 0d;
 		}
+
+		internal void ShowVolume(float volume)
+		{
+			if (this.volumeButton.IsMouseOver)
+				this.volumeButton.Tag = Math.Clamp((double)volume, 0d, 1d);
+		}
+
+		private void HandleVolumeMouseEnter(object sender, MouseEventArgs e) => this.VolumeDisplayRequested?.Invoke(this, EventArgs.Empty);
+
+		private void HandleVolumeMouseLeave(object sender, MouseEventArgs e) => this.volumeButton.Tag = 0d;
 
 		private void HandleVolumeClick(object sender, RoutedEventArgs e) => this.accumulatedWheelDelta = 0;
 
