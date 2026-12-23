@@ -104,6 +104,7 @@
 						   DockPanel.Dock="Top"
 						   MaxWidth="{Binding ToolAreaMaxWidth}">
 					<views:KanColleWindowButtons DockPanel.Dock="Right"
+												 VolumeChangeRequested="HandleVolumeChangeRequested"
 												 Margin="8,4,4,4" />
 					<ContentControl Content="{Binding Content}">
 						<ContentControl.Resources>

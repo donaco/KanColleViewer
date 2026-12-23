@@ -12,6 +12,8 @@
 	<StackPanel Orientation="Horizontal">
 		<metro2:CallMethodButton DataContext="{Binding Volume}"
 								 MethodName="ToggleMute"
+								 Click="HandleVolumeClick"
+								 MouseWheel="HandleVolumeMouseWheel"
 								 Style="{DynamicResource CircleButtonStyleKey}"
 								 Width="42"
 								 Height="42"

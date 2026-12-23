@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Kcv.Controls;
 using Kcv.Lifetime;
@@ -17,6 +18,7 @@ namespace Grabacr07.KanColleViewer.Views
 		private readonly CompositeDisposable compositeDisposable = new CompositeDisposable();
 		private Size? previousBrowserSize;
 		private Dock? previousDock;
+		private Controls.WebView2KanColleHost? browserHost;
 
 
 		public KanColleWindow()
@@ -32,6 +34,7 @@ namespace Grabacr07.KanColleViewer.Views
 		{
 			if (sender is not Controls.WebView2KanColleHost host) return;
 
+			this.browserHost = host;
 			host.OwnerSizeChangeRequested -= this.HandleKanColleHostSizeChangeRequested;
 			host.OwnerSizeChangeRequested += this.HandleKanColleHostSizeChangeRequested;
 			host.ApplySize();
@@ -40,7 +43,20 @@ namespace Grabacr07.KanColleViewer.Views
 		private void HandleBrowserHostUnloaded(object sender, RoutedEventArgs e)
 		{
 			if (sender is Controls.WebView2KanColleHost host)
+			{
 				host.OwnerSizeChangeRequested -= this.HandleKanColleHostSizeChangeRequested;
+				if (this.browserHost == host) this.browserHost = null;
+			}
+		}
+
+		private void HandleVolumeChangeRequested(object? sender, int steps)
+		{
+			if (this.browserHost is null)
+			{
+				StatusService.Current.Notify("ブラウザーが利用できないため音量を変更できません。");
+				return;
+			}
+			this.browserHost.AdjustVolume(steps);
 		}
 
 		private void HandleKanColleHostSizeChangeRequested(object? sender, Size size)

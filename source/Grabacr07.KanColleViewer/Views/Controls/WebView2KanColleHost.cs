@@ -767,6 +767,13 @@ namespace Grabacr07.KanColleViewer.Views.Controls
 				this.RunBrowserAction(() => this.browser.CoreWebView2.IsMuted = GeneralSettings.IsMuted.Value);
 		}
 
+		internal void AdjustVolume(int steps) => this.RunBrowserAction(() =>
+		{
+			var processIds = this.browser.CoreWebView2.Environment.GetProcessInfos()
+				.Select(process => unchecked((uint)process.ProcessId)).ToHashSet();
+			WebView2AudioVolume.Adjust(processIds, steps);
+		});
+
 		internal void ApplySize()
 		{
 			if (this.disposed) return;
