@@ -579,7 +579,10 @@
     <value>保存屏幕截图</value>
   </data>
   <data name="Ui_KanColleWindow_Mute" xml:space="preserve">
-    <value>点击静音，滚动调节音量</value>
+    <value>点击静音</value>
+  </data>
+  <data name="Ui_KanColleWindow_AdjustVolume" xml:space="preserve">
+    <value>滚动调节音量</value>
   </data>
   <data name="Ui_KanColleWindow_Unmute" xml:space="preserve">
     <value>点击取消静音</value>

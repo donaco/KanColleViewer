@@ -57,7 +57,7 @@ namespace Grabacr07.KanColleViewer.Views
 				return;
 			}
 			if (this.browserHost.AdjustVolume(steps) is float volume && sender is KanColleWindowButtons buttons)
-				buttons.ShowVolume(volume);
+				buttons.ShowVolume(volume, openToolTip: true);
 		}
 
 		private void HandleVolumeDisplayRequested(object? sender, EventArgs e)

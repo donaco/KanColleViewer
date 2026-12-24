@@ -16,18 +16,25 @@ namespace Grabacr07.KanColleViewer.Views
 		public KanColleWindowButtons()
 		{
 			this.InitializeComponent();
-			this.volumeButton.Tag = 0d;
+			this.volumeToolTip.PlacementTarget = this.volumeButton;
 		}
 
-		internal void ShowVolume(float volume)
+		internal void ShowVolume(float volume, bool openToolTip = false)
 		{
 			if (this.volumeButton.IsMouseOver)
+			{
 				this.volumeButton.Tag = Math.Clamp((double)volume, 0d, 1d);
+				if (openToolTip) this.volumeToolTip.IsOpen = true;
+			}
 		}
 
 		private void HandleVolumeMouseEnter(object sender, MouseEventArgs e) => this.VolumeDisplayRequested?.Invoke(this, EventArgs.Empty);
 
-		private void HandleVolumeMouseLeave(object sender, MouseEventArgs e) => this.volumeButton.Tag = 0d;
+		private void HandleVolumeMouseLeave(object sender, MouseEventArgs e)
+		{
+			this.volumeToolTip.IsOpen = false;
+			this.volumeButton.Tag = null;
+		}
 
 		private void HandleVolumeClick(object sender, RoutedEventArgs e) => this.accumulatedWheelDelta = 0;
 

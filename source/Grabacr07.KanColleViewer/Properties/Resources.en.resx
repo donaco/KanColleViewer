@@ -579,7 +579,10 @@
     <value>Save a screenshot</value>
   </data>
   <data name="Ui_KanColleWindow_Mute" xml:space="preserve">
-    <value>Click to mute; scroll to adjust volume</value>
+    <value>Click to mute</value>
+  </data>
+  <data name="Ui_KanColleWindow_AdjustVolume" xml:space="preserve">
+    <value>Scroll to adjust volume</value>
   </data>
   <data name="Ui_KanColleWindow_Unmute" xml:space="preserve">
     <value>Click to unmute</value>

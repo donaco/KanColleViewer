@@ -24,17 +24,44 @@
 								 Margin="6"
 								 Padding="-0.75">
 			<metro2:CallMethodButton.ToolTip>
-				<ToolTip>
-					<ToolTip.Style>
-						<Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource ThemedToolTipStyleKey}">
-							<Setter Property="Content" Value="{Binding [Ui_KanColleWindow_Mute], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-							<Style.Triggers>
-								<DataTrigger Binding="{Binding PlacementTarget.DataContext.IsMute, RelativeSource={RelativeSource Self}}" Value="True">
-									<Setter Property="Content" Value="{Binding [Ui_KanColleWindow_Unmute], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-								</DataTrigger>
-							</Style.Triggers>
-						</Style>
-					</ToolTip.Style>
+				<ToolTip x:Name="volumeToolTip" Style="{StaticResource ThemedToolTipStyleKey}">
+					<StackPanel>
+						<TextBlock>
+							<TextBlock.Style>
+								<Style TargetType="{x:Type TextBlock}">
+									<Setter Property="Text" Value="{Binding [Ui_KanColleWindow_Mute], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding PlacementTarget.DataContext.IsMute, RelativeSource={RelativeSource AncestorType={x:Type ToolTip}}}" Value="True">
+											<Setter Property="Text" Value="{Binding [Ui_KanColleWindow_Unmute], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+						<StackPanel Orientation="Horizontal">
+							<StackPanel.Style>
+								<Style TargetType="{x:Type StackPanel}">
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding PlacementTarget.DataContext.IsMute, RelativeSource={RelativeSource AncestorType={x:Type ToolTip}}}" Value="True">
+											<Setter Property="Visibility" Value="Collapsed" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</StackPanel.Style>
+							<TextBlock Text="{Binding [Ui_KanColleWindow_AdjustVolume], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+							<TextBlock Text="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource AncestorType={x:Type ToolTip}}, StringFormat={} - {0:0%}}">
+								<TextBlock.Style>
+									<Style TargetType="{x:Type TextBlock}">
+										<Style.Triggers>
+											<DataTrigger Binding="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource AncestorType={x:Type ToolTip}}}" Value="{x:Null}">
+												<Setter Property="Visibility" Value="Collapsed" />
+											</DataTrigger>
+										</Style.Triggers>
+									</Style>
+								</TextBlock.Style>
+							</TextBlock>
+						</StackPanel>
+					</StackPanel>
 				</ToolTip>
 			</metro2:CallMethodButton.ToolTip>
 			<metro2:CallMethodButton.Template>

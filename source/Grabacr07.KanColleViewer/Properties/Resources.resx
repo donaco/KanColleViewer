@@ -579,7 +579,10 @@
     <value>クリックして画面を保存</value>
   </data>
   <data name="Ui_KanColleWindow_Mute" xml:space="preserve">
-    <value>クリックしてミュート　スクロールで音量調整</value>
+    <value>クリックしてミュート</value>
+  </data>
+  <data name="Ui_KanColleWindow_AdjustVolume" xml:space="preserve">
+    <value>スクロールで音量調整</value>
   </data>
   <data name="Ui_KanColleWindow_Unmute" xml:space="preserve">
     <value>クリックしてミュート解除</value>
