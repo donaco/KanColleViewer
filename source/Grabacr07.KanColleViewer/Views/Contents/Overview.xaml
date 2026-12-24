@@ -149,6 +149,10 @@
 																  SharedSizeGroup="HP" />
 												<ColumnDefinition Width="Auto"
 																  SharedSizeGroup="Condition" />
+												<ColumnDefinition Width="Auto"
+																  SharedSizeGroup="SlotItems" />
+												<ColumnDefinition Width="Auto"
+																  SharedSizeGroup="ExSlotItem" />
 											</Grid.ColumnDefinitions>
 
 											<TextBlock ToolTipService.Placement="Relative"
@@ -221,6 +225,36 @@
 												<Run Text="condition"
 													 FontSize="9" />
 											</TextBlock>
+
+											<ItemsControl Grid.Column="4"
+															  ItemsSource="{Binding Ship.Slots}"
+															  Margin="7,0"
+															  VerticalAlignment="Center">
+												<ItemsControl.ItemsPanel>
+													<ItemsPanelTemplate>
+														<StackPanel Orientation="Horizontal" />
+													</ItemsPanelTemplate>
+												</ItemsControl.ItemsPanel>
+												<ItemsControl.ItemTemplate>
+													<DataTemplate>
+														<kcvc:SlotItemIcon Type="{Binding Item.Info.IconType}"
+																			   ToolTip="{Binding Item.NameWithLevel}"
+																			   Margin="3,0"
+																			   Visibility="{Binding Equipped, Converter={StaticResource BooleanToVisibilityConverter}}" />
+													</DataTemplate>
+												</ItemsControl.ItemTemplate>
+											</ItemsControl>
+
+											<DockPanel Grid.Column="5"
+														   VerticalAlignment="Center"
+														   Visibility="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}">
+												<Rectangle Width="1"
+															   Style="{DynamicResource SeparatorRectangleStyleKey}"
+															   Margin="5,4,0,3" />
+												<kcvc:SlotItemIcon Type="{Binding Ship.ExSlot.Item.Info.IconType}"
+																		   ToolTip="{Binding Ship.ExSlot.Item.NameWithLevel}"
+																		   Margin="3,0" />
+											</DockPanel>
 										</Grid>
 										<Rectangle Height=".99"
 												   Margin="0,4,0,0"
