@@ -28,7 +28,11 @@ namespace Grabacr07.KanColleViewer.Views
 			}
 		}
 
-		private void HandleVolumeMouseEnter(object sender, MouseEventArgs e) => this.VolumeDisplayRequested?.Invoke(this, EventArgs.Empty);
+		private void HandleVolumeMouseEnter(object sender, MouseEventArgs e)
+		{
+			if (GeneralSettings.IsMuted.Value) return;
+			this.VolumeDisplayRequested?.Invoke(this, EventArgs.Empty);
+		}
 
 		private void HandleVolumeMouseLeave(object sender, MouseEventArgs e)
 		{

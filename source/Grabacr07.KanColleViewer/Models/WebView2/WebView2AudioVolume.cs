@@ -11,11 +11,12 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 {
 	internal static class WebView2AudioVolume
 	{
-		public static float Get(ISet<uint> processIds) => GetOrAdjust(processIds, null);
+		public static float? Get(ISet<uint> processIds) => GetOrAdjust(processIds, null);
 
-		public static float Adjust(ISet<uint> processIds, int steps) => GetOrAdjust(processIds, steps);
+		public static float Adjust(ISet<uint> processIds, int steps) => GetOrAdjust(processIds, steps)
+			?? throw new InvalidOperationException("ブラウザーの音声セッションが見つかりません。音声の再生中にもう一度お試しください。");
 
-		private static float GetOrAdjust(ISet<uint> processIds, int? steps)
+		private static float? GetOrAdjust(ISet<uint> processIds, int? steps)
 		{
 			var deviceEnumeratorType = Type.GetTypeFromCLSID(new Guid(ComCLSIDs.MMDeviceEnumeratorCLSID))
 				?? throw new InvalidOperationException("音声デバイスの種類を取得できません。");
@@ -61,9 +62,7 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 					}
 				}
 			}
-
-			return displayedVolume
-				?? throw new InvalidOperationException("ブラウザーの音声セッションが見つかりません。音声の再生中にもう一度お試しください。");
+			return displayedVolume;
 		}
 	}
 }
