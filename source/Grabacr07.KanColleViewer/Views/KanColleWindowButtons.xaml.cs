@@ -9,9 +9,13 @@ namespace Grabacr07.KanColleViewer.Views
 	{
 		private const int MouseWheelDelta = 120;
 		private int accumulatedWheelDelta;
+		private long volumeDisplayVersion;
 
 		public event EventHandler<int>? VolumeChangeRequested;
 		public event EventHandler? VolumeDisplayRequested;
+
+		internal long VolumeDisplayVersion => this.volumeDisplayVersion;
+		internal bool CanDisplayVolume => this.volumeButton.IsMouseOver && !GeneralSettings.IsMuted.Value;
 
 		public KanColleWindowButtons()
 		{
@@ -30,17 +34,33 @@ namespace Grabacr07.KanColleViewer.Views
 
 		private void HandleVolumeMouseEnter(object sender, MouseEventArgs e)
 		{
+			this.volumeDisplayVersion++;
 			if (GeneralSettings.IsMuted.Value) return;
 			this.VolumeDisplayRequested?.Invoke(this, EventArgs.Empty);
 		}
 
 		private void HandleVolumeMouseLeave(object sender, MouseEventArgs e)
 		{
+			this.volumeDisplayVersion++;
 			this.volumeToolTip.IsOpen = false;
 			this.volumeButton.Tag = null;
 		}
 
-		private void HandleVolumeClick(object sender, RoutedEventArgs e) => this.accumulatedWheelDelta = 0;
+		private void HandleVolumeClick(object sender, RoutedEventArgs e)
+		{
+			this.volumeDisplayVersion++;
+			this.accumulatedWheelDelta = 0;
+			this.volumeButton.Tag = null;
+
+			if (GeneralSettings.IsMuted.Value)
+			{
+				// Click is raised before CallMethodButton invokes ToggleMute.
+				this.Dispatcher.BeginInvoke(new Action(() =>
+				{
+					if (this.CanDisplayVolume) this.VolumeDisplayRequested?.Invoke(this, EventArgs.Empty);
+				}));
+			}
+		}
 
 		private void HandleVolumeMouseWheel(object sender, MouseWheelEventArgs e)
 		{
@@ -54,7 +74,11 @@ namespace Grabacr07.KanColleViewer.Views
 			this.accumulatedWheelDelta += e.Delta;
 			var steps = this.accumulatedWheelDelta / MouseWheelDelta;
 			this.accumulatedWheelDelta %= MouseWheelDelta;
-			if (steps != 0) this.VolumeChangeRequested?.Invoke(this, steps);
+			if (steps != 0)
+			{
+				this.volumeDisplayVersion++;
+				this.VolumeChangeRequested?.Invoke(this, steps);
+			}
 		}
 	}
 }

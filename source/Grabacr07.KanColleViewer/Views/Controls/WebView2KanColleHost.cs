@@ -767,23 +767,29 @@ namespace Grabacr07.KanColleViewer.Views.Controls
 				this.RunBrowserAction(() => this.browser.CoreWebView2.IsMuted = GeneralSettings.IsMuted.Value);
 		}
 
-		internal float? GetVolume() => this.GetOrAdjustVolume(null);
+		internal async Task<float?> GetVolumeAsync()
+		{
+			HashSet<uint>? processIds = null;
+			this.RunBrowserAction(() => processIds = this.GetBrowserProcessIds());
+			if (processIds is null) return null;
 
-		internal float? AdjustVolume(int steps) => this.GetOrAdjustVolume(steps);
+			try { return await Task.Run(() => WebView2AudioVolume.Get(processIds)); }
+			catch (Exception ex)
+			{
+				this.ReportError($"ブラウザー操作に失敗しました: {ex.GetType().Name}: {ex.Message}");
+				return null;
+			}
+		}
 
-		private float? GetOrAdjustVolume(int? steps)
+		internal float? AdjustVolume(int steps)
 		{
 			float? volume = null;
-			this.RunBrowserAction(() =>
-			{
-				var processIds = this.browser.CoreWebView2.Environment.GetProcessInfos()
-					.Select(process => unchecked((uint)process.ProcessId)).ToHashSet();
-				volume = steps is int adjustment
-					? WebView2AudioVolume.Adjust(processIds, adjustment)
-					: WebView2AudioVolume.Get(processIds);
-			});
+			this.RunBrowserAction(() => volume = WebView2AudioVolume.Adjust(this.GetBrowserProcessIds(), steps));
 			return volume;
 		}
+
+		private HashSet<uint> GetBrowserProcessIds() => this.browser.CoreWebView2.Environment.GetProcessInfos()
+			.Select(process => unchecked((uint)process.ProcessId)).ToHashSet();
 
 		internal void ApplySize()
 		{
