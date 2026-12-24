@@ -22,6 +22,9 @@
 			 d:DesignHeight="333">
 	<UserControl.Resources>
 		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="SlotItemTemplate.xaml" />
+			</ResourceDictionary.MergedDictionaries>
 			<kcvv:HasFlagConverter x:Key="HasFlagConverter" />
 
 			<Style TargetType="{x:Type Border}">
@@ -236,12 +239,7 @@
 													</ItemsPanelTemplate>
 												</ItemsControl.ItemsPanel>
 												<ItemsControl.ItemTemplate>
-													<DataTemplate>
-														<kcvc:SlotItemIcon Type="{Binding Item.Info.IconType}"
-																			   ToolTip="{Binding Item.NameWithLevel}"
-																			   Margin="3,0"
-																			   Visibility="{Binding Equipped, Converter={StaticResource BooleanToVisibilityConverter}}" />
-													</DataTemplate>
+													<StaticResource ResourceKey="SlotItemTemplate" />
 												</ItemsControl.ItemTemplate>
 											</ItemsControl>
 
@@ -251,9 +249,8 @@
 												<Rectangle Width="1"
 															   Style="{DynamicResource SeparatorRectangleStyleKey}"
 															   Margin="5,4,0,3" />
-												<kcvc:SlotItemIcon Type="{Binding Ship.ExSlot.Item.Info.IconType}"
-																		   ToolTip="{Binding Ship.ExSlot.Item.NameWithLevel}"
-																		   Margin="3,0" />
+												<ContentControl Content="{Binding Ship.ExSlot}"
+																		ContentTemplate="{StaticResource SlotItemTemplate}" />
 											</DockPanel>
 										</Grid>
 										<Rectangle Height=".99"
