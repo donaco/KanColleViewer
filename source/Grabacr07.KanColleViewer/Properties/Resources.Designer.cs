@@ -2324,6 +2324,15 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   クリックして画面を保存 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_KanColleWindow_Screenshot {
+            get {
+                return ResourceManager.GetString("Ui_KanColleWindow_Screenshot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   基地詳細 に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Ui_Launcher_AirBases {
@@ -2599,6 +2608,24 @@ namespace Grabacr07.KanColleViewer.Properties {
         public static string Ui_Notification_Status_Unsupported {
             get {
                 return ResourceManager.GetString("Ui_Notification_Status_Unsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   これは「提督業も忙しい！」のテスト通知です。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Notification_TestBody {
+            get {
+                return ResourceManager.GetString("Ui_Notification_TestBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   テスト通知 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Notification_TestTitle {
+            get {
+                return ResourceManager.GetString("Ui_Notification_TestTitle", resourceCulture);
             }
         }
         

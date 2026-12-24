@@ -575,6 +575,15 @@
   <data name="Ui_AirBases_Screenshot" xml:space="preserve">
     <value>이 창의 스크린샷 저장</value>
   </data>
+  <data name="Ui_KanColleWindow_Screenshot" xml:space="preserve">
+    <value>스크린샷 저장</value>
+  </data>
+  <data name="Ui_KanColleWindow_Mute" xml:space="preserve">
+    <value>클릭하여 음소거, 스크롤하여 음량 조절</value>
+  </data>
+  <data name="Ui_KanColleWindow_Unmute" xml:space="preserve">
+    <value>클릭하여 음소거 해제</value>
+  </data>
   <data name="Ui_AirBases_ActionKind_Sortie" xml:space="preserve">
     <value>출격</value>
   </data>

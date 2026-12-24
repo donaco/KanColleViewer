@@ -6,6 +6,7 @@
 			 xmlns:metro2="clr-namespace:Kcv.Controls;assembly=KanColleViewer.Controls"
 			 xmlns:root="clr-namespace:Grabacr07.KanColleViewer"
 			 xmlns:vm="clr-namespace:Grabacr07.KanColleViewer.ViewModels"
+			 xmlns:models="clr-namespace:Grabacr07.KanColleViewer.Models"
 			 mc:Ignorable="d"
 			 d:DataContext="{d:DesignInstance vm:KanColleWindowViewModel}">
 
@@ -22,6 +23,20 @@
 								 Height="42"
 								 Margin="6"
 								 Padding="-0.75">
+			<metro2:CallMethodButton.ToolTip>
+				<ToolTip>
+					<ToolTip.Style>
+						<Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource ThemedToolTipStyleKey}">
+							<Setter Property="Content" Value="{Binding [Ui_KanColleWindow_Mute], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+							<Style.Triggers>
+								<DataTrigger Binding="{Binding PlacementTarget.DataContext.IsMute, RelativeSource={RelativeSource Self}}" Value="True">
+									<Setter Property="Content" Value="{Binding [Ui_KanColleWindow_Unmute], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</ToolTip.Style>
+				</ToolTip>
+			</metro2:CallMethodButton.ToolTip>
 			<metro2:CallMethodButton.Template>
 				<ControlTemplate TargetType="{x:Type Button}">
 					<Border x:Name="border"
@@ -95,6 +110,10 @@
 								 Height="42"
 								 Margin="6"
 								 Padding="0">
+			<metro2:CallMethodButton.ToolTip>
+				<ToolTip Style="{StaticResource ThemedToolTipStyleKey}"
+						 Content="{Binding [Ui_KanColleWindow_Screenshot], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+			</metro2:CallMethodButton.ToolTip>
 			<Viewbox Margin="6"
 					  Height="26"
 					  Width="26">

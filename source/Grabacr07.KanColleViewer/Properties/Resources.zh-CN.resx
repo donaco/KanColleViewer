@@ -575,6 +575,15 @@
   <data name="Ui_AirBases_Screenshot" xml:space="preserve">
     <value>保存此窗口的截图</value>
   </data>
+  <data name="Ui_KanColleWindow_Screenshot" xml:space="preserve">
+    <value>保存屏幕截图</value>
+  </data>
+  <data name="Ui_KanColleWindow_Mute" xml:space="preserve">
+    <value>点击静音，滚动调节音量</value>
+  </data>
+  <data name="Ui_KanColleWindow_Unmute" xml:space="preserve">
+    <value>点击取消静音</value>
+  </data>
   <data name="Ui_AirBases_ActionKind_Sortie" xml:space="preserve">
     <value>出击</value>
   </data>
