@@ -22,6 +22,9 @@
 			 d:DesignHeight="333">
 	<UserControl.Resources>
 		<ResourceDictionary>
+			<ResourceDictionary.MergedDictionaries>
+				<ResourceDictionary Source="SlotItemTemplate.xaml" />
+			</ResourceDictionary.MergedDictionaries>
 			<kcvv:HasFlagConverter x:Key="HasFlagConverter" />
 
 			<Style TargetType="{x:Type Border}">
@@ -149,6 +152,10 @@
 																  SharedSizeGroup="HP" />
 												<ColumnDefinition Width="Auto"
 																  SharedSizeGroup="Condition" />
+												<ColumnDefinition Width="Auto"
+																  SharedSizeGroup="SlotItems" />
+												<ColumnDefinition Width="Auto"
+																  SharedSizeGroup="ExSlotItem" />
 											</Grid.ColumnDefinitions>
 
 											<TextBlock ToolTipService.Placement="Relative"
@@ -221,6 +228,30 @@
 												<Run Text="condition"
 													 FontSize="9" />
 											</TextBlock>
+
+											<ItemsControl Grid.Column="4"
+															  ItemsSource="{Binding Ship.Slots}"
+															  Margin="7,0"
+															  VerticalAlignment="Center">
+												<ItemsControl.ItemsPanel>
+													<ItemsPanelTemplate>
+														<StackPanel Orientation="Horizontal" />
+													</ItemsPanelTemplate>
+												</ItemsControl.ItemsPanel>
+												<ItemsControl.ItemTemplate>
+													<StaticResource ResourceKey="SlotItemTemplate" />
+												</ItemsControl.ItemTemplate>
+											</ItemsControl>
+
+											<DockPanel Grid.Column="5"
+														   VerticalAlignment="Center"
+														   Visibility="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}">
+												<Rectangle Width="1"
+															   Style="{DynamicResource SeparatorRectangleStyleKey}"
+															   Margin="5,4,0,3" />
+												<ContentControl Content="{Binding Ship.ExSlot}"
+																		ContentTemplate="{StaticResource SlotItemTemplate}" />
+											</DockPanel>
 										</Grid>
 										<Rectangle Height=".99"
 												   Margin="0,4,0,0"

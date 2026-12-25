@@ -19,6 +19,8 @@ namespace Grabacr07.KanColleViewer.Views
 		private Size? previousBrowserSize;
 		private Dock? previousDock;
 		private Controls.WebView2KanColleHost? browserHost;
+		private bool volumeDisplayLoading;
+		private bool volumeDisplayPending;
 
 
 		public KanColleWindow()
@@ -60,15 +62,37 @@ namespace Grabacr07.KanColleViewer.Views
 				buttons.ShowVolume(volume, openToolTip: true);
 		}
 
-		private void HandleVolumeDisplayRequested(object? sender, EventArgs e)
+		private async void HandleVolumeDisplayRequested(object? sender, EventArgs e)
 		{
-			if (this.browserHost is null)
+			if (sender is not KanColleWindowButtons buttons) return;
+			this.volumeDisplayPending = true;
+			if (this.volumeDisplayLoading) return;
+
+			this.volumeDisplayLoading = true;
+			try
 			{
-				StatusService.Current.Notify("ブラウザーが利用できないため音量を表示できません。");
-				return;
+				while (this.volumeDisplayPending)
+				{
+					this.volumeDisplayPending = false;
+					if (!buttons.CanDisplayVolume) continue;
+					var host = this.browserHost;
+					if (host is null)
+					{
+						StatusService.Current.Notify("ブラウザーが利用できないため音量を表示できません。");
+						continue;
+					}
+
+					var version = buttons.VolumeDisplayVersion;
+					var volume = await host.GetVolumeAsync();
+					if (volume is float value && this.browserHost == host &&
+						buttons.CanDisplayVolume && buttons.VolumeDisplayVersion == version)
+						buttons.ShowVolume(value);
+				}
 			}
-			if (this.browserHost.GetVolume() is float volume && sender is KanColleWindowButtons buttons)
-				buttons.ShowVolume(volume);
+			finally
+			{
+				this.volumeDisplayLoading = false;
+			}
 		}
 
 		private void HandleKanColleHostSizeChangeRequested(object? sender, Size size)
