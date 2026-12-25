@@ -1145,8 +1145,14 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Operation_EmphasizeHeavilyDamagedAlert" xml:space="preserve">
     <value>대파 경고 강조</value>
   </data>
+  <data name="Ui_Operation_FleetInfo" xml:space="preserve">
+    <value>함대 정보</value>
+  </data>
   <data name="Ui_Operation_ShowAirSuperiority" xml:space="preserve">
     <value>항공전 및 방공 노드에서만 제공 정보를 표시</value>
+  </data>
+  <data name="Ui_Operation_ShowFleetEquipmentIcons" xml:space="preserve">
+    <value>종합 탭의 함대 정보에 장비 아이콘 표시</value>
   </data>
   <data name="Ui_Operation_ShowNextCell" xml:space="preserve">
     <value>다음 목적지 표시 (미사용 시 전투 시작 후 표시)</value>

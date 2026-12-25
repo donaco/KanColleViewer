@@ -1145,8 +1145,14 @@ Details: {1}</value>
   <data name="Ui_Operation_EmphasizeHeavilyDamagedAlert" xml:space="preserve">
     <value>Emphasize heavy damage warnings</value>
   </data>
+  <data name="Ui_Operation_FleetInfo" xml:space="preserve">
+    <value>Fleet Info</value>
+  </data>
   <data name="Ui_Operation_ShowAirSuperiority" xml:space="preserve">
     <value>Show air superiority information only for air battle and air defense nodes</value>
+  </data>
+  <data name="Ui_Operation_ShowFleetEquipmentIcons" xml:space="preserve">
+    <value>Show equipment icons in fleet info on the Overview tab</value>
   </data>
   <data name="Ui_Operation_ShowNextCell" xml:space="preserve">
     <value>Reveal the next destination (otherwise shown when battle starts)</value>

@@ -293,7 +293,8 @@
 											<ItemsControl Grid.Column="4"
 															  ItemsSource="{Binding Ship.Slots}"
 															  Margin="7,0"
-															  VerticalAlignment="Center">
+															  VerticalAlignment="Center"
+															  Visibility="{Binding Source={x:Static settings:KanColleSettings.ShowFleetEquipmentIcons}, Path=Value, Converter={StaticResource BooleanToVisibilityConverter}}">
 												<ItemsControl.ItemsPanel>
 													<ItemsPanelTemplate>
 														<StackPanel Orientation="Horizontal" />
@@ -305,8 +306,19 @@
 											</ItemsControl>
 
 											<DockPanel Grid.Column="5"
-														   VerticalAlignment="Center"
-														   Visibility="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}">
+														   VerticalAlignment="Center">
+												<DockPanel.Style>
+													<Style TargetType="{x:Type DockPanel}">
+														<Setter Property="Visibility"
+																Value="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}" />
+														<Style.Triggers>
+															<DataTrigger Binding="{Binding Source={x:Static settings:KanColleSettings.ShowFleetEquipmentIcons}, Path=Value}"
+																	 Value="False">
+																<Setter Property="Visibility" Value="Collapsed" />
+															</DataTrigger>
+														</Style.Triggers>
+													</Style>
+												</DockPanel.Style>
 												<Rectangle Width="1"
 															   Style="{DynamicResource SeparatorRectangleStyleKey}"
 															   Margin="5,4,0,3" />
