@@ -87,6 +87,22 @@
 					</ItemsControl.ItemTemplate>
 				</ListBox>
 
+				<!-- 艦隊タブと海域タブの区切り (海域タブがない場合は非表示) -->
+				<TextBlock Text="/"
+						   Margin="5,0"
+						   Padding="0,0,0,5">
+					<TextBlock.Style>
+						<Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource HeaderTextStyleKey}">
+							<Setter Property="Foreground" Value="{DynamicResource InactiveForegroundBrushKey}" />
+							<Style.Triggers>
+								<DataTrigger Binding="{Binding HasItems, ElementName=AirBaseSelector}" Value="False">
+									<Setter Property="Visibility" Value="Collapsed" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</TextBlock.Style>
+				</TextBlock>
+
 				<ListBox x:Name="AirBaseSelector"
 						 ItemsSource="{Binding AirBases.AirBases}"
 						 SelectedValue="{Binding AirBases.SelectedAirBase, Mode=TwoWay}"
@@ -146,7 +162,6 @@
 			<Border Grid.Row="1"
 					Grid.Column="0"
 					Margin="10,3,10,3"
-					Padding="8,0,0,3"
 					Background="#3f3f46"
 					DataContext="{Binding AirBases.SelectedAirBase}">
 				<Border.Style>
@@ -162,14 +177,19 @@
 						</Style.Triggers>
 					</Style>
 				</Border.Style>
-				<TextBlock VerticalAlignment="Center"
-						   Style="{DynamicResource DefaultTextStyleKey}"
-						   Foreground="{DynamicResource AirBaseMaintenanceLabelForegroundBrushKey}">
-					<Run Text="{Binding [Ui_AirBases_MaintenanceLevel], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<Run Text="{Binding MaintenanceLevel, Mode=OneWay}"
-						 FontSize="16"
-						 Style="{DynamicResource EmphaticTextElementStyleKey}" />
-				</TextBlock>
+				<!-- 文字のスタイルは航空隊タブ (AirBases.xaml) と同じ -->
+				<StackPanel Orientation="Horizontal"
+							VerticalAlignment="Center">
+					<TextBlock Text="{Binding [Ui_AirBases_MaintenanceLevel], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+							   Padding="8,4,0,4"
+							   Foreground="{DynamicResource AirBaseMaintenanceLabelForegroundBrushKey}"
+							   Style="{DynamicResource DefaultTextStyleKey}" />
+					<TextBlock Text="{Binding MaintenanceLevel, Mode=OneWay}"
+							   Foreground="{DynamicResource AirBaseMaintenanceLabelForegroundBrushKey}"
+							   Style="{DynamicResource EmphaticTextStyleKey}"
+							   FontSize="16"
+							   Margin="2,-3,0,0" />
+				</StackPanel>
 			</Border>
 
 			<!-- 艦隊詳細ボタン: Fleets が存在し、SelectedFleet が null でない場合のみ有効 -->
@@ -195,12 +215,41 @@
 							<DataTrigger Binding="{Binding SelectedFleet}" Value="{x:Null}">
 								<Setter Property="IsEnabled" Value="False" />
 							</DataTrigger>
+							<!-- 航空隊の表示中は基地詳細ボタンと入れ替える -->
+							<DataTrigger Binding="{Binding IsAirBaseSelected}" Value="True">
+								<Setter Property="Visibility" Value="Hidden" />
+							</DataTrigger>
 						</Style.Triggers>
 					</Style>
 				</metro2:CallMethodButton.Style>
 			</metro2:CallMethodButton>
 
-			<!-- 航空隊情報 (航空隊タブの内容を再利用。基地詳細ボタンは非表示) -->
+			<!-- 基地詳細ボタン: 航空隊の表示中のみ表示 (艦隊詳細ボタンと同じ位置) -->
+			<metro2:CallMethodButton Grid.Row="0"
+									 Grid.RowSpan="2"
+									 Grid.Column="1"
+									 Content="{Binding [Ui_AirBases_Details], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+									 Margin="0,0,10,3"
+									 Padding="12,8"
+									 MethodName="ShowAirBaseWindow"
+									 MethodTarget="{Binding AirBases}">
+				<metro2:CallMethodButton.Style>
+					<Style TargetType="{x:Type metro2:CallMethodButton}" BasedOn="{StaticResource {x:Type metro2:CallMethodButton}}">
+						<Setter Property="Visibility" Value="Hidden" />
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding IsAirBaseSelected}" Value="True">
+								<Setter Property="Visibility" Value="Visible" />
+							</DataTrigger>
+							<!-- 航空隊がない場合は表示しない (航空隊タブと同じ) -->
+							<DataTrigger Binding="{Binding AirBases.IsEmpty}" Value="True">
+								<Setter Property="Visibility" Value="Hidden" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</metro2:CallMethodButton.Style>
+			</metro2:CallMethodButton>
+
+			<!-- 航空隊情報 (航空隊タブの内容を再利用。ボタンなどはこちら側で表示) -->
 			<Grid Grid.Row="3"
 				  Grid.Column="0"
 				  Grid.ColumnSpan="2"
