@@ -25,6 +25,7 @@
 		<converters:StringToSlotItemIconTypeConverter x:Key="StringToSlotItemIconTypeConverter" />
 		<converters:RangeToBooleanConverter x:Key="RangeToBooleanConverter" />
 		<BooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter" />
+		<BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 		<Style TargetType="{x:Type ToolTip}"
 			   BasedOn="{StaticResource ThemedToolTipStyleKey}" />
 		<Style x:Key="MaintenanceLevelTextStyle" TargetType="TextBlock" BasedOn="{StaticResource EmphaticTextStyleKey}">
@@ -50,6 +51,7 @@
 				 Margin="0,-4,0,0"
 				 ItemsSource="{Binding AirBases, Mode=OneWay}"
 				 SelectedValue="{Binding SelectedAirBase, Mode=TwoWay}"
+				 Visibility="{Binding ShowAreaSelector, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}, Converter={StaticResource BooleanToVisibilityConverter}}"
 				 Style="{DynamicResource HorizontalFlatListBoxStyleKey}">
 			<ItemsControl.ItemTemplate>
 				<DataTemplate DataType="{x:Type airBases:AirBaseViewModel}">
@@ -89,6 +91,9 @@
 						<DataTrigger Binding="{Binding IsEmpty}" Value="True">
 							<Setter Property="Visibility" Value="Collapsed" />
 						</DataTrigger>
+						<DataTrigger Binding="{Binding ShowDetailsButton, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" Value="False">
+							<Setter Property="Visibility" Value="Collapsed" />
+						</DataTrigger>
 					</Style.Triggers>
 				</Style>
 			</metro2:CallMethodButton.Style>
@@ -107,6 +112,9 @@
 					<Setter Property="Visibility" Value="Visible" />
 					<Style.Triggers>
 						<DataTrigger Binding="{Binding}" Value="{x:Null}">
+							<Setter Property="Visibility" Value="Collapsed" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding ShowMaintenanceLevel, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" Value="False">
 							<Setter Property="Visibility" Value="Collapsed" />
 						</DataTrigger>
 					</Style.Triggers>
@@ -163,7 +171,7 @@
 										   Text="{Binding ActionKindText, Mode=OneWay}"
 										   FontSize="14"
 										   MinWidth="30"
-										   Margin="6,0,14,1"
+										   Margin="0,0,14,1"
 										   VerticalAlignment="Center"
 										   Padding="8,2,8,3">
 									<TextBlock.Style>

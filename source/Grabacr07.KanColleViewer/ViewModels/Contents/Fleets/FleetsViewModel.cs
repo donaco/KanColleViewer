@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using Grabacr07.KanColleViewer.Models.Settings;
+using Grabacr07.KanColleViewer.ViewModels.Contents.AirBases;
 using Grabacr07.KanColleViewer.Views;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
@@ -61,6 +62,30 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.Fleets
 				if (this.SelectedFleet != null) this.SelectedFleet.IsSelected = false;
 				if (value != null) value.IsSelected = true;
 					this._SelectedFleet = value;
+					this.RaisePropertyChanged();
+				}
+			}
+		}
+
+		#endregion
+
+		/// <summary>
+		/// 艦隊タブに表示する航空隊情報 (航空隊タブと共有)。
+		/// </summary>
+		public AirBasesViewModel? AirBases { get; internal set; }
+
+		#region IsAirBaseSelected 変更通知プロパティ
+
+		private bool _IsAirBaseSelected;
+
+		public bool IsAirBaseSelected
+		{
+			get { return this._IsAirBaseSelected; }
+			set
+			{
+				if (this._IsAirBaseSelected != value)
+				{
+					this._IsAirBaseSelected = value;
 					this.RaisePropertyChanged();
 				}
 			}

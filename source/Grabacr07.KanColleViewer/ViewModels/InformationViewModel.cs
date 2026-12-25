@@ -60,12 +60,13 @@ namespace Grabacr07.KanColleViewer.ViewModels
 			{
 				(this.Overview = new OverviewViewModel(this).AddTo(this)),
 				(this.Fleets = new FleetsViewModel().AddTo(this)),
-				(this.AirBases = new AirBasesViewModel().AddTo(this)),
 				(this.Shipyard = new ShipyardViewModel().AddTo(this)),
 				(this.Quests = new QuestsViewModel().AddTo(this)),
 				(this.Expeditions = new ExpeditionsViewModel(this.Fleets).AddTo(this)),
 				(this.Tools = new ToolsViewModel().AddTo(this)),
 			};
+			this.AirBases = new AirBasesViewModel().AddTo(this);
+			this.Fleets.AirBases = this.AirBases;
 			this.SystemTabItems = new List<TabItemViewModel>
 			{
 				SettingsViewModel.Instance,
