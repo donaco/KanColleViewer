@@ -389,37 +389,13 @@
 
 												<!-- 下段: 出撃情報（colspan=2） -->
 												<TextBlock Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
-														   Text="{Binding ActionKindText}" 
-														   HorizontalAlignment="Center"
-														   FontSize="14" 
-														   Margin="0,-38,18,0"
-														   Padding="40,5,40,5"
-														   MinWidth="30">
-													<TextBlock.Style>
-														<Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextStyleKey}">
-															<Setter Property="Background" Value="Transparent" />
-															<Setter Property="Foreground" Value="White" />
-															<Style.Triggers>
-																<DataTrigger Binding="{Binding ActionKind}" Value="1">
-																	<Setter Property="Background" Value="#b53b36" />
-																</DataTrigger>
-																<DataTrigger Binding="{Binding ActionKind}" Value="2">
-																	<Setter Property="Background" Value="#caa736" />
-																	<Setter Property="Foreground" Value="Black" />
-																</DataTrigger>
-																<DataTrigger Binding="{Binding ActionKind}" Value="3">
-																	<Setter Property="Background" Value="#3ba09d" />
-																</DataTrigger>
-																<DataTrigger Binding="{Binding ActionKind}" Value="4">
-																	<Setter Property="Background" Value="#82b659" />
-																</DataTrigger>
-																<DataTrigger Binding="{Binding ActionKind}" Value="0">
-																	<Setter Property="Background" Value="#5d5d63" />
-																</DataTrigger>
-															</Style.Triggers>
-														</Style>
-													</TextBlock.Style>
-												</TextBlock>
+															   Text="{Binding ActionKindText}"
+															   HorizontalAlignment="Center"
+															   FontSize="14"
+															   Margin="0,-38,18,0"
+															   Padding="40,5,40,5"
+															   MinWidth="30"
+															   Style="{StaticResource AirBaseActionKindTextStyleKey}" />
 											</Grid>
 										</Border>
 									</DataTemplate>
