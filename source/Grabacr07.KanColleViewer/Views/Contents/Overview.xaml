@@ -364,26 +364,62 @@
 								</Style.Triggers>
 							</Style>
 						</ScrollViewer.Style>
-						<ItemsControl ItemsSource="{Binding DataContext.Content.AirBases.SelectedAirBase.AirBaseInfos, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}">
+						<StackPanel>
+							<StackPanel Orientation="Horizontal"
+										Margin="0,7,0,3"
+										Background="#3f3f46"
+										DataContext="{Binding DataContext.Content.AirBases.SelectedAirBase, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}">
+								<TextBlock Text="{Binding [Ui_AirBases_MaintenanceLevel], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+										   Padding="8,4,0,4"
+										   Foreground="{DynamicResource AirBaseMaintenanceLabelForegroundBrushKey}"
+										   Style="{DynamicResource DefaultTextStyleKey}" />
+								<TextBlock Text="{Binding MaintenanceLevel, Mode=OneWay}"
+										   Foreground="{DynamicResource AirBaseMaintenanceLabelForegroundBrushKey}"
+										   FontSize="16"
+										   Style="{DynamicResource EmphaticTextStyleKey}"
+										   Margin="2,-3,0,0" />
+							</StackPanel>
+							<ItemsControl ItemsSource="{Binding DataContext.Content.AirBases.SelectedAirBase.AirBaseInfos, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}"
+									  Grid.IsSharedSizeScope="True">
 							<ItemsControl.ItemTemplate>
 								<DataTemplate>
-									<Grid Margin="0,2,0,0">
-										<Grid.ColumnDefinitions>
-											<ColumnDefinition Width="140" />
-											<ColumnDefinition Width="80" />
-											<ColumnDefinition Width="80" />
-											<ColumnDefinition Width="80" />
-										</Grid.ColumnDefinitions>
-										<TextBlock Grid.Column="0" Text="{Binding Name, Mode=OneWay}" />
-										<TextBlock Grid.Column="1" Text="{Binding ActionKindText, Mode=OneWay}" />
-										<TextBlock Grid.Column="2" Text="{Binding Distance, StringFormat=半径: {0}, Mode=OneWay}" />
-										<TextBlock Grid.Column="3" Text="{Binding AirPower, StringFormat=制空: {0}, Mode=OneWay}" />
-									</Grid>
+									<StackPanel Margin="0,2,0,0">
+										<Grid HorizontalAlignment="Left">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="Auto" SharedSizeGroup="AirBaseName" />
+												<ColumnDefinition Width="Auto" SharedSizeGroup="AirBaseValues" />
+											</Grid.ColumnDefinitions>
+												<StackPanel Grid.Column="0" Margin="0,0,18,0">
+													<TextBlock Text="{Binding Name, Mode=OneWay}"
+														   Style="{DynamicResource EmphaticTextStyleKey}"
+														   TextTrimming="CharacterEllipsis" />
+													<TextBlock Text="{Binding ActionKindText, Mode=OneWay}"
+														   FontSize="11"
+														   Foreground="{DynamicResource InactiveForegroundBrushKey}" />
+												</StackPanel>
+												<StackPanel Grid.Column="1" Margin="0,0,8,0">
+													<TextBlock FontSize="11">
+														<Run Text="半径: " />
+														<Run Text="{Binding Distance, Mode=OneWay}"
+															 Style="{DynamicResource EmphaticTextElementStyleKey}" />
+													</TextBlock>
+													<TextBlock FontSize="11">
+														<Run Text="制空: " />
+														<Run Text="{Binding AirPower, Mode=OneWay}"
+															 Style="{DynamicResource EmphaticTextElementStyleKey}" />
+													</TextBlock>
+												</StackPanel>
+											</Grid>
+											<Rectangle Height=".99"
+													Margin="0,4,0,0"
+													Style="{DynamicResource OverviewSeparatorRectangleStyleKey}" />
+										</StackPanel>
 								</DataTemplate>
-							</ItemsControl.ItemTemplate>
-						</ItemsControl>
-					</ScrollViewer>
-					</Grid>
+								</ItemsControl.ItemTemplate>
+								</ItemsControl>
+								</StackPanel>
+							</ScrollViewer>
+							</Grid>
 				</DockPanel>
 			</Border>
 
