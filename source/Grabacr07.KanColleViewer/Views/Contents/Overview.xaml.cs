@@ -53,6 +53,18 @@ namespace Grabacr07.KanColleViewer.Views.Contents
 			}
 		}
 
+		private void Content_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+		{
+			if (sender is FrameworkElement { Parent: UIElement parent })
+			{
+				e.Handled = true;
+				parent.RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta)
+				{
+					RoutedEvent = UIElement.MouseWheelEvent,
+				});
+			}
+		}
+
 		/// <summary>
 		/// ウィンドウランチャーを開いたとき、項目の表示可否を更新します。
 		/// </summary>

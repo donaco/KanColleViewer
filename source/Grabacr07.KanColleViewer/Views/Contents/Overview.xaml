@@ -87,7 +87,8 @@
 				<DockPanel DataContext="{Binding Content.Fleets}">
 					<ScrollViewer DockPanel.Dock="Top"
 								  HorizontalScrollBarVisibility="Auto"
-								  VerticalScrollBarVisibility="Disabled">
+								  VerticalScrollBarVisibility="Disabled"
+								  PreviewMouseWheel="Content_PreviewMouseWheel">
 						<StackPanel Orientation="Horizontal">
 					<ListBox x:Name="FleetSelector"
 							 ItemsSource="{Binding Fleets}"
@@ -172,7 +173,8 @@
 
 					<Grid>
 					<ScrollViewer HorizontalScrollBarVisibility="Auto"
-								  VerticalScrollBarVisibility="Disabled">
+								  VerticalScrollBarVisibility="Disabled"
+								  PreviewMouseWheel="Content_PreviewMouseWheel">
 						<ScrollViewer.Style>
 							<Style TargetType="{x:Type ScrollViewer}">
 								<Style.Triggers>
@@ -365,7 +367,8 @@
 						</ItemsControl>
 					</ScrollViewer>
 					<ScrollViewer HorizontalScrollBarVisibility="Auto"
-								  VerticalScrollBarVisibility="Disabled">
+								  VerticalScrollBarVisibility="Disabled"
+								  PreviewMouseWheel="Content_PreviewMouseWheel">
 						<ScrollViewer.Style>
 							<Style TargetType="{x:Type ScrollViewer}">
 								<Setter Property="Visibility" Value="Collapsed" />
