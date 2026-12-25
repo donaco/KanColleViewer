@@ -85,9 +85,15 @@
 
 			<Border VerticalAlignment="Top">
 				<DockPanel DataContext="{Binding Content.Fleets}">
-					<ListBox DockPanel.Dock="Top"
+					<ScrollViewer DockPanel.Dock="Top"
+								  HorizontalScrollBarVisibility="Auto"
+								  VerticalScrollBarVisibility="Disabled">
+						<StackPanel Orientation="Horizontal">
+					<ListBox x:Name="FleetSelector"
 							 ItemsSource="{Binding Fleets}"
 							 SelectedValue="{Binding SelectedFleet, Mode=TwoWay}"
+							 PreviewMouseLeftButtonUp="Selector_PreviewMouseLeftButtonUp"
+							 PreviewKeyDown="Selector_PreviewKeyDown"
 							 Style="{DynamicResource HorizontalFlatListBoxStyleKey}">
 						<ItemsControl.ItemTemplate>
 							<DataTemplate>
@@ -104,23 +110,78 @@
 									</StackPanel>
 								</Border>
 								<DataTemplate.Triggers>
-									<DataTrigger Binding="{Binding IsSelected}"
-												 Value="True">
-										<Setter TargetName="FleetName"
-												Property="Text"
-												Value="{Binding Name}" />
-									</DataTrigger>
+									<MultiDataTrigger>
+										<MultiDataTrigger.Conditions>
+											<Condition Binding="{Binding IsSelected}" Value="True" />
+											<Condition Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="False" />
+										</MultiDataTrigger.Conditions>
+										<Setter TargetName="FleetName" Property="Text" Value="{Binding Name}" />
+									</MultiDataTrigger>
 								</DataTemplate.Triggers>
 							</DataTemplate>
 						</ItemsControl.ItemTemplate>
 					</ListBox>
+					<ListBox x:Name="AirBaseSelector"
+							 ItemsSource="{Binding DataContext.Content.AirBases.AirBases, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}"
+							 SelectedValue="{Binding DataContext.Content.AirBases.SelectedAirBase, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}, Mode=TwoWay}"
+							 PreviewMouseLeftButtonUp="Selector_PreviewMouseLeftButtonUp"
+							 PreviewKeyDown="Selector_PreviewKeyDown"
+							 Style="{DynamicResource HorizontalFlatListBoxStyleKey}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Border Padding="0,0,18,0" Background="Transparent">
+									<StackPanel Orientation="Horizontal">
+										<Rectangle Width="12" Height="12" Margin="0,2,4,1" Fill="White" />
+										<TextBlock Text="{Binding AreaName}">
+											<TextBlock.Style>
+												<Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextStyleKey}">
+													<Setter Property="Foreground" Value="{DynamicResource InactiveForegroundBrushKey}" />
+													<Style.Triggers>
+														<MultiDataTrigger>
+															<MultiDataTrigger.Conditions>
+																<Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" />
+																<Condition Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True" />
+															</MultiDataTrigger.Conditions>
+															<Setter Property="Foreground" Value="{DynamicResource ActiveForegroundBrushKey}" />
+														</MultiDataTrigger>
+													</Style.Triggers>
+												</Style>
+											</TextBlock.Style>
+										</TextBlock>
+									</StackPanel>
+								</Border>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ListBox>
+						</StackPanel>
+					</ScrollViewer>
 
 					<vContents:StateDetailIndicator DockPanel.Dock="Top"
-													DataContext="{Binding SelectedFleet}"
-													Margin="0,7,0,3" />
+																	DataContext="{Binding SelectedFleet}"
+																	Margin="0,7,0,3">
+						<vContents:StateDetailIndicator.Style>
+							<Style TargetType="{x:Type vContents:StateDetailIndicator}">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True">
+										<Setter Property="Visibility" Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</vContents:StateDetailIndicator.Style>
+					</vContents:StateDetailIndicator>
 
+					<Grid>
 					<ScrollViewer HorizontalScrollBarVisibility="Auto"
 								  VerticalScrollBarVisibility="Disabled">
+						<ScrollViewer.Style>
+							<Style TargetType="{x:Type ScrollViewer}">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True">
+										<Setter Property="Visibility" Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</ScrollViewer.Style>
 						<ItemsControl ItemsSource="{Binding SelectedFleet.Ships}"
 									  Background="Transparent"
 									  Grid.IsSharedSizeScope="True">
@@ -291,6 +352,38 @@
 							</ItemsControl.ItemTemplate>
 						</ItemsControl>
 					</ScrollViewer>
+					<ScrollViewer HorizontalScrollBarVisibility="Auto"
+								  VerticalScrollBarVisibility="Disabled">
+						<ScrollViewer.Style>
+							<Style TargetType="{x:Type ScrollViewer}">
+								<Setter Property="Visibility" Value="Collapsed" />
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True">
+										<Setter Property="Visibility" Value="Visible" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</ScrollViewer.Style>
+						<ItemsControl ItemsSource="{Binding DataContext.Content.AirBases.SelectedAirBase.AirBaseInfos, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate>
+									<Grid Margin="0,2,0,0">
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="140" />
+											<ColumnDefinition Width="80" />
+											<ColumnDefinition Width="80" />
+											<ColumnDefinition Width="80" />
+										</Grid.ColumnDefinitions>
+										<TextBlock Grid.Column="0" Text="{Binding Name, Mode=OneWay}" />
+										<TextBlock Grid.Column="1" Text="{Binding ActionKindText, Mode=OneWay}" />
+										<TextBlock Grid.Column="2" Text="{Binding Distance, StringFormat=半径: {0}, Mode=OneWay}" />
+										<TextBlock Grid.Column="3" Text="{Binding AirPower, StringFormat=制空: {0}, Mode=OneWay}" />
+									</Grid>
+								</DataTemplate>
+							</ItemsControl.ItemTemplate>
+						</ItemsControl>
+					</ScrollViewer>
+					</Grid>
 				</DockPanel>
 			</Border>
 
