@@ -145,6 +145,12 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 		public static SerializableProperty<bool> ShowAirSuperiority { get; }
 			= new SerializableProperty<bool>(GetKey(), Providers.Roaming, false);
 
+		/// <summary>
+		/// 総合タブの艦隊情報に装備アイコンを表示するかどうかを示す設定値を取得します。
+		/// </summary>
+		public static SerializableProperty<bool> ShowFleetEquipmentIcons { get; }
+			= new SerializableProperty<bool>(GetKey(), Providers.Roaming, true);
+
 		#region instance members
 
 		public event PropertyChangedEventHandler? PropertyChanged;

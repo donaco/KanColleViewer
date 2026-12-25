@@ -2709,7 +2709,16 @@ namespace Grabacr07.KanColleViewer.Properties {
                 return ResourceManager.GetString("Ui_Operation_EmphasizeHeavilyDamagedAlert", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   艦隊情報 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Operation_FleetInfo {
+            get {
+                return ResourceManager.GetString("Ui_Operation_FleetInfo", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   艦隊ステータス に類似しているローカライズされた文字列を検索します。
         /// </summary>
@@ -2736,7 +2745,16 @@ namespace Grabacr07.KanColleViewer.Properties {
                 return ResourceManager.GetString("Ui_Operation_ShowAirSuperiority", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   総合タブの艦隊情報に装備アイコンを表示する に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Operation_ShowFleetEquipmentIcons {
+            get {
+                return ResourceManager.GetString("Ui_Operation_ShowFleetEquipmentIcons", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   次の行き先を表示する（チェックなし: 戦闘開始時に表示） に類似しているローカライズされた文字列を検索します。
         /// </summary>

@@ -23,6 +23,21 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 
 		public InformationViewModel Content { get; }
 
+		private bool isAirBaseSelected;
+
+		public bool IsAirBaseSelected
+		{
+			get { return this.isAirBaseSelected; }
+			set
+			{
+				if (this.isAirBaseSelected != value)
+				{
+					this.isAirBaseSelected = value;
+					this.RaisePropertyChanged();
+				}
+			}
+		}
+
 		/// <summary>
 		/// 別ウィンドウをまとめて開閉するウィンドウランチャーを取得します。
 		/// </summary>

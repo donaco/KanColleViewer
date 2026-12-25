@@ -85,9 +85,15 @@
 
 			<Border VerticalAlignment="Top">
 				<DockPanel DataContext="{Binding Content.Fleets}">
-					<ListBox DockPanel.Dock="Top"
+					<ScrollViewer DockPanel.Dock="Top"
+								  HorizontalScrollBarVisibility="Auto"
+								  VerticalScrollBarVisibility="Disabled">
+						<StackPanel Orientation="Horizontal">
+					<ListBox x:Name="FleetSelector"
 							 ItemsSource="{Binding Fleets}"
 							 SelectedValue="{Binding SelectedFleet, Mode=TwoWay}"
+							 PreviewMouseLeftButtonUp="Selector_PreviewMouseLeftButtonUp"
+							 PreviewKeyDown="Selector_PreviewKeyDown"
 							 Style="{DynamicResource HorizontalFlatListBoxStyleKey}">
 						<ItemsControl.ItemTemplate>
 							<DataTemplate>
@@ -104,23 +110,78 @@
 									</StackPanel>
 								</Border>
 								<DataTemplate.Triggers>
-									<DataTrigger Binding="{Binding IsSelected}"
-												 Value="True">
-										<Setter TargetName="FleetName"
-												Property="Text"
-												Value="{Binding Name}" />
-									</DataTrigger>
+									<MultiDataTrigger>
+										<MultiDataTrigger.Conditions>
+											<Condition Binding="{Binding IsSelected}" Value="True" />
+											<Condition Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="False" />
+										</MultiDataTrigger.Conditions>
+										<Setter TargetName="FleetName" Property="Text" Value="{Binding Name}" />
+									</MultiDataTrigger>
 								</DataTemplate.Triggers>
 							</DataTemplate>
 						</ItemsControl.ItemTemplate>
 					</ListBox>
+					<ListBox x:Name="AirBaseSelector"
+							 ItemsSource="{Binding DataContext.Content.AirBases.AirBases, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}"
+							 SelectedValue="{Binding DataContext.Content.AirBases.SelectedAirBase, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}, Mode=TwoWay}"
+							 PreviewMouseLeftButtonUp="Selector_PreviewMouseLeftButtonUp"
+							 PreviewKeyDown="Selector_PreviewKeyDown"
+							 Style="{DynamicResource HorizontalFlatListBoxStyleKey}">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Border Padding="0,0,18,0" Background="Transparent">
+									<StackPanel Orientation="Horizontal">
+										<Rectangle Width="12" Height="12" Margin="0,2,4,1" Fill="White" />
+										<TextBlock Text="{Binding AreaName}">
+											<TextBlock.Style>
+												<Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextStyleKey}">
+													<Setter Property="Foreground" Value="{DynamicResource InactiveForegroundBrushKey}" />
+													<Style.Triggers>
+														<MultiDataTrigger>
+															<MultiDataTrigger.Conditions>
+																<Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" Value="True" />
+																<Condition Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True" />
+															</MultiDataTrigger.Conditions>
+															<Setter Property="Foreground" Value="{DynamicResource ActiveForegroundBrushKey}" />
+														</MultiDataTrigger>
+													</Style.Triggers>
+												</Style>
+											</TextBlock.Style>
+										</TextBlock>
+									</StackPanel>
+								</Border>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ListBox>
+						</StackPanel>
+					</ScrollViewer>
 
 					<vContents:StateDetailIndicator DockPanel.Dock="Top"
-													DataContext="{Binding SelectedFleet}"
-													Margin="0,7,0,3" />
+																	DataContext="{Binding SelectedFleet}"
+																	Margin="0,7,0,3">
+						<vContents:StateDetailIndicator.Style>
+							<Style TargetType="{x:Type vContents:StateDetailIndicator}">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True">
+										<Setter Property="Visibility" Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</vContents:StateDetailIndicator.Style>
+					</vContents:StateDetailIndicator>
 
+					<Grid>
 					<ScrollViewer HorizontalScrollBarVisibility="Auto"
 								  VerticalScrollBarVisibility="Disabled">
+						<ScrollViewer.Style>
+							<Style TargetType="{x:Type ScrollViewer}">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True">
+										<Setter Property="Visibility" Value="Collapsed" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</ScrollViewer.Style>
 						<ItemsControl ItemsSource="{Binding SelectedFleet.Ships}"
 									  Background="Transparent"
 									  Grid.IsSharedSizeScope="True">
@@ -232,7 +293,8 @@
 											<ItemsControl Grid.Column="4"
 															  ItemsSource="{Binding Ship.Slots}"
 															  Margin="7,0"
-															  VerticalAlignment="Center">
+															  VerticalAlignment="Center"
+															  Visibility="{Binding Source={x:Static settings:KanColleSettings.ShowFleetEquipmentIcons}, Path=Value, Converter={StaticResource BooleanToVisibilityConverter}}">
 												<ItemsControl.ItemsPanel>
 													<ItemsPanelTemplate>
 														<StackPanel Orientation="Horizontal" />
@@ -244,8 +306,19 @@
 											</ItemsControl>
 
 											<DockPanel Grid.Column="5"
-														   VerticalAlignment="Center"
-														   Visibility="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}">
+														   VerticalAlignment="Center">
+												<DockPanel.Style>
+													<Style TargetType="{x:Type DockPanel}">
+														<Setter Property="Visibility"
+																Value="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}" />
+														<Style.Triggers>
+															<DataTrigger Binding="{Binding Source={x:Static settings:KanColleSettings.ShowFleetEquipmentIcons}, Path=Value}"
+																	 Value="False">
+																<Setter Property="Visibility" Value="Collapsed" />
+															</DataTrigger>
+														</Style.Triggers>
+													</Style>
+												</DockPanel.Style>
 												<Rectangle Width="1"
 															   Style="{DynamicResource SeparatorRectangleStyleKey}"
 															   Margin="5,4,0,3" />
@@ -291,6 +364,205 @@
 							</ItemsControl.ItemTemplate>
 						</ItemsControl>
 					</ScrollViewer>
+					<ScrollViewer HorizontalScrollBarVisibility="Auto"
+								  VerticalScrollBarVisibility="Disabled">
+						<ScrollViewer.Style>
+							<Style TargetType="{x:Type ScrollViewer}">
+								<Setter Property="Visibility" Value="Collapsed" />
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding DataContext.IsAirBaseSelected, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}" Value="True">
+										<Setter Property="Visibility" Value="Visible" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</ScrollViewer.Style>
+						<StackPanel>
+							<StackPanel Orientation="Horizontal"
+										Margin="0,7,0,3"
+										Background="#3f3f46"
+										DataContext="{Binding DataContext.Content.AirBases.SelectedAirBase, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}">
+								<TextBlock Text="{Binding [Ui_AirBases_MaintenanceLevel], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+										   Padding="8,4,0,4"
+										   Foreground="{DynamicResource AirBaseMaintenanceLabelForegroundBrushKey}"
+										   Style="{DynamicResource DefaultTextStyleKey}" />
+								<TextBlock Text="{Binding MaintenanceLevel, Mode=OneWay}"
+										   Foreground="{DynamicResource AirBaseMaintenanceLabelForegroundBrushKey}"
+										   FontSize="16"
+										   Style="{DynamicResource EmphaticTextStyleKey}"
+										   Margin="2,-3,0,0" />
+							</StackPanel>
+							<ItemsControl ItemsSource="{Binding DataContext.Content.AirBases.SelectedAirBase.AirBaseInfos, RelativeSource={RelativeSource AncestorType={x:Type vContents:Overview}}}"
+									  Grid.IsSharedSizeScope="True">
+							<ItemsControl.ItemTemplate>
+								<DataTemplate>
+									<StackPanel Margin="0,2,0,0">
+										<Grid HorizontalAlignment="Left">
+											<Grid.ColumnDefinitions>
+												<ColumnDefinition Width="Auto" SharedSizeGroup="AirBaseName" />
+												<ColumnDefinition Width="Auto" SharedSizeGroup="AirBaseValues" />
+												<ColumnDefinition Width="Auto" SharedSizeGroup="AirBaseCondition" />
+												<ColumnDefinition Width="Auto" />
+											</Grid.ColumnDefinitions>
+												<StackPanel Grid.Column="0" Margin="0,0,18,0">
+													<TextBlock Text="{Binding Name, Mode=OneWay}"
+														   Style="{DynamicResource EmphaticTextStyleKey}"
+														   TextTrimming="CharacterEllipsis" />
+													<TextBlock Text="{Binding ActionKindText, Mode=OneWay}"
+														   FontSize="11">
+														<TextBlock.Style>
+															<Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource DefaultTextStyleKey}">
+																<Setter Property="Foreground" Value="{DynamicResource ForegroundBrushKey}" />
+																<Style.Triggers>
+																	<DataTrigger Binding="{Binding ActionKind}" Value="1">
+																		<Setter Property="Foreground" Value="#b53b36" />
+																	</DataTrigger>
+																	<DataTrigger Binding="{Binding ActionKind}" Value="2">
+																		<Setter Property="Foreground" Value="#caa736" />
+																	</DataTrigger>
+																	<DataTrigger Binding="{Binding ActionKind}" Value="3">
+																		<Setter Property="Foreground" Value="#3ba09d" />
+																	</DataTrigger>
+																	<DataTrigger Binding="{Binding ActionKind}" Value="4">
+																		<Setter Property="Foreground" Value="#82b659" />
+																	</DataTrigger>
+																</Style.Triggers>
+															</Style>
+													</TextBlock.Style>
+													</TextBlock>
+												</StackPanel>
+												<StackPanel Grid.Column="1">
+														<TextBlock FontSize="11" Margin="0,0,8,0">
+														<Run Text="半径: " />
+														<Run Text="{Binding Distance, Mode=OneWay}"
+															 Style="{DynamicResource EmphaticTextElementStyleKey}" />
+													</TextBlock>
+														<TextBlock FontSize="11" Margin="0,-5,8,0">
+														<Run Text="制空: " />
+														<Run Text="{Binding AirPower, Mode=OneWay}"
+															 Style="{DynamicResource EmphaticTextElementStyleKey}" />
+													</TextBlock>
+												</StackPanel>
+												<StackPanel Grid.Column="2"
+															Orientation="Vertical"
+															VerticalAlignment="Center"
+															Margin="10,0,0,0">
+													<StackPanel Orientation="Horizontal"
+																HorizontalAlignment="Left">
+														<Border Width="14"
+																Height="14"
+																CornerRadius="0"
+																VerticalAlignment="Center">
+															<Border.Style>
+																<Style TargetType="Border">
+																	<Setter Property="Background" Value="White" />
+																	<Style.Triggers>
+																		<DataTrigger Binding="{Binding MaxCond}" Value="0"><Setter Property="Background" Value="White" /></DataTrigger>
+																		<DataTrigger Binding="{Binding MaxCond}" Value="1"><Setter Property="Background" Value="White" /></DataTrigger>
+																		<DataTrigger Binding="{Binding MaxCond}" Value="2"><Setter Property="Background" Value="Orange" /></DataTrigger>
+																		<DataTrigger Binding="{Binding MaxCond}" Value="3"><Setter Property="Background" Value="Red" /></DataTrigger>
+																	</Style.Triggers>
+																</Style>
+															</Border.Style>
+															<Border BorderThickness="1" BorderBrush="#FF666666" />
+														</Border>
+														<TextBlock Text="{Binding MaxCond, Mode=OneWay}"
+															   Style="{DynamicResource DefaultTextStyleKey}"
+															   Foreground="{DynamicResource ActiveForegroundBrushKey}"
+															   FontSize="16"
+															   VerticalAlignment="Center"
+															   Margin="4,-2,0,0" />
+													</StackPanel>
+													<TextBlock Text="condition"
+															   Style="{DynamicResource DefaultTextStyleKey}"
+															   Foreground="{DynamicResource ForegroundBrushKey}"
+															   FontSize="9" />
+												</StackPanel>
+												<ItemsControl Grid.Column="3"
+														  ItemsSource="{Binding EquipmentSlots, Mode=OneWay}"
+														  Margin="10,0,0,0"
+														  VerticalAlignment="Center">
+													<ItemsControl.Template>
+														<ControlTemplate TargetType="{x:Type ItemsControl}">
+															<StackPanel IsItemsHost="True" Orientation="Horizontal" />
+														</ControlTemplate>
+													</ItemsControl.Template>
+													<ItemsControl.ItemTemplate>
+														<DataTemplate>
+															<Grid x:Name="AirBaseSlot"
+																  ToolTip="{Binding ToolTipText, Mode=OneWay}"
+																  Background="Transparent"
+																  Margin="2,0">
+										<kcvc:SlotItemIcon x:Name="EmptySlotIcon"
+																   Type="{Binding IconType, Mode=OneWay}"
+																		   Width="30"
+																		   Height="30" />
+																<Grid x:Name="ItemProficiencyBlock"
+																	  Background="{DynamicResource EquipmentProficiencyOverlayBrushKey}"
+																	  VerticalAlignment="Top"
+																	  HorizontalAlignment="Right"
+																	  Panel.ZIndex="1"
+																	  Width="12"
+																	  Height="12">
+																	<Path Stretch="Uniform"
+																		  VerticalAlignment="Center"
+																		  HorizontalAlignment="Center"
+																		  Panel.ZIndex="1"
+																		  Width="10"
+																		  Height="10">
+																		<Path.Style>
+																			<Style TargetType="{x:Type Path}">
+																				<Setter Property="Fill" Value="#FFD49C0F" />
+																				<Style.Triggers>
+																					<DataTrigger Binding="{Binding Alv, Converter={StaticResource SlotItemProficiencyRangeConverter}, ConverterParameter=1-3}" Value="True"><Setter Property="Fill" Value="#FF98B3CE" /></DataTrigger>
+																					<DataTrigger Binding="{Binding Alv}" Value="1"><Setter Property="Data" Value="M7,2 L9,2 9,14 7,14Z" /></DataTrigger>
+																					<DataTrigger Binding="{Binding Alv}" Value="2"><Setter Property="Data" Value="M5,2 L7,2 7,14 5,14Z M8,2 L10,2 10,14 8,14Z" /></DataTrigger>
+																					<DataTrigger Binding="{Binding Alv}" Value="3"><Setter Property="Data" Value="M4,2 L6,2 6,14 4,14Z M7,2 L9,2 9,14 7,14Z M10,2 L12,2 12,14 10,14Z" /></DataTrigger>
+																					<DataTrigger Binding="{Binding Alv}" Value="4"><Setter Property="Data" Value="M5.5,2 L7.5,2 10.5,14 8.5,14Z" /></DataTrigger>
+																					<DataTrigger Binding="{Binding Alv}" Value="5"><Setter Property="Data" Value="M4,2 L6,2 9,14 7,14Z M7,2 L9,2 12,14 10,14Z" /></DataTrigger>
+																					<DataTrigger Binding="{Binding Alv}" Value="6"><Setter Property="Data" Value="M2,2 L4,2 7,14 5,14Z M5.5,2 L7.5,2 10.5,14 8.5,14Z M9,2 L11,2 14,14 12,14Z" /></DataTrigger>
+																					<DataTrigger Binding="{Binding Alv}" Value="7"><Setter Property="Data" Value="M4,2 L6,2 9,8 6,14 4,14 7,8Z M8,2 L10,2 13,8 10,14 8,14 11,8Z" /></DataTrigger>
+																				</Style.Triggers>
+																			</Style>
+																		</Path.Style>
+																</Path>
+															</Grid>
+															<Border Background="{DynamicResource EquipmentLevelOverlayBrushKey}"
+																VerticalAlignment="Bottom"
+																HorizontalAlignment="Right"
+																Panel.ZIndex="1"
+																Padding="1,0"
+																Margin="0,0,0,-2">
+																<TextBlock x:Name="ItemLevelBlock"
+																		Foreground="White"
+																		Text="{Binding LevelText, Mode=OneWay}"
+																		FontSize="9" />
+															</Border>
+														</Grid>
+														<DataTemplate.Triggers>
+															<DataTrigger Binding="{Binding IconType, Mode=OneWay}" Value="Empty">
+																<Setter TargetName="EmptySlotIcon" Property="Visibility" Value="Hidden" />
+															</DataTrigger>
+															<DataTrigger Binding="{Binding LevelText, Mode=OneWay}" Value="">
+																<Setter TargetName="ItemLevelBlock" Property="Visibility" Value="Collapsed" />
+															</DataTrigger>
+															<DataTrigger Binding="{Binding Alv}" Value="0">
+																<Setter TargetName="ItemProficiencyBlock" Property="Visibility" Value="Collapsed" />
+															</DataTrigger>
+														</DataTemplate.Triggers>
+													</DataTemplate>
+													</ItemsControl.ItemTemplate>
+												</ItemsControl>
+											</Grid>
+											<Rectangle Height=".99"
+													Margin="0,4,0,0"
+													Style="{DynamicResource OverviewSeparatorRectangleStyleKey}" />
+										</StackPanel>
+								</DataTemplate>
+								</ItemsControl.ItemTemplate>
+								</ItemsControl>
+								</StackPanel>
+							</ScrollViewer>
+							</Grid>
 				</DockPanel>
 			</Border>
 

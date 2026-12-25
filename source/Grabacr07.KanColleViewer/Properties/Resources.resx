@@ -1146,8 +1146,14 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Operation_EmphasizeHeavilyDamagedAlert" xml:space="preserve">
     <value>大破時の警告を強調する</value>
   </data>
+  <data name="Ui_Operation_FleetInfo" xml:space="preserve">
+    <value>艦隊情報</value>
+  </data>
   <data name="Ui_Operation_ShowAirSuperiority" xml:space="preserve">
     <value>航空戦マス・防空戦のみ制空権の情報を表示する</value>
+  </data>
+  <data name="Ui_Operation_ShowFleetEquipmentIcons" xml:space="preserve">
+    <value>総合タブの艦隊情報に装備アイコンを表示する</value>
   </data>
   <data name="Ui_Operation_ShowNextCell" xml:space="preserve">
     <value>次の行き先を表示する（チェックなし: 戦闘開始時に表示）</value>
