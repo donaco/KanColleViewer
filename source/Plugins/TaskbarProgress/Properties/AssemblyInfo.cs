@@ -24,6 +24,6 @@ namespace Grabacr07.KanColleViewer.Plugins
 {
 	internal static class PluginVersion
 	{
-		public const string Value = "2.5.1";
+		public const string Value = "2.5.2";
 	}
 }

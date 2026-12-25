@@ -23,6 +23,6 @@ namespace Counter
 {
 	internal static class PluginVersion
 	{
-		public const string Value = "2.5.1";
+		public const string Value = "2.5.2";
 	}
 }
