@@ -334,15 +334,16 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			// 最大 Cond 値を計算（装備がある場合のみ）
 			this.MaxCond = slots.Length > 0 ? slots.Max(s => s.Cond) : 0;
 
-			// 出撃時のボーナス（今後の拡張用、現在は出撃時ボーナスがない場合）
-			double sortieBonus = AirPowerCalculator.GetReconBonus(this.EquipmentSlotItemIds, actionKind);
-
 			// 偵察機ボーナス倍率を取得（装備IDベース）
-			this.ReconBonus = AirPowerCalculator.GetReconBonus(this.EquipmentSlotItemIds, actionKind);
+			this.ReconBonus = actionKind == 1
+				? AirPowerCalculator.GetReconBonuss(this.EquipmentSlotItemIds, actionKind)
+				: AirPowerCalculator.GetReconBonus(this.EquipmentSlotItemIds, actionKind);
 
 			// 各スロットの制空値合計に偵察機ボーナスを適用
 			int baseAirPower = slots.Sum(s => s.SlotAirPower);
-			this.AirPower = (int)Math.Floor(baseAirPower * this.ReconBonus);
+			this.AirPower = actionKind == 1
+				? (int)Math.Floor(baseAirPower * (decimal)this.ReconBonus)
+				: (int)Math.Floor(baseAirPower * this.ReconBonus);
 		}
 	}
 
