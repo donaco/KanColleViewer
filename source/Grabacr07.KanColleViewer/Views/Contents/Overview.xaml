@@ -439,12 +439,12 @@
 												</StackPanel>
 												<StackPanel Grid.Column="1">
 														<TextBlock FontSize="11" Margin="0,0,8,0">
-														<Run Text="半径: " />
+														<Run Text="{Binding [Ui_AirBases_Radius], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 														<Run Text="{Binding Distance, Mode=OneWay}"
 															 Style="{DynamicResource EmphaticTextElementStyleKey}" />
 													</TextBlock>
 														<TextBlock FontSize="11" Margin="0,-5,8,0">
-														<Run Text="制空: " />
+														<Run Text="{Binding [Ui_AirBases_AirPower], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 														<Run Text="{Binding AirPower, Mode=OneWay}"
 															 Style="{DynamicResource EmphaticTextElementStyleKey}" />
 													</TextBlock>
@@ -463,8 +463,6 @@
 																<Style TargetType="Border">
 																	<Setter Property="Background" Value="White" />
 																	<Style.Triggers>
-																		<DataTrigger Binding="{Binding MaxCond}" Value="0"><Setter Property="Background" Value="White" /></DataTrigger>
-																		<DataTrigger Binding="{Binding MaxCond}" Value="1"><Setter Property="Background" Value="White" /></DataTrigger>
 																		<DataTrigger Binding="{Binding MaxCond}" Value="2"><Setter Property="Background" Value="Orange" /></DataTrigger>
 																		<DataTrigger Binding="{Binding MaxCond}" Value="3"><Setter Property="Background" Value="Red" /></DataTrigger>
 																	</Style.Triggers>
