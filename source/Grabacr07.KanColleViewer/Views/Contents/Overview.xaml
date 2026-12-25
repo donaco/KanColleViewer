@@ -23,7 +23,7 @@
 	<UserControl.Resources>
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
-				<ResourceDictionary Source="SlotItemTemplate.xaml" />
+				<ResourceDictionary Source="EquipmentDisplayTemplates.xaml" />
 			</ResourceDictionary.MergedDictionaries>
 			<kcvv:HasFlagConverter x:Key="HasFlagConverter" />
 
@@ -300,12 +300,12 @@
 												<ItemsControl.ItemsPanel>
 													<ItemsPanelTemplate>
 														<StackPanel Orientation="Horizontal" />
-													</ItemsPanelTemplate>
-												</ItemsControl.ItemsPanel>
-												<ItemsControl.ItemTemplate>
-													<StaticResource ResourceKey="SlotItemTemplate" />
-												</ItemsControl.ItemTemplate>
-											</ItemsControl>
+															</ItemsPanelTemplate>
+														</ItemsControl.ItemsPanel>
+														<ItemsControl.ItemTemplate>
+															<StaticResource ResourceKey="FleetEquipmentTemplate" />
+														</ItemsControl.ItemTemplate>
+													</ItemsControl>
 
 											<DockPanel Grid.Column="5"
 														   VerticalAlignment="Center">
@@ -323,11 +323,11 @@
 												</DockPanel.Style>
 												<Rectangle Width="1"
 															   Style="{DynamicResource SeparatorRectangleStyleKey}"
-															   Margin="5,4,0,3" />
-												<ContentControl Content="{Binding Ship.ExSlot}"
-																		ContentTemplate="{StaticResource SlotItemTemplate}" />
-											</DockPanel>
-										</Grid>
+																															 Margin="5,4,0,3" />
+																									  <ContentControl Content="{Binding Ship.ExSlot}"
+																													  ContentTemplate="{StaticResource FleetEquipmentTemplate}" />
+																									  </DockPanel>
+																								  </Grid>
 										<Rectangle Height=".99"
 												   Margin="0,4,0,0"
 											   Style="{DynamicResource OverviewSeparatorRectangleStyleKey}" />
@@ -495,69 +495,7 @@
 														</ControlTemplate>
 													</ItemsControl.Template>
 													<ItemsControl.ItemTemplate>
-														<DataTemplate>
-															<Grid x:Name="AirBaseSlot"
-																  ToolTip="{Binding ToolTipText, Mode=OneWay}"
-																  Background="Transparent"
-																  Margin="2,0">
-										<kcvc:SlotItemIcon x:Name="EmptySlotIcon"
-																   Type="{Binding IconType, Mode=OneWay}"
-																		   Width="30"
-																		   Height="30" />
-																<Grid x:Name="ItemProficiencyBlock"
-																	  Background="{DynamicResource EquipmentProficiencyOverlayBrushKey}"
-																	  VerticalAlignment="Top"
-																	  HorizontalAlignment="Right"
-																	  Panel.ZIndex="1"
-																	  Width="12"
-																	  Height="12">
-																	<Path Stretch="Uniform"
-																		  VerticalAlignment="Center"
-																		  HorizontalAlignment="Center"
-																		  Panel.ZIndex="1"
-																		  Width="10"
-																		  Height="10">
-																		<Path.Style>
-																			<Style TargetType="{x:Type Path}">
-																				<Setter Property="Fill" Value="#FFD49C0F" />
-																				<Style.Triggers>
-																					<DataTrigger Binding="{Binding Alv, Converter={StaticResource SlotItemProficiencyRangeConverter}, ConverterParameter=1-3}" Value="True"><Setter Property="Fill" Value="#FF98B3CE" /></DataTrigger>
-																					<DataTrigger Binding="{Binding Alv}" Value="1"><Setter Property="Data" Value="M7,2 L9,2 9,14 7,14Z" /></DataTrigger>
-																					<DataTrigger Binding="{Binding Alv}" Value="2"><Setter Property="Data" Value="M5,2 L7,2 7,14 5,14Z M8,2 L10,2 10,14 8,14Z" /></DataTrigger>
-																					<DataTrigger Binding="{Binding Alv}" Value="3"><Setter Property="Data" Value="M4,2 L6,2 6,14 4,14Z M7,2 L9,2 9,14 7,14Z M10,2 L12,2 12,14 10,14Z" /></DataTrigger>
-																					<DataTrigger Binding="{Binding Alv}" Value="4"><Setter Property="Data" Value="M5.5,2 L7.5,2 10.5,14 8.5,14Z" /></DataTrigger>
-																					<DataTrigger Binding="{Binding Alv}" Value="5"><Setter Property="Data" Value="M4,2 L6,2 9,14 7,14Z M7,2 L9,2 12,14 10,14Z" /></DataTrigger>
-																					<DataTrigger Binding="{Binding Alv}" Value="6"><Setter Property="Data" Value="M2,2 L4,2 7,14 5,14Z M5.5,2 L7.5,2 10.5,14 8.5,14Z M9,2 L11,2 14,14 12,14Z" /></DataTrigger>
-																					<DataTrigger Binding="{Binding Alv}" Value="7"><Setter Property="Data" Value="M4,2 L6,2 9,8 6,14 4,14 7,8Z M8,2 L10,2 13,8 10,14 8,14 11,8Z" /></DataTrigger>
-																				</Style.Triggers>
-																			</Style>
-																		</Path.Style>
-																</Path>
-															</Grid>
-															<Border Background="{DynamicResource EquipmentLevelOverlayBrushKey}"
-																VerticalAlignment="Bottom"
-																HorizontalAlignment="Right"
-																Panel.ZIndex="1"
-																Padding="1,0"
-																Margin="0,0,0,-2">
-																<TextBlock x:Name="ItemLevelBlock"
-																		Foreground="White"
-																		Text="{Binding LevelText, Mode=OneWay}"
-																		FontSize="9" />
-															</Border>
-														</Grid>
-														<DataTemplate.Triggers>
-															<DataTrigger Binding="{Binding IconType, Mode=OneWay}" Value="Empty">
-																<Setter TargetName="EmptySlotIcon" Property="Visibility" Value="Hidden" />
-															</DataTrigger>
-															<DataTrigger Binding="{Binding LevelText, Mode=OneWay}" Value="">
-																<Setter TargetName="ItemLevelBlock" Property="Visibility" Value="Collapsed" />
-															</DataTrigger>
-															<DataTrigger Binding="{Binding Alv}" Value="0">
-																<Setter TargetName="ItemProficiencyBlock" Property="Visibility" Value="Collapsed" />
-															</DataTrigger>
-														</DataTemplate.Triggers>
-													</DataTemplate>
+														<StaticResource ResourceKey="AirBaseEquipmentTemplate" />
 													</ItemsControl.ItemTemplate>
 												</ItemsControl>
 											</Grid>

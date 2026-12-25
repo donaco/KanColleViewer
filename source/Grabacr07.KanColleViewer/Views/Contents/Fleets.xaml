@@ -21,7 +21,7 @@
 	<UserControl.Resources>
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
-				<ResourceDictionary Source="SlotItemTemplate.xaml" />
+				<ResourceDictionary Source="EquipmentDisplayTemplates.xaml" />
 			</ResourceDictionary.MergedDictionaries>
 			<kcvv:HasFlagConverter x:Key="HasFlagConverter" />
 			<Style TargetType="{x:Type ToolTip}"
@@ -462,7 +462,7 @@
 											</ControlTemplate>
 										</ItemsControl.Template>
 										<ItemsControl.ItemTemplate>
-											<StaticResource ResourceKey="SlotItemTemplate" />
+											<StaticResource ResourceKey="FleetEquipmentTemplate" />
 										</ItemsControl.ItemTemplate>
 									</ItemsControl>
 
@@ -473,9 +473,8 @@
 										<Rectangle Width="1"
 												   Style="{DynamicResource SeparatorRectangleStyleKey}"
 												   Margin="12,4,0,3" />
-										<kcvc:SlotItemIcon Type="{Binding Ship.ExSlot.Item.Info.IconType}"
-														   ToolTip="{Binding Ship.ExSlot.Item.NameWithLevel}"
-														   Margin="3,0" />
+										<ContentControl Content="{Binding Ship.ExSlot}"
+															ContentTemplate="{StaticResource FleetEquipmentTemplate}" />
 									</DockPanel>
 								</Grid>
 								<Rectangle Height=".99"

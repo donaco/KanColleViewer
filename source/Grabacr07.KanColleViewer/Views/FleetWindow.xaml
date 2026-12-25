@@ -195,7 +195,15 @@
 								<Viewbox Height="21"
 										 Margin="0,0,4,0"
 										 Visibility="{Binding ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}"
-										 ToolTip="{Binding ExSlot.Item.NameWithLevel}">
+										 ToolTipService.ShowDuration="60000">
+									<Viewbox.ToolTip>
+										<ToolTip Content="{Binding PlacementTarget.DataContext.ExSlot.Item.Info, RelativeSource={RelativeSource Self}}"
+													 Tag="{Binding PlacementTarget.DataContext.ExSlot.Item.NameWithLevel, RelativeSource={RelativeSource Self}}"
+													 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+													 Background="{DynamicResource BackgroundBrushKey}"
+													 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+													 BorderBrush="{DynamicResource BorderBrushKey}" />
+									</Viewbox.ToolTip>
 									<kcvc:SlotItemIcon Type="{Binding ExSlot.Item.Info.IconType}" />
 								</Viewbox>
 								<TextBlock TextAlignment="Center"
@@ -382,11 +390,21 @@
 												</TextBlock.Style>
 											</TextBlock>
 											<kcvc:SlotItemIcon Grid.Column="1"
-															   Type="{Binding Item.Info.IconType, Mode=OneWay}"
-															   Width="14"
-															   Height="14" />
+																			   Type="{Binding Item.Info.IconType, Mode=OneWay}"
+																			   Width="14"
+																			   Height="14"
+																			   ToolTipService.ShowDuration="60000">
+												<kcvc:SlotItemIcon.ToolTip>
+													<ToolTip Content="{Binding PlacementTarget.DataContext.Item.Info, RelativeSource={RelativeSource Self}}"
+																 Tag="{Binding PlacementTarget.DataContext.Item.NameWithLevel, RelativeSource={RelativeSource Self}}"
+																 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+																 Background="{DynamicResource BackgroundBrushKey}"
+																 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+																 BorderBrush="{DynamicResource BorderBrushKey}" />
+												</kcvc:SlotItemIcon.ToolTip>
+											</kcvc:SlotItemIcon>
 											<TextBlock Grid.Column="2"
-													   Foreground="{DynamicResource ActiveForegroundBrushKey}"
+																	   Foreground="{DynamicResource ActiveForegroundBrushKey}"
 													   Style="{DynamicResource DefaultTextStyleKey}"
 													   Margin="5,1">
 												<Run Text="{Binding Item.Info.Name, Mode=OneWay}" />

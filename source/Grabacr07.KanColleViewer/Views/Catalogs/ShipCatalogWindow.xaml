@@ -936,10 +936,18 @@
 												<ItemsControl.ItemTemplate>
 													<DataTemplate>
 														<Border x:Name="Elements"
-																ToolTip="{Binding Item.NameWithLevel}"
-																Background="Transparent"
-																Height="20"
-																Padding="0,1">
+																	Background="Transparent"
+																	Height="20"
+																	Padding="0,1"
+																	ToolTipService.ShowDuration="60000">
+															<Border.ToolTip>
+																<ToolTip Content="{Binding PlacementTarget.DataContext.Item.Info, RelativeSource={RelativeSource Self}}"
+																		 Tag="{Binding PlacementTarget.DataContext.Item.NameWithLevel, RelativeSource={RelativeSource Self}}"
+																		 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+																		 Background="{DynamicResource BackgroundBrushKey}"
+																		 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+																		 BorderBrush="{DynamicResource BorderBrushKey}" />
+															</Border.ToolTip>
 															<Viewbox>
 																<kcvc:SlotItemIcon Type="{Binding Item.Info.IconType}"
 																				   Margin="0,0,4,0" />
@@ -959,10 +967,17 @@
 											<DockPanel Visibility="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}"
 													   Height="20">
 												<Rectangle Width="1"
-														   Style="{DynamicResource SeparatorRectangleStyleKey}"
-														   Margin="12,1,0,1" />
-												<Border ToolTip="{Binding Ship.ExSlot.Item.NameWithLevel}"
-														Padding="4,1">
+															   Style="{DynamicResource SeparatorRectangleStyleKey}"
+															   Margin="12,1,0,1" />
+												<Border Padding="4,1" Background="Transparent" ToolTipService.ShowDuration="60000">
+													<Border.ToolTip>
+														<ToolTip Content="{Binding PlacementTarget.DataContext.Ship.ExSlot.Item.Info, RelativeSource={RelativeSource Self}}"
+																 Tag="{Binding PlacementTarget.DataContext.Ship.ExSlot.Item.NameWithLevel, RelativeSource={RelativeSource Self}}"
+																 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+																 Background="{DynamicResource BackgroundBrushKey}"
+																 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+																 BorderBrush="{DynamicResource BorderBrushKey}" />
+													</Border.ToolTip>
 													<Viewbox>
 														<kcvc:SlotItemIcon Type="{Binding Ship.ExSlot.Item.Info.IconType}" />
 													</Viewbox>

@@ -1,0 +1,108 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
+					xmlns:converters="clr-namespace:Grabacr07.KanColleViewer.Views.Converters">
+	<converters:RangeToBooleanConverter x:Key="EquipmentProficiencyRangeConverter" />
+
+	<DataTemplate x:Key="EquipmentProficiencyTemplate">
+		<Grid x:Name="ProficiencyBlock" Width="12" Height="12"
+			  Background="{DynamicResource EquipmentProficiencyOverlayBrushKey}">
+			<Path Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center" Width="10" Height="10">
+				<Path.Style>
+					<Style TargetType="{x:Type Path}">
+						<Setter Property="Fill" Value="#FFD49C0F" />
+						<Style.Triggers>
+							<DataTrigger Binding="{Binding Converter={StaticResource EquipmentProficiencyRangeConverter}, ConverterParameter=1-3}" Value="True">
+								<Setter Property="Fill" Value="#FF98B3CE" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding}" Value="1">
+								<Setter Property="Data" Value="M7,2 L9,2 9,14 7,14Z" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding}" Value="2">
+								<Setter Property="Data" Value="M5,2 L7,2 7,14 5,14Z M8,2 L10,2 10,14 8,14Z" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding}" Value="3">
+								<Setter Property="Data" Value="M4,2 L6,2 6,14 4,14Z M7,2 L9,2 9,14 7,14Z M10,2 L12,2 12,14 10,14Z" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding}" Value="4">
+								<Setter Property="Data" Value="M5.5,2 L7.5,2 10.5,14 8.5,14Z" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding}" Value="5">
+								<Setter Property="Data" Value="M4,2 L6,2 9,14 7,14Z M7,2 L9,2 12,14 10,14Z" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding}" Value="6">
+								<Setter Property="Data" Value="M2,2 L4,2 7,14 5,14Z M5.5,2 L7.5,2 10.5,14 8.5,14Z M9,2 L11,2 14,14 12,14Z" />
+							</DataTrigger>
+							<DataTrigger Binding="{Binding}" Value="7">
+								<Setter Property="Data" Value="M4,2 L6,2 9,8 6,14 4,14 7,8Z M8,2 L10,2 13,8 10,14 8,14 11,8Z" />
+							</DataTrigger>
+						</Style.Triggers>
+					</Style>
+				</Path.Style>
+			</Path>
+		</Grid>
+		<DataTemplate.Triggers>
+			<DataTrigger Binding="{Binding}" Value="0">
+				<Setter TargetName="ProficiencyBlock" Property="Visibility" Value="Collapsed" />
+			</DataTrigger>
+		</DataTemplate.Triggers>
+	</DataTemplate>
+
+	<DataTemplate x:Key="FleetEquipmentTemplate">
+		<Grid x:Name="Elements" Background="Transparent" ToolTipService.ShowDuration="60000">
+			<Grid.ToolTip>
+				<ToolTip Content="{Binding PlacementTarget.DataContext.Item.Info, RelativeSource={RelativeSource Self}}"
+						 Tag="{Binding PlacementTarget.DataContext.Item.NameWithLevel, RelativeSource={RelativeSource Self}}"
+						 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+						 Background="{DynamicResource BackgroundBrushKey}"
+						 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+						 BorderBrush="{DynamicResource BorderBrushKey}" />
+			</Grid.ToolTip>
+			<kcvc:SlotItemIcon Type="{Binding Item.Info.IconType}" Margin="3,0" />
+			<ContentPresenter Content="{Binding Item.Proficiency}" ContentTemplate="{StaticResource EquipmentProficiencyTemplate}"
+							  VerticalAlignment="Top" HorizontalAlignment="Right" Panel.ZIndex="1" />
+			<TextBlock x:Name="ItemLevelBlock" Foreground="White" Background="{DynamicResource EquipmentLevelOverlayBrushKey}"
+					   Text="{Binding Item.LevelText}" FontSize="10" VerticalAlignment="Bottom" HorizontalAlignment="Right"
+					   Panel.ZIndex="1" Width="Auto" Height="Auto" Padding="1,-2" />
+		</Grid>
+		<DataTemplate.Triggers>
+			<DataTrigger Binding="{Binding Equipped}" Value="False">
+				<Setter TargetName="Elements" Property="Visibility" Value="Collapsed" />
+			</DataTrigger>
+			<DataTrigger Binding="{Binding Item.LevelText}" Value="">
+				<Setter TargetName="ItemLevelBlock" Property="Visibility" Value="Collapsed" />
+			</DataTrigger>
+		</DataTemplate.Triggers>
+	</DataTemplate>
+
+	<DataTemplate x:Key="AirBaseEquipmentTemplate">
+		<Grid x:Name="AirBaseElements" Background="Transparent" Margin="2,0" ToolTipService.ShowDuration="60000">
+			<Grid.ToolTip>
+				<ToolTip Content="{Binding PlacementTarget.DataContext.Info, RelativeSource={RelativeSource Self}}"
+						 Tag="{Binding PlacementTarget.DataContext.ToolTipText, RelativeSource={RelativeSource Self}}"
+						 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+						 Background="{DynamicResource BackgroundBrushKey}"
+						 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+						 BorderBrush="{DynamicResource BorderBrushKey}" />
+			</Grid.ToolTip>
+			<kcvc:SlotItemIcon x:Name="EmptySlotIcon" Type="{Binding IconType, Mode=OneWay}" Width="30" Height="30" />
+			<ContentPresenter Content="{Binding Alv}" ContentTemplate="{StaticResource EquipmentProficiencyTemplate}"
+							  VerticalAlignment="Top" HorizontalAlignment="Right" Panel.ZIndex="1" />
+			<Border Background="{DynamicResource EquipmentLevelOverlayBrushKey}" VerticalAlignment="Bottom"
+					HorizontalAlignment="Right" Panel.ZIndex="1" Padding="1,0" Margin="0,0,0,-2">
+				<TextBlock x:Name="ItemLevelBlock" Foreground="White" Text="{Binding LevelText, Mode=OneWay}" FontSize="9" />
+			</Border>
+		</Grid>
+		<DataTemplate.Triggers>
+			<DataTrigger Binding="{Binding IconType, Mode=OneWay}" Value="Empty">
+				<Setter TargetName="EmptySlotIcon" Property="Visibility" Value="Hidden" />
+			</DataTrigger>
+			<DataTrigger Binding="{Binding Info}" Value="{x:Null}">
+				<Setter TargetName="AirBaseElements" Property="ToolTipService.IsEnabled" Value="False" />
+			</DataTrigger>
+			<DataTrigger Binding="{Binding LevelText, Mode=OneWay}" Value="">
+				<Setter TargetName="ItemLevelBlock" Property="Visibility" Value="Collapsed" />
+			</DataTrigger>
+		</DataTemplate.Triggers>
+	</DataTemplate>
+</ResourceDictionary>

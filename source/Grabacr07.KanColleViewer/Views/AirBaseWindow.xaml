@@ -327,11 +327,20 @@
 																		</Style>
 																	</Border.Style>
 																	<Border BorderThickness="1" BorderBrush="#FF666666" />
-																</Border>
+																				</Border>
 
 																<!-- 装備アイコン -->
-																<kcvc:SlotItemIcon x:Name="EmptySlotIcon" Type="{Binding IconType}" Width="24" Height="24" Margin="2,0"/>
-																
+																<kcvc:SlotItemIcon x:Name="EmptySlotIcon" Type="{Binding IconType}" Width="24" Height="24" Margin="2,0" ToolTipService.ShowDuration="60000">
+																	<kcvc:SlotItemIcon.ToolTip>
+																		<ToolTip Content="{Binding PlacementTarget.DataContext.Info, RelativeSource={RelativeSource Self}}"
+																				 Tag="{Binding PlacementTarget.DataContext.ToolTipText, RelativeSource={RelativeSource Self}}"
+																				 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+																				 Background="{DynamicResource BackgroundBrushKey}"
+																				 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+																				 BorderBrush="{DynamicResource BorderBrushKey}" />
+																	</kcvc:SlotItemIcon.ToolTip>
+																</kcvc:SlotItemIcon>
+
 																<!-- 装備名 + 改修値 + 熟練度 -->
 																<StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
 																	<TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontSize="13" />
@@ -382,7 +391,10 @@
 														<DataTrigger Binding="{Binding IconType}" Value="Empty">
 															<Setter TargetName="EmptySlotIcon" Property="Visibility" Value="Hidden" />
 														</DataTrigger>
-															</DataTemplate.Triggers>
+														<DataTrigger Binding="{Binding Info}" Value="{x:Null}">
+															<Setter TargetName="EmptySlotIcon" Property="ToolTipService.IsEnabled" Value="False" />
+														</DataTrigger>
+																			</DataTemplate.Triggers>
 												</DataTemplate>
 													</ItemsControl.ItemTemplate>
 												</ItemsControl>

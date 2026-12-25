@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
 using Grabacr07.KanColleViewer.Models;
 using System.Diagnostics;
@@ -312,6 +313,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			{
 				slots[i] = new EquipmentSlotViewModel(
 					slotId: equipmentSlotIds?[i] ?? 0,
+					info: KanColleClient.Current?.Master?.SlotItems[this.EquipmentSlotItemIds.ElementAtOrDefault(i)],
 					name: equipmentNames?[i] ?? "",
 					level: equipmentLevels?[i] ?? 0,
 					alv: equipmentAlvs?[i] ?? 0,
@@ -347,6 +349,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 	public class EquipmentSlotViewModel
 	{
 		public int SlotId { get; }
+		public SlotItemInfo? Info { get; }
 		public string Name { get; }
 		public int Level { get; }
 		public int Alv { get; }
@@ -362,9 +365,10 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		public string LevelText { get; }
 		public int SlotAirPower { get; }
 
-		public EquipmentSlotViewModel(int slotId, string name, int level, int alv, string iconType, int slotItemType, int antiAir, int intercept, int antibomb, int count, int maxCount, int cond, int actionKind)
+		public EquipmentSlotViewModel(int slotId, SlotItemInfo? info, string name, int level, int alv, string iconType, int slotItemType, int antiAir, int intercept, int antibomb, int count, int maxCount, int cond, int actionKind)
 		{
 			this.SlotId = slotId;
+			this.Info = info;
 			this.Name = name;
 			this.Level = level;
 			this.Alv = alv;
@@ -380,20 +384,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			this.LevelText = level >= 10 ? "★max" : level > 0 ? $"★+{level}" : "";
 			this.SlotAirPower = AirPowerCalculator.CalculateSlotAirPower(slotItemType, antiAir, level, alv, count, intercept, antibomb, actionKind);
 
-			if (string.IsNullOrEmpty(name))
-			{
-				this.ToolTipText = "";
-			}
-			else
-			{
-				var tooltip = name;
-				if (level > 0) tooltip += level >= 10 ? " ★max" : $" ★+{level}";
-				if (alv > 0) tooltip += $" (熟練度{alv})";
-				if (intercept > 0) tooltip += $" 迎撃:{intercept}";
-				if (antibomb > 0) tooltip += $" 対爆:{antibomb}";
-				if (this.SlotAirPower > 0) tooltip += $" 制空:{this.SlotAirPower}";
-				this.ToolTipText = tooltip;
-			}
+			this.ToolTipText = string.IsNullOrEmpty(name) ? "" : SlotItem.FormatNameWithLevel(name, level, alv);
 		}
 	}
 }

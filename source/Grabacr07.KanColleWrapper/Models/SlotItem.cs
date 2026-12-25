@@ -14,13 +14,22 @@ namespace Grabacr07.KanColleWrapper.Models
 
 		public int Level => this.RawData.api_level;
 
-		public string LevelText => this.Level >= 10 ? "★max" : this.Level >= 1 ? ("★+" + this.Level) : "";
+		public string LevelText => GetLevelText(this.Level);
 
-		public string NameWithLevel => $"{this.Info.Name}{(this.Level >= 1 ? (" " + this.LevelText) : "")}{(this.Proficiency >= 1 ? (" " + this.ProficiencyText) : "")}";
+		public string NameWithLevel => FormatNameWithLevel(this.Info.Name, this.Level, this.Proficiency);
+
+		public static string FormatNameWithLevel(string name, int level, int proficiency)
+		{
+			return $"{name}{(level >= 1 ? (" " + GetLevelText(level)) : "")}{(proficiency >= 1 ? (" " + GetProficiencyText(proficiency)) : "")}";
+		}
+
+		private static string GetLevelText(int level) => level >= 10 ? "★max" : level >= 1 ? ("★+" + level) : "";
+
+		private static string GetProficiencyText(int proficiency) => proficiency >= 1 ? (" (熟練度 " + proficiency + ")") : "";
 
 		public int Proficiency => this.RawData.api_alv;
 
-		public string ProficiencyText => this.Proficiency >= 1 ? (" (熟練度 " + this.Proficiency + ")") : "";
+		public string ProficiencyText => GetProficiencyText(this.Proficiency);
 
 		internal SlotItem(kcsapi_slotitem rawData)
 			: base(rawData)
