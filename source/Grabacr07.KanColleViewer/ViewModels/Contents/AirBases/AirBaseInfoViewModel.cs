@@ -21,6 +21,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		private const int 水上爆撃機 = 11;
 		private const int 回転翼機 = 25;
 		private const int 対潜哨戒機 = 26;
+		private const int 大型飛行艇 = 41;
 		private const int 水上戦闘機 = 45;
 		private const int 陸上攻撃機 = 47;
 		private const int 局地戦闘機 = 48;
@@ -31,6 +32,9 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		private const int 噴式攻撃機 = 58;
 		private const int 噴式偵察機 = 59;
 
+
+		// 爆戦 (改修で対空値が上がる艦爆・噴式戦闘爆撃機) の装備ID
+		private static readonly int[] FighterBomberIds = { 60, 154, 219, 447, 487 };
 
 		// 偵察機ボーナス対象(出撃)の装備ID (slotItemId)
 		// 1.18倍: 二式陸偵(熟練)系
@@ -51,23 +55,26 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 
 		/// <summary>
 		/// スロット制空値を計算する
-		/// 出撃時: 制空値 = (対空 + (改修補正 × 改修値) + (1.5 × 迎撃値)) × √搭載数 + 熟練度補正
-		/// 防空時: 制空値 = (対空 + (改修補正 × 改修値) + 迎撃値 + (2 × 対爆値)) × √搭載数 + 熟練度補正
+		/// 出撃時: 制空値 = (対空 + 改修補正 + (1.5 × 迎撃値)) × √搭載数 + 熟練度補正
+		/// 防空時: 制空値 = (対空 + 改修補正 + 迎撃値 + (2 × 対爆値)) × √搭載数 + 熟練度補正
 		/// ※ 局地戦闘機のみ迎撃/対爆補正の計算式が異なる
 		/// </summary>
-		public static int CalculateSlotAirPower(int slotItemType, int antiAir, int level, int alv, int count, int intercept, int antibomb, int actionKind)
+		public static int CalculateSlotAirPower(int slotItemId, int slotItemType, int antiAir, int level, int alv, int count, int intercept, int antibomb, int actionKind)
 		{
 			if (count <= 0) return 0;
 
-			double levelCoefficient = GetLevelCoefficient(slotItemType);
+			double improvementBonus = GetImprovementBonus(slotItemId, slotItemType, level);
 			int internalAlv = GetInternalAlv(alv);
 			int proficiencyBonus = GetProficiencyBonus(slotItemType, internalAlv);
 
 			// 迎撃/対爆補正の計算
 			double interceptBonus = GetInterceptBonus(slotItemType, intercept, antibomb, actionKind);
 
-			double slotAirPower = (antiAir + (levelCoefficient * level) + interceptBonus) * Math.Sqrt(count)
-								+ proficiencyBonus;
+			// 内部熟練ボーナス: √(内部熟練度 / 10)
+			double internalAlvBonus = Math.Sqrt(internalAlv / 10.0);
+
+			double slotAirPower = (antiAir + improvementBonus + interceptBonus) * Math.Sqrt(count)
+								+ proficiencyBonus + internalAlvBonus;
 
 			return (int)Math.Floor(slotAirPower);
 		}
@@ -156,23 +163,33 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		}
 
 		/// <summary>
-		/// 改修補正係数を取得する
+		/// 改修による対空値の加算を取得する
 		/// </summary>
-		public static double GetLevelCoefficient(int slotItemType)
+		public static double GetImprovementBonus(int slotItemId, int slotItemType, int level)
 		{
 			switch (slotItemType)
 			{
-				// 陸攻系: 0.5
+				// 陸攻系: 0.5 × √★
 				case 陸上攻撃機:
 				case 大型陸上機:
-					return 0.5;
+					return 0.5 * Math.Sqrt(level);
 
-				// 戦闘機系: 0.2
+				// 戦闘機系: 0.2 × ★ (装備ID 486 のみ 0.3)
 				case 艦上戦闘機:
 				case 水上戦闘機:
 				case 局地戦闘機:
 				case 噴式戦闘機:
-					return 0.2;
+				case 陸上偵察機:
+					return (slotItemId == 486 ? 0.3 : 0.2) * level;
+
+				case 大型飛行艇:
+					return 0.15 * level;
+
+				// 爆戦: 0.25 × ★ (装備ID 487 のみ 0.3)
+				case 艦上爆撃機:
+				case 噴式戦闘爆撃機:
+					if (!FighterBomberIds.Contains(slotItemId)) return 0;
+					return (slotItemId == 487 ? 0.3 : 0.25) * level;
 
 				default:
 					return 0;
@@ -210,7 +227,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 				case 水上戦闘機:
 				case 局地戦闘機:
 				case 噴式戦闘機:
-				case 対潜哨戒機:
 					if (internalAlv >= 100) return 22;
 					if (internalAlv >= 85) return 14;
 					if (internalAlv >= 70) return 14;
@@ -219,8 +235,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 					if (internalAlv >= 25) return 2;
 					return 0;
 
-				// 水偵系: 最大+6
-				case 水上偵察機:
+				// 水爆: 最大+6
 				case 水上爆撃機:
 					if (internalAlv >= 100) return 6;
 					if (internalAlv >= 85) return 3;
@@ -377,7 +392,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			this.Cond = cond;
 
 			this.LevelText = level >= 10 ? "★max" : level > 0 ? $"★+{level}" : "";
-			this.SlotAirPower = AirPowerCalculator.CalculateSlotAirPower(slotItemType, antiAir, level, alv, count, intercept, antibomb, actionKind);
+			this.SlotAirPower = AirPowerCalculator.CalculateSlotAirPower(info?.Id ?? 0, slotItemType, antiAir, level, alv, count, intercept, antibomb, actionKind);
 
 			// 例: 零式艦戦21型 ★+3 (熟練度:7 制空:52)
 			this.ToolTipText = string.IsNullOrEmpty(name)
