@@ -162,6 +162,7 @@
   <data name="MasterData_ShipDetail" xml:space="preserve"><value>{0} / 耐久: {1} / 装甲: {2} / 火力: {3} / 雷装: {4} / 对空: {5}</value></data>
   <data name="MasterData_SortDetail" xml:space="preserve"><value>排序: {0}</value></data>
   <data name="MasterData_EquipmentDetail" xml:space="preserve"><value>{0} / 火力: {1} / 雷装: {2} / 对空: {3} / 装甲: {4} / 命中: {5} / 回避: {6} / 索敌: {7}</value></data>
+  <data name="MasterData_InterceptorDetail" xml:space="preserve"><value>{0} / 火力: {1} / 雷装: {2} / 对空: {3} / 装甲: {4} / 迎击: {5} / 对爆: {6} / 索敌: {7}</value></data>
   <data name="MasterData_PriceDetail" xml:space="preserve"><value>{0} 日元 / {1}</value></data>
   <data name="MasterData_FurnitureDetail" xml:space="preserve"><value>家具币：{0} / 家具职人: {1} / {2}</value></data>
   <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} 插件设置</value></data>

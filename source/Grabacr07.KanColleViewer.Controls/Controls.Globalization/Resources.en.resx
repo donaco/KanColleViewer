@@ -162,6 +162,7 @@
   <data name="MasterData_ShipDetail" xml:space="preserve"><value>{0} / HP: {1} / Armor: {2} / Firepower: {3} / Torpedo: {4} / AA: {5}</value></data>
   <data name="MasterData_SortDetail" xml:space="preserve"><value>Sort order: {0}</value></data>
   <data name="MasterData_EquipmentDetail" xml:space="preserve"><value>{0} / Firepower: {1} / Torpedo: {2} / AA: {3} / Armor: {4} / Accuracy: {5} / Evasion: {6} / LOS: {7}</value></data>
+  <data name="MasterData_InterceptorDetail" xml:space="preserve"><value>{0} / Firepower: {1} / Torpedo: {2} / AA: {3} / Armor: {4} / Interception: {5} / Anti-Bomber: {6} / LOS: {7}</value></data>
   <data name="MasterData_PriceDetail" xml:space="preserve"><value>{0} yen / {1}</value></data>
   <data name="MasterData_FurnitureDetail" xml:space="preserve"><value>Coins: {0} / Furniture fairy: {1} / {2}</value></data>
   <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} plugin settings</value></data>

@@ -162,6 +162,7 @@
   <data name="MasterData_ShipDetail" xml:space="preserve"><value>{0} / 내구: {1} / 장갑: {2} / 화력: {3} / 뇌장: {4} / 대공: {5}</value></data>
   <data name="MasterData_SortDetail" xml:space="preserve"><value>정렬 순서: {0}</value></data>
   <data name="MasterData_EquipmentDetail" xml:space="preserve"><value>{0} / 화력: {1} / 뇌장: {2} / 대공: {3} / 장갑: {4} / 명중: {5} / 회피: {6} / 색적: {7}</value></data>
+  <data name="MasterData_InterceptorDetail" xml:space="preserve"><value>{0} / 화력: {1} / 뇌장: {2} / 대공: {3} / 장갑: {4} / 요격: {5} / 대폭격: {6} / 색적: {7}</value></data>
   <data name="MasterData_PriceDetail" xml:space="preserve"><value>{0} 엔 / {1}</value></data>
   <data name="MasterData_FurnitureDetail" xml:space="preserve"><value>가구 코인: {0} / 가구 장인: {1} / {2}</value></data>
   <data name="PluginSettings_TitleFormat" xml:space="preserve"><value>{0} 플러그인 설정</value></data>

@@ -334,6 +334,12 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 				string.Format(japaneseFormat, values));
 		}
 
+		// 局地戦闘機は命中/回避の欄が対爆/迎撃を表す
+		private static MasterDataItemViewModel CreateEquipmentItem(SlotItemInfo x)
+			=> x.Type == SlotItemType.局地戦闘機
+				? CreateItem(x.Id, x.Name, "MasterData_InterceptorDetail", x.EquipType.Name, x.Firepower, x.Torpedo, x.AA, x.Armer, x.Interception, x.AntiBomber, x.ViewRange)
+				: CreateItem(x.Id, x.Name, "MasterData_EquipmentDetail", x.EquipType.Name, x.Firepower, x.Torpedo, x.AA, x.Armer, x.Hit, x.Evade, x.ViewRange);
+
 		private void UpdateItems()
 		{
 			var master = KanColleClient.Current.Master;
@@ -384,10 +390,7 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 					this.Items = master.SlotItems.Values
 						.Where(x => x.Id <= DeepSeaThreshold)
 						.OrderBy(x => x.Id)
-						.Select(x => CreateItem(
-							x.Id,
-							x.Name,
-							"MasterData_EquipmentDetail", x.EquipType.Name, x.Firepower, x.Torpedo, x.AA, x.Armer, x.Hit, x.Evade, x.ViewRange))
+						.Select(CreateEquipmentItem)
 						.ToList();
 					break;
 
@@ -395,10 +398,7 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 					this.Items = master.SlotItems.Values
 						.Where(x => x.Id > DeepSeaThreshold)
 						.OrderBy(x => x.Id)
-						.Select(x => CreateItem(
-							x.Id,
-							x.Name,
-							"MasterData_EquipmentDetail", x.EquipType.Name, x.Firepower, x.Torpedo, x.AA, x.Armer, x.Hit, x.Evade, x.ViewRange))
+						.Select(CreateEquipmentItem)
 						.ToList();
 					break;
 
