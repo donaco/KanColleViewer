@@ -379,7 +379,10 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			this.LevelText = level >= 10 ? "★max" : level > 0 ? $"★+{level}" : "";
 			this.SlotAirPower = AirPowerCalculator.CalculateSlotAirPower(slotItemType, antiAir, level, alv, count, intercept, antibomb, actionKind);
 
-			this.ToolTipText = string.IsNullOrEmpty(name) ? "" : SlotItem.FormatNameWithLevel(name, level, alv);
+			// 例: 零式艦戦21型 ★+3 (熟練度:7 制空:52)
+			this.ToolTipText = string.IsNullOrEmpty(name)
+				? ""
+				: $"{SlotItem.FormatNameWithLevel(name, level, 0)} ({ResourceService.Current["Ui_AirBases_ProficiencyPrefix"].TrimEnd()}{alv} {ResourceService.Current["Ui_AirBases_AirPower"].TrimEnd()}{this.SlotAirPower})";
 		}
 	}
 }
