@@ -142,22 +142,16 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		/// </summary>
 		private static double GetInterceptBonus(int slotItemType, int intercept, int antibomb, int actionKind)
 		{
-			// 局地戦闘機 の場合のみ特別計算
-			if (slotItemType == 局地戦闘機)
+			// 局地戦闘機以外は本来の命中/回避なので、制空値に加えない
+			if (slotItemType != 局地戦闘機) return 0;
+
+			if (actionKind == 2) // 防空
 			{
-				if (actionKind == 2) // 防空
-				{
-					// 防空時: 迎撃値 + 2 × 対爆値
-					return intercept + (2.0 * antibomb);
-				}
-				else // 出撃 (actionKind == 1) およびその他
-				{
-					// 出撃時: 1.5 × 迎撃値
-					return 1.5 * intercept;
-				}
+				// 防空時: 迎撃値 + 2 × 対爆値
+				return intercept + (2.0 * antibomb);
 			}
 
-			// その他の機種は従来通り 1.5 × 迎撃値
+			// 出撃時: 1.5 × 迎撃値
 			return 1.5 * intercept;
 		}
 

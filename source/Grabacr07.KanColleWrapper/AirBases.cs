@@ -727,8 +727,8 @@ namespace Grabacr07.KanColleWrapper.Models
 					var homeport = KanColleClient.Current?.Homeport;
 					var slotItem = homeport?.Itemyard?.SlotItems?[slotId];
 
-					// api_houm が迎撃値
-					intercepts.Add(slotItem?.Info?.RawData?.api_houm ?? 0);
+					// api_houk が迎撃値
+					intercepts.Add(slotItem?.Info?.RawData?.api_houk ?? 0);
 				}
 				catch
 				{
@@ -761,8 +761,8 @@ namespace Grabacr07.KanColleWrapper.Models
 					var homeport = KanColleClient.Current?.Homeport;
 					var slotItem = homeport?.Itemyard?.SlotItems?[slotId];
 
-					// api_houk が対爆値
-					antibombs.Add(slotItem?.Info?.RawData?.api_houk ?? 0);
+					// api_houm が対爆値
+					antibombs.Add(slotItem?.Info?.RawData?.api_houm ?? 0);
 				}
 				catch
 				{

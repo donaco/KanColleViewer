@@ -1043,6 +1043,12 @@
   <data name="Ui_SlotItemCatalog_Evade" xml:space="preserve">
     <value>回避</value>
   </data>
+  <data name="Ui_SlotItemCatalog_Interception" xml:space="preserve">
+    <value>迎击</value>
+  </data>
+  <data name="Ui_SlotItemCatalog_AntiBomber" xml:space="preserve">
+    <value>对爆</value>
+  </data>
   <data name="Ui_Fleets_TransportCapacity" xml:space="preserve">
     <value>运输量</value>
   </data>

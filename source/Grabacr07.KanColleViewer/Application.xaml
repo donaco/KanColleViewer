@@ -49,8 +49,10 @@
 						<TextBlock DataContext="{Binding Armer, Mode=OneWay}"><Run Text="{Binding [Ui_ShipCatalog_Armor], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
 						<TextBlock DataContext="{Binding Bomb, Mode=OneWay}"><Run Text="{Binding [Ui_SlotItemCatalog_Bomb], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
 						<TextBlock DataContext="{Binding ASW, Mode=OneWay}"><Run Text="{Binding [Ui_ShipCatalog_AntiSubmarine], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
-						<TextBlock DataContext="{Binding Hit, Mode=OneWay}"><Run Text="{Binding [Ui_SlotItemCatalog_Hit], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
-						<TextBlock DataContext="{Binding Evade, Mode=OneWay}"><Run Text="{Binding [Ui_SlotItemCatalog_Evade], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
+						<TextBlock DataContext="{Binding Interception, Mode=OneWay}"><Run Text="{Binding [Ui_SlotItemCatalog_Interception], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
+						<TextBlock DataContext="{Binding AntiBomber, Mode=OneWay}"><Run Text="{Binding [Ui_SlotItemCatalog_AntiBomber], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
+						<TextBlock DataContext="{Binding NormalHit, Mode=OneWay}"><Run Text="{Binding [Ui_SlotItemCatalog_Hit], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
+						<TextBlock DataContext="{Binding NormalEvade, Mode=OneWay}"><Run Text="{Binding [Ui_SlotItemCatalog_Evade], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
 						<TextBlock DataContext="{Binding ViewRange, Mode=OneWay}"><Run Text="{Binding [Ui_ShipCatalog_LineOfSight], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" /><Run Text="{Binding Mode=OneWay, StringFormat=:{0}}" /></TextBlock>
 					</StackPanel>
 				</StackPanel>

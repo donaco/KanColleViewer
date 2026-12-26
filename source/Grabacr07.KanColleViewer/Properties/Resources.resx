@@ -1044,6 +1044,12 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_SlotItemCatalog_Evade" xml:space="preserve">
     <value>回避</value>
   </data>
+  <data name="Ui_SlotItemCatalog_Interception" xml:space="preserve">
+    <value>迎撃</value>
+  </data>
+  <data name="Ui_SlotItemCatalog_AntiBomber" xml:space="preserve">
+    <value>対爆</value>
+  </data>
   <data name="Ui_Fleets_TransportCapacity" xml:space="preserve">
     <value>輸送能力</value>
   </data>

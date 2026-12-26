@@ -43,10 +43,10 @@ namespace Grabacr07.KanColleWrapper.Models
 		// 対空
 		public int[] EquipmentAntiAirs { get; set; } = Array.Empty<int>();
 
-		// 迎撃値 (api_houm)
+		// 迎撃値 (api_houk)
 		public int[] EquipmentIntercepts { get; set; } = Array.Empty<int>();
 
-		// 対爆値 (api_houk)
+		// 対爆値 (api_houm)
 		public int[] EquipmentAntibombs { get; set; } = Array.Empty<int>();
 
 		// 現在搭載数 (api_count)

@@ -1043,6 +1043,12 @@ Details: {1}</value>
   <data name="Ui_SlotItemCatalog_Evade" xml:space="preserve">
     <value>Evasion</value>
   </data>
+  <data name="Ui_SlotItemCatalog_Interception" xml:space="preserve">
+    <value>Interception</value>
+  </data>
+  <data name="Ui_SlotItemCatalog_AntiBomber" xml:space="preserve">
+    <value>Anti-Bomber</value>
+  </data>
   <data name="Ui_Fleets_TransportCapacity" xml:space="preserve">
     <value>Transport Capacity</value>
   </data>

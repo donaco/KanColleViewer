@@ -68,6 +68,26 @@ namespace Grabacr07.KanColleWrapper.Models
 		public int Evade => this.RawData.api_houk;
 
 		/// <summary>
+		/// 局地戦闘機の迎撃値を取得します。
+		/// </summary>
+		public int Interception => this.Type == SlotItemType.局地戦闘機 ? this.Evade : 0;
+
+		/// <summary>
+		/// 局地戦闘機の対爆値を取得します。
+		/// </summary>
+		public int AntiBomber => this.Type == SlotItemType.局地戦闘機 ? this.Hit : 0;
+
+		/// <summary>
+		/// 局地戦闘機以外の装備の命中値を取得します。
+		/// </summary>
+		public int NormalHit => this.Type == SlotItemType.局地戦闘機 ? 0 : this.Hit;
+
+		/// <summary>
+		/// 局地戦闘機以外の装備の回避値を取得します。
+		/// </summary>
+		public int NormalEvade => this.Type == SlotItemType.局地戦闘機 ? 0 : this.Evade;
+
+		/// <summary>
 		/// 索敵値を取得します。
 		/// </summary>
 		public int ViewRange => this.RawData.api_saku;

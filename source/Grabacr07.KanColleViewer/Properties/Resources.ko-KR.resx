@@ -1043,6 +1043,12 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_SlotItemCatalog_Evade" xml:space="preserve">
     <value>회피</value>
   </data>
+  <data name="Ui_SlotItemCatalog_Interception" xml:space="preserve">
+    <value>요격</value>
+  </data>
+  <data name="Ui_SlotItemCatalog_AntiBomber" xml:space="preserve">
+    <value>대폭격</value>
+  </data>
   <data name="Ui_Fleets_TransportCapacity" xml:space="preserve">
     <value>수송량</value>
   </data>
