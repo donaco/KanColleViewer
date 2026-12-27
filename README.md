@@ -8,6 +8,7 @@
 
 提督業も忙しい！ (KanColleViewer) は、DMM.com が配信しているブラウザゲーム「艦隊これくしょん ～艦これ～」をより遊びやすくするためのツールです。
 本リポジトリは [Grabacr07/KanColleViewer](https://github.com/Grabacr07/KanColleViewer) の近代改修版です。
+原作者や公式プロジェクトによる承認は受けていません。
 
 詳しくは、[特設ページ](https://dona-co.art/?page_id=3534) [(WebArchive)](https://web.archive.org/web/20250122055413/http://grabacr.net/kancolleviewer) をご覧ください。  
 ダウンロードは、[Github - 最新リリース](https://github.com/donaco/KanColleViewer/releases/latest) からどうぞ。
@@ -82,4 +83,43 @@ MIT ライセンスの下で公開する、オープンソース / フリーソ�
 * **用途 :** 非同期処理
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [licenses/System.Reactive.txt](licenses/System.Reactive.txt)
+
+#### [CommunityToolkit.Mvvm](https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.2)
+* **用途 :** MVVM パターンの実装
+* **ライセンス :** The MIT License (MIT)
+* **ライセンス全文 :** [licenses/CommunityToolkit.Mvvm.txt](licenses/CommunityToolkit.Mvvm.txt)
+* **第三者通知 :** [licenses/CommunityToolkit.Mvvm.ThirdPartyNotices.txt](licenses/CommunityToolkit.Mvvm.ThirdPartyNotices.txt)
+
+#### [Microsoft.Xaml.Behaviors.Wpf](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Wpf/1.1.161)
+* **用途 :** WPF のビヘイビアー
+* **ライセンス :** The MIT License (MIT)
+* **ライセンス全文 :** [licenses/Microsoft.Xaml.Behaviors.Wpf.txt](licenses/Microsoft.Xaml.Behaviors.Wpf.txt)
+
+#### [System.ComponentModel.Composition](https://www.nuget.org/packages/System.ComponentModel.Composition/11.0.1)
+* **用途 :** MEF によるプラグインの読み込み
+* **ライセンス :** The MIT License (MIT)
+* **ライセンス全文 :** [licenses/System.ComponentModel.Composition.txt](licenses/System.ComponentModel.Composition.txt)
+* **第三者通知 :** [licenses/System.ComponentModel.Composition.ThirdPartyNotices.txt](licenses/System.ComponentModel.Composition.ThirdPartyNotices.txt)
+
+#### [Silverlight/WPF Data Visualization](https://dlaa.me/blog/post/9999344)
+* **用途 :** MaterialChart プラグインのグラフ表示
+* **著作権表示 :** © Microsoft Corporation. All rights reserved.
+* **ライセンス :** Microsoft Public License (Ms-PL)
+* **ライセンス全文 :** [licenses/WpfToolkit.Ms-PL.txt](licenses/WpfToolkit.Ms-PL.txt)
+* **配布元の保存版 :** [Internet Archive](https://web.archive.org/web/20160405054718id_/http://dlaa.me/Samples/SilverlightWpfDataVisualization/SilverlightWpfDataVisualization.zip) の `Binaries/WPF4` に含まれる DLL と一致します。
+
+#### [InternalReservedAttributeGenerator](https://www.nuget.org/packages/InternalReservedAttributeGenerator/0.1.2)
+* **用途 :** ビルド時の C# ソース生成
+* **ライセンス :** The MIT License (MIT)
+* **ライセンス全文 :** [InternalReservedAttributeGenerator のライセンス](https://github.com/ufcpp/InternalReservedAttributeGenerator/blob/master/LICENSE)
+
+#### [Microsoft.WindowsAppSDK.Foundation](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Foundation/2.7.2)
+* **用途 :** Windows App SDK の通知機能など
+* **ライセンス :** Microsoft Windows App SDK 使用許諾条項
+* **ライセンス全文 :** [パッケージの使用許諾条項](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Foundation/2.7.2/License)
+
+#### [Microsoft.WindowsAppSDK.Runtime](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Runtime/1.8.250907003)
+* **用途 :** Windows App SDK のランタイム部品
+* **ライセンス :** Microsoft Windows App SDK 使用許諾条項
+* **ライセンス全文 :** [パッケージの使用許諾条項](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Runtime/1.8.250907003/License)
 

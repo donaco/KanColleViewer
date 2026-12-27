@@ -131,12 +131,35 @@ Microsoft Edge WebView2
 
 System.Reactive (Reactive Extensions for .NET)
 (https://github.com/dotnet/reactive)
-    ver 6.1.0
+    ver 7.0.0
     Copyright (c) .NET Foundation and Contributors
     ・用途 : 非同期処理
     ・ライセンス : The MIT License (MIT)
     ・ライセンス全文 : Licenses/System.Reactive.txt
 
+CommunityToolkit.Mvvm
+    ・用途 : MVVM パターンの実装
+    ・ライセンス : The MIT License (MIT)
+    ・ライセンス全文 : Licenses/CommunityToolkit.Mvvm.txt
+    ・第三者通知 : Licenses/CommunityToolkit.Mvvm.ThirdPartyNotices.txt
+
+Microsoft.Xaml.Behaviors.Wpf
+    ・用途 : WPF のビヘイビアー
+    ・ライセンス : The MIT License (MIT)
+    ・ライセンス全文 : Licenses/Microsoft.Xaml.Behaviors.Wpf.txt
+
+System.ComponentModel.Composition
+    ・用途 : MEF によるプラグインの読み込み
+    ・ライセンス : The MIT License (MIT)
+    ・ライセンス全文 : Licenses/System.ComponentModel.Composition.txt
+    ・第三者通知 : Licenses/System.ComponentModel.Composition.ThirdPartyNotices.txt
+
+Silverlight/WPF Data Visualization
+    ・用途 : MaterialChart プラグインのグラフ表示
+    ・著作権表示 : © Microsoft Corporation. All rights reserved.
+    ・ライセンス : Microsoft Public License (Ms-PL)
+    ・ライセンス全文 : Licenses/WpfToolkit.Ms-PL.txt
+    ・配布元 : https://dlaa.me/blog/post/9999344
 
 
 ■免責事項
