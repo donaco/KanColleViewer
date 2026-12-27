@@ -33,7 +33,9 @@
 						Content="{Binding}">
 			<ContentControl.Resources>
 				<DataTemplate DataType="{x:Type vm:StartContentViewModel}" />
-				<DataTemplate DataType="{x:Type vmContents:OverviewViewModel}" />
+				<DataTemplate DataType="{x:Type vmContents:OverviewViewModel}">
+					<ContentControl Content="{Binding Content.Fleets}" />
+				</DataTemplate>
 				<DataTemplate DataType="{x:Type vmFleets:FleetsViewModel}">
 					<StackPanel Orientation="Horizontal"
 								DataContext="{Binding SelectedFleet}">
