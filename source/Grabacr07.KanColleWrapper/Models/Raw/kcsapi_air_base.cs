@@ -70,7 +70,7 @@ namespace Grabacr07.KanColleWrapper.Models.Raw
 		public int api_squadron_id { get; set; }
 
 		/// <summary>
-		/// 航空機の状態（0: 未配置、1: 配置）
+		/// 航空機の状態（0: 未配置、1: 配置、2: 配置転換中）
 		/// </summary>
 		public int api_state { get; set; }
 
@@ -93,6 +93,19 @@ namespace Grabacr07.KanColleWrapper.Models.Raw
 		/// 航空機の状態値（疲労度など）
 		/// </summary>
 		public int api_cond { get; set; }
+	}
+
+	/// <summary>
+	/// 一部の項目のみを含む航空機情報の更新です。
+	/// </summary>
+	internal class kcsapi_plane_info_update
+	{
+		public int api_squadron_id { get; set; }
+		public int? api_state { get; set; }
+		public int? api_slotid { get; set; }
+		public int? api_count { get; set; }
+		public int? api_max_count { get; set; }
+		public int? api_cond { get; set; }
 	}
 
 	// ReSharper restore InconsistentNaming

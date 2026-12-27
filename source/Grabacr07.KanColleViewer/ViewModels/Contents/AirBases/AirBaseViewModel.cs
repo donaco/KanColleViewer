@@ -242,6 +242,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 				actionKind: x.ActionKind,
 				distance: x.Distance,
 				equipmentSlotIds: x.EquipmentSlotIds,
+				equipmentStates: x.EquipmentStates,
 				equipmentSlotItemIds: x.EquipmentSlotItemIds,
 				equipmentIconTypes: x.EquipmentIconTypes,
 				equipmentTypes: x.EquipmentTypes,

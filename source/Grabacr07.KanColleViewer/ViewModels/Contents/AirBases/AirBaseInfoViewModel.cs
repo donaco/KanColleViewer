@@ -294,6 +294,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			int actionKind,
 			int distance,
 			int[] equipmentSlotIds,
+			int[] equipmentStates,
 			string[] equipmentIconTypes,
 			int[] equipmentTypes,
 			int[] equipmentSlotItemIds,
@@ -334,6 +335,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 					count: equipmentCounts?[i] ?? 0,
 					maxCount: equipmentMaxCounts?[i] ?? 0,
 					cond: equipmentConds?[i] ?? 0,
+					state: equipmentStates.ElementAtOrDefault(i),
 					actionKind: actionKind
 				);
 			}
@@ -371,11 +373,13 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		public int Count { get; }
 		public int MaxCount { get; }
 		public int Cond { get; }
+		public bool IsTransferring { get; }
+		public string TransferText => this.IsTransferring ? ResourceService.Current["Ui_AirBases_Transferring"] : string.Empty;
 		public string ToolTipText { get; }
 		public string LevelText { get; }
 		public int SlotAirPower { get; }
 
-		public EquipmentSlotViewModel(int slotId, SlotItemInfo? info, string name, int level, int alv, string iconType, int slotItemType, int antiAir, int intercept, int antibomb, int count, int maxCount, int cond, int actionKind)
+		public EquipmentSlotViewModel(int slotId, SlotItemInfo? info, string name, int level, int alv, string iconType, int slotItemType, int antiAir, int intercept, int antibomb, int count, int maxCount, int cond, int state, int actionKind)
 		{
 			this.SlotId = slotId;
 			this.Info = info;
@@ -390,14 +394,15 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			this.Count = count;
 			this.MaxCount = maxCount;
 			this.Cond = cond;
+			this.IsTransferring = state == 2;
 
 			this.LevelText = level >= 10 ? "★max" : level > 0 ? $"★+{level}" : "";
 			this.SlotAirPower = AirPowerCalculator.CalculateSlotAirPower(info?.Id ?? 0, slotItemType, antiAir, level, alv, count, intercept, antibomb, actionKind);
 
 			// 例: 零式艦戦21型 ★+3 (熟練度:7 制空:52)
 			this.ToolTipText = string.IsNullOrEmpty(name)
-				? ""
-				: $"{SlotItem.FormatNameWithLevel(name, level, 0)} ({ResourceService.Current["Ui_AirBases_ProficiencyPrefix"].TrimEnd()}{alv} {ResourceService.Current["Ui_AirBases_AirPower"].TrimEnd()}{this.SlotAirPower})";
+				? this.TransferText
+				: $"{SlotItem.FormatNameWithLevel(name, level, 0)} ({ResourceService.Current["Ui_AirBases_ProficiencyPrefix"].TrimEnd()}{alv} {ResourceService.Current["Ui_AirBases_AirPower"].TrimEnd()}{this.SlotAirPower})" + (this.IsTransferring ? $" - {this.TransferText}" : "");
 		}
 	}
 }

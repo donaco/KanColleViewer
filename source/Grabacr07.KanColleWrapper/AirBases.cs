@@ -271,6 +271,7 @@ namespace Grabacr07.KanColleWrapper.Models
 					.Take(4)
 					.Select(p => p.api_slotid)
 					.ToArray() ?? Array.Empty<int>(),
+				EquipmentStates = x.api_plane_info?.Take(4).Select(p => p.api_state).ToArray() ?? Array.Empty<int>(),
 				EquipmentSlotItemIds = GetEquipmentSlotItemIds(x.api_plane_info ?? []),
 				EquipmentIconTypes = GetEquipmentIconTypes(x.api_plane_info ?? []),
 				EquipmentTypes = GetEquipmentTypes(x.api_plane_info ?? []),
@@ -473,7 +474,7 @@ namespace Grabacr07.KanColleWrapper.Models
 		#endregion
 
 		#region スロット変更時、情報更新
-		internal void UpdateFromSetPlane(kcsapi_plane_info[]? planeInfo, ApiDistance? distance, int baseId)
+		internal void UpdateFromSetPlane(kcsapi_plane_info_update[]? planeInfo, ApiDistance? distance, int baseId)
 		{
 			if (planeInfo == null && distance == null)
 				return;
@@ -499,20 +500,11 @@ namespace Grabacr07.KanColleWrapper.Models
 						var existingPlane = targetBase.api_plane_info?.FirstOrDefault(p => p.api_squadron_id == newPlane.api_squadron_id);
 						if (existingPlane != null)
 						{
-							existingPlane.api_slotid = newPlane.api_slotid;
-							existingPlane.api_count = newPlane.api_count;
-							existingPlane.api_max_count = newPlane.api_max_count;
-							existingPlane.api_state = newPlane.api_state;
-
-							// 追加: api_cond を反映（mapinfo が持つ場合や set_plane が送る場合に備える）
-							try
-							{
-								existingPlane.api_cond = newPlane.api_cond;
-							}
-							catch
-							{
-								// 念のため例外吸収。フィールドが存在しない等のケースを避ける。
-							}
+							existingPlane.api_slotid = newPlane.api_slotid ?? existingPlane.api_slotid;
+							existingPlane.api_count = newPlane.api_count ?? existingPlane.api_count;
+							existingPlane.api_max_count = newPlane.api_max_count ?? existingPlane.api_max_count;
+							existingPlane.api_state = newPlane.api_state ?? existingPlane.api_state;
+							existingPlane.api_cond = newPlane.api_cond ?? existingPlane.api_cond;
 
 							System.Diagnostics.Debug.WriteLine($"[AirBase.UpdateFromSetPlane] Updated area {this.AreaId}, baseId {baseId}, squadron {newPlane.api_squadron_id}: slotid={newPlane.api_slotid}, cond={existingPlane.api_cond}");
 						}
@@ -546,6 +538,7 @@ namespace Grabacr07.KanColleWrapper.Models
 						.Take(4)
 						.Select(p => p.api_slotid)
 						.ToArray() ?? Array.Empty<int>(),
+					EquipmentStates = x.api_plane_info?.Take(4).Select(p => p.api_state).ToArray() ?? Array.Empty<int>(),
 					EquipmentSlotItemIds = GetEquipmentSlotItemIds(x.api_plane_info ?? []),
 					EquipmentIconTypes = GetEquipmentIconTypes(x.api_plane_info ?? []),
 					EquipmentTypes = GetEquipmentTypes(x.api_plane_info ?? []),
@@ -822,7 +815,7 @@ namespace Grabacr07.KanColleWrapper.Models
 		/// <summary>
 		/// 補給 API のレスポンスから搭載数を更新します。
 		/// </summary>
-		internal void UpdateFromSupply(kcsapi_plane_info[] planeInfo, ApiDistance? distance)
+		internal void UpdateFromSupply(kcsapi_plane_info_update[] planeInfo, ApiDistance? distance)
 		{
 			if (planeInfo == null || planeInfo.Length == 0)
 				return;
@@ -847,17 +840,11 @@ namespace Grabacr07.KanColleWrapper.Models
 						var existingPlane = baseData.api_plane_info.FirstOrDefault(p => p.api_squadron_id == newPlane.api_squadron_id);
 						if (existingPlane != null)
 						{
-							// 搭載数を更新
-							existingPlane.api_count = newPlane.api_count;
-							existingPlane.api_max_count = newPlane.api_max_count;
-							existingPlane.api_state = newPlane.api_state;
-
-							// Cond も更新（補給で Cond がリセットされる場合がある）
-							try
-							{
-								existingPlane.api_cond = newPlane.api_cond;
-							}
-							catch { }
+							// 応答に含まれる項目だけを更新
+							existingPlane.api_count = newPlane.api_count ?? existingPlane.api_count;
+							existingPlane.api_max_count = newPlane.api_max_count ?? existingPlane.api_max_count;
+							existingPlane.api_state = newPlane.api_state ?? existingPlane.api_state;
+							existingPlane.api_cond = newPlane.api_cond ?? existingPlane.api_cond;
 
 							updated = true;
 

@@ -575,6 +575,9 @@
   <data name="Ui_AirBases_Screenshot" xml:space="preserve">
     <value>ウィンドウのスクリーンショットを保存</value>
   </data>
+  <data name="Ui_AirBases_Transferring" xml:space="preserve">
+    <value>配置転換中</value>
+  </data>
   <data name="Ui_KanColleWindow_Screenshot" xml:space="preserve">
     <value>クリックして画面を保存</value>
   </data>

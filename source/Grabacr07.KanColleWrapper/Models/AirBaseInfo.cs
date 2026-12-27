@@ -19,6 +19,9 @@ namespace Grabacr07.KanColleWrapper.Models
 		// 装備ID
 		public int[] EquipmentSlotIds { get; set; } = Array.Empty<int>();
 
+		// 航空機の配置状態 (api_state)
+		public int[] EquipmentStates { get; set; } = Array.Empty<int>();
+
 		// 装備マスターID (api_slotitem_id)
 		public int[] EquipmentSlotItemIds { get; set; } = Array.Empty<int>();
 

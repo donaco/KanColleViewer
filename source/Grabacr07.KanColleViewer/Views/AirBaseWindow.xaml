@@ -330,20 +330,37 @@
 																				</Border>
 
 																<!-- 装備アイコン -->
-																<kcvc:SlotItemIcon x:Name="EmptySlotIcon" Type="{Binding IconType}" Width="24" Height="24" Margin="2,0" ToolTipService.ShowDuration="60000">
-																	<kcvc:SlotItemIcon.ToolTip>
-																		<ToolTip Content="{Binding PlacementTarget.DataContext.Info, RelativeSource={RelativeSource Self}}"
-																				 Tag="{Binding PlacementTarget.DataContext.ToolTipText, RelativeSource={RelativeSource Self}}"
-																				 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
-																				 Background="{DynamicResource BackgroundBrushKey}"
-																				 Foreground="{DynamicResource ActiveForegroundBrushKey}"
-																				 BorderBrush="{DynamicResource BorderBrushKey}" />
-																	</kcvc:SlotItemIcon.ToolTip>
-																</kcvc:SlotItemIcon>
+																<Grid Width="24" Height="24" Margin="2,0">
+																	<kcvc:SlotItemIcon x:Name="EmptySlotIcon" Type="{Binding IconType}" Width="24" Height="24" ToolTipService.ShowDuration="60000">
+																		<kcvc:SlotItemIcon.ToolTip>
+																			<ToolTip Content="{Binding PlacementTarget.DataContext.Info, RelativeSource={RelativeSource Self}}"
+																					 Tag="{Binding PlacementTarget.DataContext.ToolTipText, RelativeSource={RelativeSource Self}}"
+																					 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+																					 Background="{DynamicResource BackgroundBrushKey}"
+																					 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+																					 BorderBrush="{DynamicResource BorderBrushKey}" />
+																		</kcvc:SlotItemIcon.ToolTip>
+																	</kcvc:SlotItemIcon>
+																	<Rectangle x:Name="TransferOverlay" Fill="Gray" Visibility="Collapsed" IsHitTestVisible="False">
+																		<Rectangle.OpacityMask>
+																			<VisualBrush Visual="{Binding ElementName=EmptySlotIcon}" ViewboxUnits="Absolute" Viewbox="0,0,24,24" />
+																		</Rectangle.OpacityMask>
+																	</Rectangle>
+																</Grid>
 
 																<!-- 装備名 + 改修値 + 熟練度 -->
 																<StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
-																	<TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontSize="13" />
+																	<TextBlock x:Name="EquipmentName" Text="{Binding Name}" VerticalAlignment="Center" FontSize="13" ToolTipService.ShowDuration="60000">
+																		<TextBlock.ToolTip>
+																			<ToolTip Content="{Binding PlacementTarget.DataContext.Info, RelativeSource={RelativeSource Self}}"
+																					 Tag="{Binding PlacementTarget.DataContext.ToolTipText, RelativeSource={RelativeSource Self}}"
+																					 ContentTemplate="{StaticResource EquipmentStatsToolTipTemplate}"
+																					 Background="{DynamicResource BackgroundBrushKey}"
+																					 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+																					 BorderBrush="{DynamicResource BorderBrushKey}" />
+																		</TextBlock.ToolTip>
+																	</TextBlock>
+																	<TextBlock Text="{Binding TransferText}" Foreground="Orange" Margin="6,0,0,0" VerticalAlignment="Center" FontSize="12" />
 
 																	<!-- 改修値 -->
 																	<TextBlock Text="{Binding LevelText}"
@@ -387,12 +404,17 @@
 																	</TextBlock>
 																</StackPanel>
 															</StackPanel>
-															<DataTemplate.Triggers>
-														<DataTrigger Binding="{Binding IconType}" Value="Empty">
+																	<DataTemplate.Triggers>
+															<DataTrigger Binding="{Binding IsTransferring}" Value="True">
+																<Setter TargetName="TransferOverlay" Property="Visibility" Value="Visible" />
+																<Setter TargetName="EquipmentName" Property="Foreground" Value="Gray" />
+															</DataTrigger>
+															<DataTrigger Binding="{Binding IconType}" Value="Empty">
 															<Setter TargetName="EmptySlotIcon" Property="Visibility" Value="Hidden" />
 														</DataTrigger>
 														<DataTrigger Binding="{Binding Info}" Value="{x:Null}">
 															<Setter TargetName="EmptySlotIcon" Property="ToolTipService.IsEnabled" Value="False" />
+															<Setter TargetName="EquipmentName" Property="ToolTipService.IsEnabled" Value="False" />
 														</DataTrigger>
 																			</DataTemplate.Triggers>
 												</DataTemplate>

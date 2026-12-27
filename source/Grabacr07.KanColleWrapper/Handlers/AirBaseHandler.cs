@@ -66,7 +66,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 				var data = root["api_data"] ?? root;
 				if (data == null) return true;
 
-				kcsapi_plane_info[]? planeInfo = null;
+				kcsapi_plane_info_update[]? planeInfo = null;
 				ApiDistance? distance = null;
 
 				try
@@ -74,7 +74,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 					var planeTok = data["api_plane_info"];
 					if (planeTok != null && planeTok.Type == JTokenType.Array)
 					{
-						planeInfo = planeTok.ToObject<kcsapi_plane_info[]>();
+						planeInfo = planeTok.ToObject<kcsapi_plane_info_update[]>();
 					}
 				}
 				catch (Exception ex) { planeInfo = null; LogError("TryHandleSetPlane", ex); }
@@ -262,13 +262,13 @@ namespace Grabacr07.KanColleWrapper.Handlers
 				catch (Exception ex) { afterBauxite = null; LogError("TryHandleAirCorpsSupply", ex); }
 
 				// api_plane_info を取得
-				kcsapi_plane_info[]? planeInfo = null;
+				kcsapi_plane_info_update[]? planeInfo = null;
 				try
 				{
 					var planeTok = data["api_plane_info"];
 					if (planeTok != null && planeTok.Type == JTokenType.Array)
 					{
-						planeInfo = planeTok.ToObject<kcsapi_plane_info[]>();
+						planeInfo = planeTok.ToObject<kcsapi_plane_info_update[]>();
 					}
 				}
 				catch (Exception ex) { planeInfo = null; LogError("TryHandleAirCorpsSupply", ex); }
