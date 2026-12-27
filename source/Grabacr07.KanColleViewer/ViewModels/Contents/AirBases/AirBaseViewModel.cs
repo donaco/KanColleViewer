@@ -123,8 +123,40 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 				{
 					this._AirBaseInfos = value;
 					this.RaisePropertyChanged();
+					this.RaisePropertyChanged(nameof(HasTransferringPlanes));
+					this.RaisePropertyChanged(nameof(NeedsSupply));
+					this.RaisePropertyChanged(nameof(HasFatiguedPlanes));
 				}
 			}
+		}
+
+		public bool? HasTransferringPlanes => this.GetPlaneStatus(slot => slot.State switch
+		{
+			1 => false,
+			2 => true,
+			_ => null,
+		});
+
+		public bool? NeedsSupply => this.GetPlaneStatus(slot =>
+			slot.MaxCount > 0 && slot.Count >= 0 ? slot.Count < slot.MaxCount : null, excludeTransferring: true);
+
+		public bool? HasFatiguedPlanes => this.GetPlaneStatus(slot => slot.Cond switch
+		{
+			0 or 1 => false,
+			2 or 3 => true,
+			_ => null,
+		}, excludeTransferring: true);
+
+		private bool? GetPlaneStatus(Func<EquipmentSlotViewModel, bool?> selector, bool excludeTransferring = false)
+		{
+			var statuses = this.AirBaseInfos.SelectMany(baseInfo => baseInfo.EquipmentSlots)
+				.Where(slot => slot.SlotId > 0 && (!excludeTransferring || !slot.IsTransferring))
+				.Select(selector)
+				.ToArray();
+
+			if (statuses.Any(status => status == true)) return true;
+			if (statuses.Length == 0 || statuses.Any(status => !status.HasValue)) return null;
+			return false;
 		}
 
 		#endregion

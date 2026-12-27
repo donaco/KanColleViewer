@@ -233,12 +233,20 @@ namespace Grabacr07.KanColleWrapper.Handlers
 		/// <summary>
 		/// 基地航空隊 補給 (api_req_air_corps/supply)
 		/// </summary>
-		internal bool TryHandleAirCorpsSupply(string url, string normalized)
+		internal bool TryHandleAirCorpsSupply(string url, string normalized, string requestBody)
 		{
 			if (!url.Contains("/kcsapi/api_req_air_corps/supply")) return false;
 
 			try
 			{
+				var request = HandlerHelper.ParseRequestBody(requestBody);
+				int areaId = 0;
+				int baseId = 0;
+				bool hasTarget = request.TryGetValue("api_area_id", out var areaValue)
+					&& int.TryParse(areaValue, out areaId) && areaId > 0
+					&& request.TryGetValue("api_base_id", out var baseValue)
+					&& int.TryParse(baseValue, out baseId) && baseId > 0;
+
 				JToken? root = null;
 				try { root = JToken.Parse(normalized); } catch { root = null; }
 				var data = root?["api_data"] ?? root;
@@ -306,26 +314,21 @@ namespace Grabacr07.KanColleWrapper.Handlers
 								catch (Exception ex) { LogError("TryHandleAirCorpsSupply", ex); }
 							}
 
-							// 航空隊の搭載数を更新（api_plane_info がある場合）
+							// 航空隊の搭載数を対象海域・基地に反映
 							if (planeInfo != null && planeInfo.Length > 0)
 							{
-								try
+								if (!hasTarget)
+								{
+									LogError("TryHandleAirCorpsSupply", new InvalidOperationException("補給対象の海域または基地を特定できません。"));
+								}
+								else
 								{
 									var airBases = this.client.Homeport?.AirBases;
-									if (airBases != null)
+									if (airBases?.AreaGroup.ContainsKey(areaId) == true)
 									{
-										// 全海域の全基地に対して搭載数を更新
-										foreach (var kvp in airBases.AreaGroup)
-										{
-											try
-											{
-												kvp.Value?.UpdateFromSupply(planeInfo, distance);
-											}
-											catch (Exception ex) { LogError("TryHandleAirCorpsSupply", ex); }
-										}
+										airBases.AreaGroup[areaId].UpdateFromSupply(planeInfo, distance, baseId);
 									}
 								}
-								catch (Exception ex) { LogError("TryHandleAirCorpsSupply", ex); }
 							}
 
 							// UI 全体更新を促す

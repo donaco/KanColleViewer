@@ -178,15 +178,71 @@
 						</DataTemplate>
 					</ListBox.ItemTemplate>
 				</ListBox>
-				<!-- 追加表示: 選択海域の集計情報（ListBox の下に表示されます） -->
-				<Border Margin="4" Padding="8,6" BorderBrush="{DynamicResource BorderBrushKey}" BorderThickness=".99">
-					<Grid  HorizontalAlignment="Center">
-						<TextBlock Text="{Binding [Ui_AirBases_AirPowerNote], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-								   Style="{DynamicResource DefaultTextStyleKey}"
-								   HorizontalAlignment="Right"
-								   Margin="1,2"
-								   FontSize="16" />
-					</Grid>
+				<Border Margin="4" DataContext="{Binding SelectedAirBase}">
+					<Border.Resources>
+						<Style x:Key="AirBaseIndicatorStyle" TargetType="TextBlock">
+							<Setter Property="FontFamily" Value="{DynamicResource DefaultFontFamilyKey}" />
+							<Setter Property="FontSize" Value="{DynamicResource DefaultFontSizeKey}" />
+							<Setter Property="Foreground" Value="{DynamicResource ForegroundBrushKey}" />
+							<Setter Property="Background" Value="{DynamicResource BorderBrushKey}" />
+							<Setter Property="Margin" Value="0,0,0,4" />
+							<Setter Property="Padding" Value="12,6" />
+							<Setter Property="TextWrapping" Value="Wrap" />
+						</Style>
+					</Border.Resources>
+					<StackPanel>
+						<TextBlock>
+							<TextBlock.Style>
+								<Style TargetType="TextBlock" BasedOn="{StaticResource AirBaseIndicatorStyle}">
+									<Setter Property="Text" Value="{Binding [Ui_AirBases_TransferUnknown], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding HasTransferringPlanes}" Value="False">
+											<Setter Property="Text" Value="{Binding [Ui_AirBases_NoTransfer], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+										</DataTrigger>
+										<DataTrigger Binding="{Binding HasTransferringPlanes}" Value="True">
+											<Setter Property="Text" Value="{Binding [Ui_AirBases_HasTransfer], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+											<Setter Property="Foreground" Value="{DynamicResource FleetIndicatorForegroundBrushKey}" />
+											<Setter Property="Background" Value="{DynamicResource FleetRepairingBrushKey}" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+						<TextBlock>
+							<TextBlock.Style>
+								<Style TargetType="TextBlock" BasedOn="{StaticResource AirBaseIndicatorStyle}">
+									<Setter Property="Text" Value="{Binding [Ui_AirBases_SupplyUnknown], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding NeedsSupply}" Value="False">
+											<Setter Property="Text" Value="{Binding [Ui_AirBases_Supplied], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+										</DataTrigger>
+										<DataTrigger Binding="{Binding NeedsSupply}" Value="True">
+											<Setter Property="Text" Value="{Binding [Ui_AirBases_NeedsSupply], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+											<Setter Property="Foreground" Value="{DynamicResource FleetIndicatorForegroundBrushKey}" />
+											<Setter Property="Background" Value="{DynamicResource FleetRepairingBrushKey}" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+						<TextBlock>
+							<TextBlock.Style>
+								<Style TargetType="TextBlock" BasedOn="{StaticResource AirBaseIndicatorStyle}">
+									<Setter Property="Text" Value="{Binding [Ui_AirBases_FatigueUnknown], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+									<Style.Triggers>
+										<DataTrigger Binding="{Binding HasFatiguedPlanes}" Value="False">
+											<Setter Property="Text" Value="{Binding [Ui_AirBases_NoFatigue], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+										</DataTrigger>
+										<DataTrigger Binding="{Binding HasFatiguedPlanes}" Value="True">
+											<Setter Property="Text" Value="{Binding [Ui_AirBases_HasFatigue], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+											<Setter Property="Foreground" Value="{DynamicResource FleetIndicatorForegroundBrushKey}" />
+											<Setter Property="Background" Value="{DynamicResource FleetRepairingBrushKey}" />
+										</DataTrigger>
+									</Style.Triggers>
+								</Style>
+							</TextBlock.Style>
+						</TextBlock>
+					</StackPanel>
 				</Border>
 			</StackPanel>
 			<!-- 右側: 海域詳細情報 -->
@@ -204,14 +260,8 @@
 					</Style>
 				</Border.Style>
 				<Grid>
-					<Grid.RowDefinitions>
-						<RowDefinition Height="Auto" />
-						<RowDefinition Height="*" />
-					</Grid.RowDefinitions>
-
 					<!-- スクロールビュー: 詳細情報 -->
-					<ScrollViewer Grid.Row="1"
-								  VerticalScrollBarVisibility="Auto"
+					<ScrollViewer VerticalScrollBarVisibility="Auto"
 								  PanningMode="Both">
 						<StackPanel Margin="0">
 							<!-- 各基地情報 -->

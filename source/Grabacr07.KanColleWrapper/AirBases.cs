@@ -815,7 +815,7 @@ namespace Grabacr07.KanColleWrapper.Models
 		/// <summary>
 		/// 補給 API のレスポンスから搭載数を更新します。
 		/// </summary>
-		internal void UpdateFromSupply(kcsapi_plane_info_update[] planeInfo, ApiDistance? distance)
+		internal void UpdateFromSupply(kcsapi_plane_info_update[] planeInfo, ApiDistance? distance, int baseId)
 		{
 			if (planeInfo == null || planeInfo.Length == 0)
 				return;
@@ -823,33 +823,31 @@ namespace Grabacr07.KanColleWrapper.Models
 			try
 			{
 				bool updated = false;
-
-				// 全基地の全スロットを走査して一致する squadron_id を更新
-				foreach (var baseData in this._rawData)
+				var baseData = this._rawData.FirstOrDefault(x => x.api_rid == baseId);
+				if (baseData?.api_plane_info == null)
 				{
-					if (baseData.api_plane_info == null) continue;
+					System.Diagnostics.Debug.WriteLine($"[AirBase.UpdateFromSupply] Target base with baseId={baseId} not found in area {this.AreaId}");
+					return;
+				}
 
-					// 距離情報がある場合は更新
-					if (distance != null)
+				if (distance != null)
+				{
+					baseData.api_distance = distance;
+				}
+
+				foreach (var newPlane in planeInfo)
+				{
+					var existingPlane = baseData.api_plane_info.FirstOrDefault(p => p.api_squadron_id == newPlane.api_squadron_id);
+					if (existingPlane != null)
 					{
-						baseData.api_distance = distance;
-					}
+						existingPlane.api_count = newPlane.api_count ?? existingPlane.api_count;
+						existingPlane.api_max_count = newPlane.api_max_count ?? existingPlane.api_max_count;
+						existingPlane.api_state = newPlane.api_state ?? existingPlane.api_state;
+						existingPlane.api_cond = newPlane.api_cond ?? existingPlane.api_cond;
 
-					foreach (var newPlane in planeInfo)
-					{
-						var existingPlane = baseData.api_plane_info.FirstOrDefault(p => p.api_squadron_id == newPlane.api_squadron_id);
-						if (existingPlane != null)
-						{
-							// 応答に含まれる項目だけを更新
-							existingPlane.api_count = newPlane.api_count ?? existingPlane.api_count;
-							existingPlane.api_max_count = newPlane.api_max_count ?? existingPlane.api_max_count;
-							existingPlane.api_state = newPlane.api_state ?? existingPlane.api_state;
-							existingPlane.api_cond = newPlane.api_cond ?? existingPlane.api_cond;
+						updated = true;
 
-							updated = true;
-
-							System.Diagnostics.Debug.WriteLine($"[AirBase.UpdateFromSupply] Updated area {this.AreaId}, squadron {newPlane.api_squadron_id}: count={newPlane.api_count}/{newPlane.api_max_count}, cond={newPlane.api_cond}");
-						}
+						System.Diagnostics.Debug.WriteLine($"[AirBase.UpdateFromSupply] Updated area {this.AreaId}, squadron {newPlane.api_squadron_id}: count={newPlane.api_count}/{newPlane.api_max_count}, cond={newPlane.api_cond}");
 					}
 				}
 

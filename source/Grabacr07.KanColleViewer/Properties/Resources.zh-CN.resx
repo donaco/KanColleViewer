@@ -578,6 +578,15 @@
   <data name="Ui_AirBases_Transferring" xml:space="preserve">
     <value>调动中</value>
   </data>
+  <data name="Ui_AirBases_NoTransfer" xml:space="preserve"><value>航空队没有正在调动</value></data>
+  <data name="Ui_AirBases_HasTransfer" xml:space="preserve"><value>有航空队正在调动</value></data>
+  <data name="Ui_AirBases_TransferUnknown" xml:space="preserve"><value>调动状态未知</value></data>
+  <data name="Ui_AirBases_Supplied" xml:space="preserve"><value>航空队已补给</value></data>
+  <data name="Ui_AirBases_NeedsSupply" xml:space="preserve"><value>有航空队需要补给</value></data>
+  <data name="Ui_AirBases_SupplyUnknown" xml:space="preserve"><value>补给状态未知</value></data>
+  <data name="Ui_AirBases_NoFatigue" xml:space="preserve"><value>航空队未疲劳</value></data>
+  <data name="Ui_AirBases_HasFatigue" xml:space="preserve"><value>有航空队处于疲劳状态</value></data>
+  <data name="Ui_AirBases_FatigueUnknown" xml:space="preserve"><value>疲劳状态未知</value></data>
   <data name="Ui_KanColleWindow_Screenshot" xml:space="preserve">
     <value>保存屏幕截图</value>
   </data>

@@ -578,6 +578,15 @@
   <data name="Ui_AirBases_Transferring" xml:space="preserve">
     <value>Reassigning</value>
   </data>
+  <data name="Ui_AirBases_NoTransfer" xml:space="preserve"><value>No squadrons are being reassigned</value></data>
+  <data name="Ui_AirBases_HasTransfer" xml:space="preserve"><value>Squadrons are being reassigned</value></data>
+  <data name="Ui_AirBases_TransferUnknown" xml:space="preserve"><value>Reassignment status is unknown</value></data>
+  <data name="Ui_AirBases_Supplied" xml:space="preserve"><value>Squadrons are fully supplied</value></data>
+  <data name="Ui_AirBases_NeedsSupply" xml:space="preserve"><value>Squadrons need resupply</value></data>
+  <data name="Ui_AirBases_SupplyUnknown" xml:space="preserve"><value>Supply status is unknown</value></data>
+  <data name="Ui_AirBases_NoFatigue" xml:space="preserve"><value>Squadrons are not fatigued</value></data>
+  <data name="Ui_AirBases_HasFatigue" xml:space="preserve"><value>Squadrons are fatigued</value></data>
+  <data name="Ui_AirBases_FatigueUnknown" xml:space="preserve"><value>Fatigue status is unknown</value></data>
   <data name="Ui_KanColleWindow_Screenshot" xml:space="preserve">
     <value>Save a screenshot</value>
   </data>

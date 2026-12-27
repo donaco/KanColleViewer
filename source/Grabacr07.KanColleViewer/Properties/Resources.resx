@@ -578,6 +578,15 @@
   <data name="Ui_AirBases_Transferring" xml:space="preserve">
     <value>配置転換中</value>
   </data>
+  <data name="Ui_AirBases_NoTransfer" xml:space="preserve"><value>航空隊は配置転換中ではありません</value></data>
+  <data name="Ui_AirBases_HasTransfer" xml:space="preserve"><value>配置転換中の航空隊があります</value></data>
+  <data name="Ui_AirBases_TransferUnknown" xml:space="preserve"><value>配置転換の状態は不明です</value></data>
+  <data name="Ui_AirBases_Supplied" xml:space="preserve"><value>航空隊は補給済みです</value></data>
+  <data name="Ui_AirBases_NeedsSupply" xml:space="preserve"><value>未補給の航空隊があります</value></data>
+  <data name="Ui_AirBases_SupplyUnknown" xml:space="preserve"><value>補給の状態は不明です</value></data>
+  <data name="Ui_AirBases_NoFatigue" xml:space="preserve"><value>航空隊は疲労していません</value></data>
+  <data name="Ui_AirBases_HasFatigue" xml:space="preserve"><value>疲労中の航空隊があります</value></data>
+  <data name="Ui_AirBases_FatigueUnknown" xml:space="preserve"><value>疲労の状態は不明です</value></data>
   <data name="Ui_KanColleWindow_Screenshot" xml:space="preserve">
     <value>クリックして画面を保存</value>
   </data>

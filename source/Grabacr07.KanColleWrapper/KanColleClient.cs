@@ -488,7 +488,7 @@ namespace Grabacr07.KanColleWrapper
 				if (TryHandleNdockList(url, normalized)) return;
 
 				// 基地航空隊
-				if (TryHandleAirCorpsSupply(url, normalized)) return;
+				if (TryHandleAirCorpsSupply(url, normalized, normalizedRequestBody)) return;
 				if (TryHandleSetPlane(url, normalized, normalizedRequestBody)) return;
 				if (TryHandleAirCorpsChangeOrSet(url, normalized, normalizedRequestBody)) return;
 
@@ -753,8 +753,8 @@ namespace Grabacr07.KanColleWrapper
 		/// <summary>
 		/// 基地航空隊 補給 (api_req_air_corps/supply)
 		/// </summary>
-		private bool TryHandleAirCorpsSupply(string url, string normalized)
-			=> this.airBaseHandler.TryHandleAirCorpsSupply(url, normalized);
+		private bool TryHandleAirCorpsSupply(string url, string normalized, string requestBody)
+			=> this.airBaseHandler.TryHandleAirCorpsSupply(url, normalized, requestBody);
 
 		/// <summary>
 		/// 遠征結果 (api_req_mission/result)（PortHandler へ委譲）

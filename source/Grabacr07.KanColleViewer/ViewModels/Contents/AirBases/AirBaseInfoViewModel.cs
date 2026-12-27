@@ -373,6 +373,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		public int Count { get; }
 		public int MaxCount { get; }
 		public int Cond { get; }
+		public int State { get; }
 		public bool IsTransferring { get; }
 		public string TransferText => this.IsTransferring ? ResourceService.Current["Ui_AirBases_Transferring"] : string.Empty;
 		public string ToolTipText { get; }
@@ -394,6 +395,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 			this.Count = count;
 			this.MaxCount = maxCount;
 			this.Cond = cond;
+			this.State = state;
 			this.IsTransferring = state == 2;
 
 			this.LevelText = level >= 10 ? "★max" : level > 0 ? $"★+{level}" : "";
