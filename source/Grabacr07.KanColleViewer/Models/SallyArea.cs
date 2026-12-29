@@ -59,9 +59,9 @@ namespace Grabacr07.KanColleViewer.Models
 
 						var remoteJson = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
 						var remoteAreas = ParseAreas(remoteJson);
-						if (remoteAreas.Length == 0)
+						if (remoteAreas == null)
 						{
-							Debug.WriteLine("SallyArea.UpdateLocalFileAsync: サーバーJSONが無効または空のため更新をスキップします。");
+							Debug.WriteLine("SallyArea.UpdateLocalFileAsync: サーバーJSONが無効のため更新をスキップします。");
 							return;
 						}
 
@@ -120,7 +120,7 @@ namespace Grabacr07.KanColleViewer.Models
 			{
 				var localPath = GetLocalFilePath();
 				var json = ReadLocalFile(localPath);
-				var parsed = ParseAreas(json);
+				var parsed = ParseAreas(json) ?? Array.Empty<SallyArea>();
 
 				Debug.WriteLine(
 					"SallyArea.LoadFromLocalFile: ローカル読込件数="
@@ -207,7 +207,10 @@ namespace Grabacr07.KanColleViewer.Models
 			}
 		}
 
-		private static SallyArea[] ParseAreas(string? content)
+		/// <summary>
+		/// 不正な内容の場合は null、正しい形式で 0 件の場合は空配列を返します。
+		/// </summary>
+		private static SallyArea[]? ParseAreas(string? content)
 		{
 			try
 			{
@@ -230,10 +233,10 @@ namespace Grabacr07.KanColleViewer.Models
 				var array = listToken as JArray;
 				if (array == null)
 				{
-					return Array.Empty<SallyArea>();
+					return null;
 				}
 
-				return array
+				var areas = array
 					.OfType<JObject>()
 					.Select(x => new SallyArea
 					{
@@ -242,11 +245,13 @@ namespace Grabacr07.KanColleViewer.Models
 						Color = Helper.StringToColor(x["color"]?.Value<string>() ?? string.Empty),
 					})
 					.ToArray();
+
+				return areas.Length == 0 && array.Count > 0 ? null : areas;
 			}
 			catch (Exception ex)
 			{
 				Debug.WriteLine("SallyArea.ParseAreas: 解析失敗: " + ex);
-				return Array.Empty<SallyArea>();
+				return null;
 			}
 		}
 
