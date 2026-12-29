@@ -31,8 +31,7 @@ Grabacr07/KanColleViewer(https://github.com/Grabacr07/KanColleViewer) の近代�
 Windows 11
 Windows 10
   
-.NET デスクトップ ランタイム 10.0.11
-https://dotnet.microsoft.com/ja-jp/download/dotnet/thank-you/runtime-desktop-10.0.11-windows-x64-installer
+※ Windows 10 では JSON データの自動更新は利用できません。最新のデータは、アプリのバージョンアップで反映されます。
 
 Microsoft Edge WebView2 Evergreen Runtime
 https://developer.microsoft.com/microsoft-edge/webview2/
