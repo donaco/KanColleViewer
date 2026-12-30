@@ -1292,6 +1292,9 @@ Details: {1}</value>
   <data name="Ui_Proxy_Relay_Host" xml:space="preserve">
     <value>Forward to</value>
   </data>
+  <data name="Ui_Proxy_Relay_InvalidPort" xml:space="preserve">
+    <value>Enter a number from 1 to 65535 for the forwarding port. The network settings have not been saved.</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>Use a specified proxy server</value>
   </data>

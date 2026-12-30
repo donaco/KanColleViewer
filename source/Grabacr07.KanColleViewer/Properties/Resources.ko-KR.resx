@@ -1292,6 +1292,9 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Proxy_Relay_Host" xml:space="preserve">
     <value>전달 대상</value>
   </data>
+  <data name="Ui_Proxy_Relay_InvalidPort" xml:space="preserve">
+    <value>전달 대상 포트는 1~65535 사이의 숫자로 입력하세요. 네트워크 설정은 저장되지 않았습니다.</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>지정한 프록시 서버 사용</value>
   </data>

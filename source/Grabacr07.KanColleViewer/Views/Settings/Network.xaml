@@ -281,7 +281,8 @@
 				</TextBlock>
 
 				<controls:PromptTextBox Grid.Column="4"
-										 Text="{Binding RelayUpstreamPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+										 Text="{Binding RelayUpstreamPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+										 MaxLength="5" />
 			</Grid>
 
 			<Border Height="8" />

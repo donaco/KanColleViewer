@@ -1292,6 +1292,9 @@
   <data name="Ui_Proxy_Relay_Host" xml:space="preserve">
     <value>转发至</value>
   </data>
+  <data name="Ui_Proxy_Relay_InvalidPort" xml:space="preserve">
+    <value>请在转发端口中输入 1～65535 之间的数字。网络设置尚未保存。</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>使用指定的代理服务器</value>
   </data>

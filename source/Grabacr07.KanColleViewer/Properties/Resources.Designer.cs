@@ -2997,7 +2997,16 @@ namespace Grabacr07.KanColleViewer.Properties {
                 return ResourceManager.GetString("Ui_Proxy_Relay_Host", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   転送先のポートは 1～65535 の数値で入力してください。通信設定は保存していません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Proxy_Relay_InvalidPort {
+            get {
+                return ResourceManager.GetString("Ui_Proxy_Relay_InvalidPort", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   プロキシサーバーを指定する に類似しているローカライズされた文字列を検索します。
         /// </summary>

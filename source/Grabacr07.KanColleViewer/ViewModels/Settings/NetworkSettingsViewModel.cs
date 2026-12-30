@@ -1,3 +1,4 @@
+using Grabacr07.KanColleViewer.Models;
 using Grabacr07.KanColleViewer.Models.Settings;
 using Grabacr07.KanColleWrapper;
 using System;
@@ -5,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using Kcv.Mvvm;
 
 using Grabacr07.KanColleViewer.Infrastructure.Mvvm;
@@ -269,6 +271,9 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 
 		#endregion
 
+		private static bool TryParsePort(string value, out ushort port)
+			=> ushort.TryParse(value, out port) && port != 0;
+
 		public void Initialize()
 		{
 			this.RevertToSavedSettings();
@@ -289,6 +294,14 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 
 		public void Apply()
 		{
+			var isRelayPortValid = TryParsePort(this.RelayUpstreamPort, out var relayPort);
+			if (this.IsRelayEnabled && !isRelayPortValid)
+			{
+				MessageBox.Show(ResourceService.Current["Ui_Proxy_Relay_InvalidPort"],
+					ProductInfo.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+				return;
+			}
+
 			ushort port;
 			NetworkSettings.Proxy.Type.Value = this.ProxyType;
 			NetworkSettings.Proxy.Host.Value = this.SpecificHttpProxyHost;
@@ -302,7 +315,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value = this.IsUseHttpProxyForAllProtocols;
 			NetworkSettings.Relay.IsEnabled.Value = this.IsRelayEnabled;
 			NetworkSettings.Relay.UpstreamHost.Value = this.RelayUpstreamHost;
-			NetworkSettings.Relay.UpstreamPort.Value = ushort.TryParse(this.RelayUpstreamPort, out port) ? port : NetworkSettings.Relay.UpstreamPort.Default;
+			if (isRelayPortValid) NetworkSettings.Relay.UpstreamPort.Value = relayPort;
 			this.RevertToSavedSettings();    // Parse 結果書き戻し
 		}
 

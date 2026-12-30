@@ -1293,6 +1293,9 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Proxy_Relay_Host" xml:space="preserve">
     <value>転送先</value>
   </data>
+  <data name="Ui_Proxy_Relay_InvalidPort" xml:space="preserve">
+    <value>転送先のポートは 1～65535 の数値で入力してください。通信設定は保存していません。</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>プロキシサーバーを指定する</value>
   </data>
