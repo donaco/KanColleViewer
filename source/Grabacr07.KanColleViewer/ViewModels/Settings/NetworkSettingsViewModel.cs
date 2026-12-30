@@ -48,7 +48,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 				{
 					this._SpecificHttpProxyHost = value;
 					this.RaisePropertyChanged();
-
+					if (this.IsUseHttpProxyForAllProtocols) this.SpecificHttpsProxyHost = value;
 				}
 			}
 		}
@@ -68,7 +68,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 				{
 					this._SpecificHttpProxyPort = value;
 					this.RaisePropertyChanged();
-
+					if (this.IsUseHttpProxyForAllProtocols) this.SpecificHttpsProxyPort = value;
 				}
 			}
 		}
@@ -322,11 +322,15 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			NetworkSettings.Proxy.Type.Value = this.ProxyType;
 			NetworkSettings.Proxy.Host.Value = this.SpecificHttpProxyHost;
 			NetworkSettings.Proxy.Port.Value = ushort.TryParse(this.SpecificHttpProxyPort, out port) ? port : NetworkSettings.Proxy.Port.Default;
-			NetworkSettings.Proxy.HttpsHost.Value = this.SpecificHttpsProxyHost;
-			NetworkSettings.Proxy.HttpsPort.Value = ushort.TryParse(this.SpecificHttpsProxyPort, out port) ? port : NetworkSettings.Proxy.HttpsPort.Default;
-			NetworkSettings.Proxy.SocksHost.Value = this.SpecificSocksProxyHost;
-			NetworkSettings.Proxy.SocksPort.Value = ushort.TryParse(this.SpecificSocksProxyPort, out port) ? port : NetworkSettings.Proxy.SocksPort.Default;
-			NetworkSettings.Proxy.IsUseSocks5.Value = this.IsUseSocks5;
+			// グレー表示の欄は保存せず、以前の設定を残します。
+			if (!this.IsUseHttpProxyForAllProtocols)
+			{
+				NetworkSettings.Proxy.HttpsHost.Value = this.SpecificHttpsProxyHost;
+				NetworkSettings.Proxy.HttpsPort.Value = ushort.TryParse(this.SpecificHttpsProxyPort, out port) ? port : NetworkSettings.Proxy.HttpsPort.Default;
+				NetworkSettings.Proxy.SocksHost.Value = this.SpecificSocksProxyHost;
+				NetworkSettings.Proxy.SocksPort.Value = ushort.TryParse(this.SpecificSocksProxyPort, out port) ? port : NetworkSettings.Proxy.SocksPort.Default;
+				NetworkSettings.Proxy.IsUseSocks5.Value = this.IsUseSocks5;
+			}
 			NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value = this.IsUseHttpProxyForAllProtocols;
 			NetworkSettings.Relay.IsEnabled.Value = this.IsRelayEnabled;
 			NetworkSettings.Relay.UpstreamHost.Value = this.RelayUpstreamHost;

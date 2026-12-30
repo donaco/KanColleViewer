@@ -108,11 +108,17 @@ namespace Grabacr07.KanColleViewer.Models
 					};
 
 				case Grabacr07.KanColleWrapper.ProxyType.SpecificProxy:
-					var address = $"{Settings.NetworkSettings.Proxy.Host.Value}:{Settings.NetworkSettings.Proxy.Port.Value}";
-					// HTTP 欄が空欄で SOCKS 欄を使う設定の場合は、SOCKS プロキシを使います。
-					if (!Settings.NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value
-						&& string.IsNullOrWhiteSpace(Settings.NetworkSettings.Proxy.Host.Value)
-						&& !string.IsNullOrWhiteSpace(Settings.NetworkSettings.Proxy.SocksHost.Value))
+					// アプリ自体の通信はすべて HTTPS なので、ゲーム画面の HTTPS 通信と同じ欄を使います。
+					string address;
+					if (Settings.NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value)
+					{
+						address = $"{Settings.NetworkSettings.Proxy.Host.Value}:{Settings.NetworkSettings.Proxy.Port.Value}";
+					}
+					else if (!string.IsNullOrWhiteSpace(Settings.NetworkSettings.Proxy.HttpsHost.Value))
+					{
+						address = $"{Settings.NetworkSettings.Proxy.HttpsHost.Value}:{Settings.NetworkSettings.Proxy.HttpsPort.Value}";
+					}
+					else
 					{
 						var scheme = Settings.NetworkSettings.Proxy.IsUseSocks5.Value ? "socks5" : "socks4";
 						address = $"{scheme}://{Settings.NetworkSettings.Proxy.SocksHost.Value}:{Settings.NetworkSettings.Proxy.SocksPort.Value}";
