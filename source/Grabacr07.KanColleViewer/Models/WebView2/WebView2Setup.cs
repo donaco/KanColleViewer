@@ -70,6 +70,13 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 					case ProxyType.SystemProxy:
 						break;
 					case ProxyType.SpecificProxy:
+						// SOCKS は未指定の方式の行き先も兼ねます。HTTPS と両方空欄だと、HTTPS は直接接続になります。
+						if (!NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value
+							&& string.IsNullOrWhiteSpace(NetworkSettings.Proxy.HttpsHost.Value)
+							&& string.IsNullOrWhiteSpace(NetworkSettings.Proxy.SocksHost.Value))
+						{
+							throw new InvalidOperationException("指定プロキシの HTTPS 欄（または SOCKS 欄）が空欄です。直接通信には切り替えません。");
+						}
 						var proxy = NetworkSettings.LocalProxySettingsString;
 						if (string.IsNullOrWhiteSpace(proxy) || proxy.Any(c => char.IsWhiteSpace(c) || char.IsControl(c) || c == '"'))
 						{
