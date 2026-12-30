@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Grabacr07.KanColleWrapper;
 using Kcv.Settings;
@@ -70,9 +69,9 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 		}
 
 		/// <summary>
-		/// KanColleViewer 内蔵の MITM 中継プロキシ (RelayHttpProxy) に関する設定です。
-		/// 有効にすると、艦これサーバーとの HTTPS 通信を復号した上で、
-		/// 外部ツール（例: 公開日誌拡張版）へ平文 HTTP として中継します。
+		/// KanColleViewer 内蔵の中継プロキシ (RelayHttpProxy) に関する設定です。
+		/// 有効にすると、艦これサーバー宛の HTTPS 通信を復号せずに
+		/// 外部ツール（例: 公開日誌拡張版）へそのまま中継します。それ以外の通信は直接接続します。
 		/// </summary>
 		public class Relay
 		{
@@ -175,98 +174,6 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 			public bool IsUseSocks5 { get; set; }
 
 			public bool IsUseHttpProxyForAllProtocols { get; set; }
-
-			private const int MaxIEProxyStringLength = 2048;
-			private const int MaxHostLength = 253;
-
-			private static readonly Regex pattern = new Regex(
-				"(?<scheme>http|https|socks)=(?<host>[^:;\\s]*)(:(?<port>\\d+))?",
-				RegexOptions.Singleline | RegexOptions.Compiled,
-				TimeSpan.FromSeconds(1));
-
-			private static bool IsValidHost(string host)
-			{
-				if (string.IsNullOrWhiteSpace(host)) return false;
-				if (host.Length > MaxHostLength) return false;
-				if (host.Any(char.IsControl)) return false;
-				if (host.Contains(" ")) return false;
-				return true;
-			}
-
-			internal static IEStyleProxySettingsBuilder Parse(string ieStyleSettings)
-			{
-				var value = new IEStyleProxySettingsBuilder();
-
-				if (string.IsNullOrWhiteSpace(ieStyleSettings))
-					return value;
-
-				// 異常に長い入力は破棄
-				if (ieStyleSettings.Length > MaxIEProxyStringLength)
-					return value;
-
-				ieStyleSettings = ieStyleSettings.Trim();
-
-				if (!ieStyleSettings.Contains("="))
-				{
-					// すべてのプロトコルに同一設定 (host[:port])
-					var setting = ieStyleSettings.Split(new[] { ':' }, 2);
-					if (setting.Length > 0 && IsValidHost(setting[0]))
-					{
-						value = new IEStyleProxySettingsBuilder
-						{
-							IsUseHttpProxyForAllProtocols = true,
-							HttpHost = setting[0],
-						};
-
-						if (setting.Length == 2 && ushort.TryParse(setting[1], out var httpPort) && httpPort != 0)
-							value.HttpPort = httpPort;
-					}
-					return value;
-				}
-
-				var settings = ieStyleSettings.Split(';');
-				foreach (var setting in settings)
-				{
-					if (string.IsNullOrWhiteSpace(setting)) continue;
-
-					try
-					{
-						var groups = pattern.Match(setting).Groups;
-						if (groups.Count < 1) continue;
-
-						var host = groups["host"].Value;
-						if (!IsValidHost(host)) continue;
-
-						switch (groups["scheme"].Value)
-						{
-							case "http":
-								value.HttpHost = host;
-								if (ushort.TryParse(groups["port"].Value, out var httpPort) && httpPort != 0)
-									value.HttpPort = httpPort;
-								break;
-
-							case "https":
-								value.HttpsHost = host;
-								if (ushort.TryParse(groups["port"].Value, out var httpsPort) && httpsPort != 0)
-									value.HttpsPort = httpsPort;
-								break;
-
-							case "socks":
-								value.SocksHost = host;
-								if (ushort.TryParse(groups["port"].Value, out var socksPort) && socksPort != 0)
-									value.SocksPort = socksPort;
-								break;
-						}
-					}
-					catch (RegexMatchTimeoutException)
-					{
-						// タイムアウト時は安全側で当該要素を無視
-						continue;
-					}
-				}
-
-				return value;
-			}
 
 			internal static IEStyleProxySettingsBuilder Parse(IProxySettings settings)
 			{

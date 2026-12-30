@@ -35,7 +35,7 @@
 						 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=DirectAccess}" />
 
 			<TextBlock Style="{DynamicResource DetailTextStyleKey}"
-					   IsEnabled="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=DirectAccess}"
+					   IsEnabled="{Binding ProxyType, Mode=OneWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=DirectAccess}"
 					   Margin="20,2,0,0">
 					<Run Text="{Binding [Ui_Proxy_Direct_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 			</TextBlock>
@@ -47,7 +47,7 @@
 						 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SystemProxy}" />
 
 			<TextBlock Style="{DynamicResource DetailTextStyleKey}"
-					   IsEnabled="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SystemProxy}"
+					   IsEnabled="{Binding ProxyType, Mode=OneWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SystemProxy}"
 					   Margin="20,2,0,0">
 					<Run Text="{Binding [Ui_Proxy_System_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 			</TextBlock>

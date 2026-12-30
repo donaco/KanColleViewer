@@ -52,9 +52,9 @@ namespace Grabacr07.KanColleWrapper.Net
 		public int UpstreamPort { get; set; }
 
 		/// <summary>
-		/// 上流プロキシに接続できない場合、ゲームサーバーへの直接接続を許可するかどうかです。
+		/// 上流プロキシに接続できない場合、ゲームサーバーへの直接接続を許可するかどうかです。初期値は false（許可しない）です。
 		/// </summary>
-		public bool AllowDirectFallback { get; set; } = true;
+		public bool AllowDirectFallback { get; set; }
 
 		public event EventHandler? UpstreamConnectionFailed;
 		public event EventHandler? AcceptLoopFailed;
