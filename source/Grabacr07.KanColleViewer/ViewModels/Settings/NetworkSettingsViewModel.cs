@@ -254,6 +254,49 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 		private static bool TryParsePort(string value, out ushort port)
 			=> ushort.TryParse(value, out port) && port != 0;
 
+		// 空欄は初期値にします。指定プロキシを選んでいない場合の不正な値は、以前の設定を残します。
+		private static ushort ToSavedPort(string value, ushort current, ushort defaultValue)
+			=> string.IsNullOrEmpty(value) ? defaultValue
+				: TryParsePort(value, out var port) ? port
+				: current;
+
+		// 指定プロキシの入力に問題があれば、表示するメッセージを返します。問題がなければ null です。
+		private string? GetSpecificProxyError()
+		{
+			if (this.IsUseHttpProxyForAllProtocols)
+			{
+				if (this.SpecificHttpProxyHost.Length == 0)
+					return ResourceService.Current["Ui_Proxy_HttpHostRequired"];
+			}
+			else if (this.SpecificHttpsProxyHost.Length == 0 && this.SpecificSocksProxyHost.Length == 0)
+			{
+				return ResourceService.Current["Ui_Proxy_HttpsOrSocksHostRequired"];
+			}
+
+			var invalidHostName = NetworkSettings.FindInvalidProxyHost(
+				this.IsUseHttpProxyForAllProtocols,
+				this.SpecificHttpProxyHost,
+				this.SpecificHttpsProxyHost,
+				this.SpecificSocksProxyHost);
+			if (invalidHostName is not null)
+				return string.Format(ResourceService.Current["Ui_Proxy_InvalidHost"], invalidHostName);
+
+			var ports = new[]
+			{
+				(Name: "HTTP", Port: this.SpecificHttpProxyPort),
+				(Name: "HTTPS", Port: this.SpecificHttpsProxyPort),
+				(Name: "SOCKS", Port: this.SpecificSocksProxyPort),
+			};
+			var invalidPortName = ports
+				.Take(this.IsUseHttpProxyForAllProtocols ? 1 : ports.Length)
+				.Where(x => x.Port.Length != 0 && !TryParsePort(x.Port, out _))
+				.Select(x => x.Name)
+				.FirstOrDefault();
+			return invalidPortName is null
+				? null
+				: string.Format(ResourceService.Current["Ui_Proxy_InvalidPort"], invalidPortName);
+		}
+
 		// 名前解決（外部への問い合わせ）はせず、localhost とループバックアドレスだけを自分の PC とみなします。
 		private static bool IsLocalHost(string host)
 			=> string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase)
@@ -292,21 +335,14 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 				return;
 			}
 
-			var invalidHostName = this.ProxyType == ProxyType.SpecificProxy
-				? NetworkSettings.FindInvalidProxyHost(
-					this.IsUseHttpProxyForAllProtocols,
-					this.SpecificHttpProxyHost,
-					this.SpecificHttpsProxyHost,
-					this.SpecificSocksProxyHost)
-				: null;
-			if (invalidHostName is null && this.IsRelayEnabled && !NetworkSettings.IsValidHostFormat(this.RelayUpstreamHost))
+			var error = this.ProxyType == ProxyType.SpecificProxy ? this.GetSpecificProxyError() : null;
+			if (error is null && this.IsRelayEnabled && !NetworkSettings.IsValidHostFormat(this.RelayUpstreamHost))
 			{
-				invalidHostName = ResourceService.Current["Ui_Proxy_Relay_Host"];
+				error = string.Format(ResourceService.Current["Ui_Proxy_InvalidHost"], ResourceService.Current["Ui_Proxy_Relay_Host"]);
 			}
-			if (invalidHostName is not null)
+			if (error is not null)
 			{
-				MessageBox.Show(string.Format(ResourceService.Current["Ui_Proxy_InvalidHost"], invalidHostName),
-					ProductInfo.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+				MessageBox.Show(error, ProductInfo.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
 				return;
 			}
 
@@ -318,17 +354,16 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 				return;
 			}
 
-			ushort port;
 			NetworkSettings.Proxy.Type.Value = this.ProxyType;
 			NetworkSettings.Proxy.Host.Value = this.SpecificHttpProxyHost;
-			NetworkSettings.Proxy.Port.Value = ushort.TryParse(this.SpecificHttpProxyPort, out port) ? port : NetworkSettings.Proxy.Port.Default;
+			NetworkSettings.Proxy.Port.Value = ToSavedPort(this.SpecificHttpProxyPort, NetworkSettings.Proxy.Port.Value, NetworkSettings.Proxy.Port.Default);
 			// グレー表示の欄は保存せず、以前の設定を残します。
 			if (!this.IsUseHttpProxyForAllProtocols)
 			{
 				NetworkSettings.Proxy.HttpsHost.Value = this.SpecificHttpsProxyHost;
-				NetworkSettings.Proxy.HttpsPort.Value = ushort.TryParse(this.SpecificHttpsProxyPort, out port) ? port : NetworkSettings.Proxy.HttpsPort.Default;
+				NetworkSettings.Proxy.HttpsPort.Value = ToSavedPort(this.SpecificHttpsProxyPort, NetworkSettings.Proxy.HttpsPort.Value, NetworkSettings.Proxy.HttpsPort.Default);
 				NetworkSettings.Proxy.SocksHost.Value = this.SpecificSocksProxyHost;
-				NetworkSettings.Proxy.SocksPort.Value = ushort.TryParse(this.SpecificSocksProxyPort, out port) ? port : NetworkSettings.Proxy.SocksPort.Default;
+				NetworkSettings.Proxy.SocksPort.Value = ToSavedPort(this.SpecificSocksProxyPort, NetworkSettings.Proxy.SocksPort.Value, NetworkSettings.Proxy.SocksPort.Default);
 				NetworkSettings.Proxy.IsUseSocks5.Value = this.IsUseSocks5;
 			}
 			NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value = this.IsUseHttpProxyForAllProtocols;

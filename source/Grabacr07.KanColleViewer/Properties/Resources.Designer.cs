@@ -3053,6 +3053,24 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   指定プロキシの HTTP 欄にホスト名または IP アドレスを入力してください。通信設定は保存していません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Proxy_HttpHostRequired {
+            get {
+                return ResourceManager.GetString("Ui_Proxy_HttpHostRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   指定プロキシの HTTPS 欄か SOCKS 欄にホスト名または IP アドレスを入力してください。通信設定は保存していません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Proxy_HttpsOrSocksHostRequired {
+            get {
+                return ResourceManager.GetString("Ui_Proxy_HttpsOrSocksHostRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   「{0}」の欄の入力が正しくありません。
         ///ホスト名または IP アドレスだけを入力してください（例: localhost、192.168.1.10、[::1]）。
         ///「http://」やポート番号（:8888 など）は含めません。ポート番号はポート欄に入力します。
@@ -3062,6 +3080,15 @@ namespace Grabacr07.KanColleViewer.Properties {
         public static string Ui_Proxy_InvalidHost {
             get {
                 return ResourceManager.GetString("Ui_Proxy_InvalidHost", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   指定プロキシの {0} のポートは 1～65535 の数値で入力してください。通信設定は保存していません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Proxy_InvalidPort {
+            get {
+                return ResourceManager.GetString("Ui_Proxy_InvalidPort", resourceCulture);
             }
         }
 

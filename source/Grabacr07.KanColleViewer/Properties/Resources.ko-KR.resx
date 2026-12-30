@@ -1280,12 +1280,21 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Proxy_Direct_Description" xml:space="preserve">
     <value>모든 프로토콜에서 프록시를 사용하지 않고 서버에 직접 연결합니다.</value>
   </data>
+  <data name="Ui_Proxy_HttpHostRequired" xml:space="preserve">
+    <value>지정 프록시의 HTTP 입력란에 호스트 이름 또는 IP 주소를 입력하세요. 통신 설정은 저장되지 않았습니다.</value>
+  </data>
+  <data name="Ui_Proxy_HttpsOrSocksHostRequired" xml:space="preserve">
+    <value>지정 프록시의 HTTPS 또는 SOCKS 입력란에 호스트 이름 또는 IP 주소를 입력하세요. 통신 설정은 저장되지 않았습니다.</value>
+  </data>
   <data name="Ui_Proxy_InvalidHost" xml:space="preserve">
     <value>"{0}" 입력란의 값이 올바르지 않습니다.
 호스트 이름 또는 IP 주소만 입력하세요(예: localhost, 192.168.1.10, [::1]).
 "http://"나 포트 번호(:8888 등)는 포함하지 마세요. 포트 번호는 포트 입력란에 입력합니다.
 
 네트워크 설정은 저장되지 않았습니다.</value>
+  </data>
+  <data name="Ui_Proxy_InvalidPort" xml:space="preserve">
+    <value>지정 프록시의 {0} 포트는 1～65535 사이의 숫자로 입력하세요. 통신 설정은 저장되지 않았습니다.</value>
   </data>
   <data name="Ui_Proxy_Relay_AcceptFailed" xml:space="preserve">
     <value>내장 릴레이 프록시가 새 연결 수락을 중지했습니다. 네트워크 설정을 확인한 후 애플리케이션을 다시 시작하세요. 직접 연결로 전환하지 않았습니다.</value>

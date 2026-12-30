@@ -109,19 +109,9 @@
 					</TextBlock>
 					<controls:PromptTextBox Grid.Row="0"
 										 Grid.Column="4"
+										 Text="{Binding SpecificHttpProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
 										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MaxLength="5">
-						<controls:PromptTextBox.Text>
-							<Binding Path="SpecificHttpProxyPort"
-									 UpdateSourceTrigger="PropertyChanged">
-								<Binding.ValidationRules>
-									<controls:Int32Rule Min="1"
-													 Max="65535"
-													 AllowsEmpty="True" />
-								</Binding.ValidationRules>
-							</Binding>
-						</controls:PromptTextBox.Text>
-					</controls:PromptTextBox>
+										 MaxLength="5" />
 
 					<CheckBox Grid.Row="1"
 							  Grid.Column="1"
@@ -162,19 +152,9 @@
 					</TextBlock>
 					<controls:PromptTextBox Grid.Row="0"
 										 Grid.Column="4"
+										 Text="{Binding SpecificHttpsProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
 										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MaxLength="5">
-						<controls:PromptTextBox.Text>
-							<Binding Path="SpecificHttpsProxyPort"
-									 UpdateSourceTrigger="PropertyChanged">
-								<Binding.ValidationRules>
-									<controls:Int32Rule Min="1"
-													 Max="65535"
-													 AllowsEmpty="True" />
-								</Binding.ValidationRules>
-							</Binding>
-						</controls:PromptTextBox.Text>
-					</controls:PromptTextBox>
+										 MaxLength="5" />
 
 					<TextBlock Grid.Row="1"
 							   Grid.Column="0"
@@ -193,19 +173,9 @@
 					</TextBlock>
 					<controls:PromptTextBox Grid.Row="1"
 										 Grid.Column="4"
+										 Text="{Binding SpecificSocksProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
 										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MaxLength="5">
-						<controls:PromptTextBox.Text>
-							<Binding Path="SpecificSocksProxyPort"
-									 UpdateSourceTrigger="PropertyChanged">
-								<Binding.ValidationRules>
-									<controls:Int32Rule Min="1"
-													 Max="65535"
-													 AllowsEmpty="True" />
-								</Binding.ValidationRules>
-							</Binding>
-						</controls:PromptTextBox.Text>
-					</controls:PromptTextBox>
+										 MaxLength="5" />
 
 					<CheckBox Grid.Row="2"
 							  Grid.Column="1"
