@@ -326,8 +326,17 @@
 															<StackPanel Orientation="Horizontal" Margin="2,0" VerticalAlignment="Center">
 																<!-- 搭載数 -->
 																<TextBlock VerticalAlignment="Center" Margin="2,0,6,0"
-																	Foreground="{DynamicResource ActiveForegroundBrushKey}"
 																	FontSize="12">
+																	<TextBlock.Style>
+																		<Style TargetType="TextBlock">
+																			<Setter Property="Foreground" Value="{DynamicResource ActiveForegroundBrushKey}" />
+																			<Style.Triggers>
+																				<DataTrigger Binding="{Binding IsUnderMaxCount}" Value="True">
+																					<Setter Property="Foreground" Value="Gray" />
+																				</DataTrigger>
+																			</Style.Triggers>
+																		</Style>
+																	</TextBlock.Style>
 																	<TextBlock.Text>
 																		<MultiBinding StringFormat="[{0:00} / {1:00}]">
 																			<Binding Path="Count" />
@@ -363,7 +372,7 @@
 
 																<!-- スロット制空値（搭載数の右横） -->
 																<TextBlock VerticalAlignment="Center" Margin="0,0,0,0"
-																		   Foreground="White"
+																		   Foreground="{DynamicResource ActiveForegroundBrushKey}"
 																		   FontSize="12"
 																		   Width="25"
 																		   Text="{Binding SlotAirPower}">
@@ -372,7 +381,7 @@
 																			<Setter Property="Visibility" Value="Visible" />
 																			<Style.Triggers>
 																				<DataTrigger Binding="{Binding SlotAirPower}" Value="0">
-																					<Setter Property="Visibility" Value="Collapsed" />
+																					<Setter Property="Visibility" Value="Hidden" />
 																				</DataTrigger>
 																			</Style.Triggers>
 																		</Style>

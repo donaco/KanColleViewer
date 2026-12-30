@@ -372,6 +372,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.AirBases
 		public int Antibomb { get; }
 		public int Count { get; }
 		public int MaxCount { get; }
+		public bool IsUnderMaxCount => this.Count < this.MaxCount;
 		public int Cond { get; }
 		public int State { get; }
 		public bool IsTransferring { get; }

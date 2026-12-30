@@ -96,7 +96,7 @@
 			</Grid>
 			<Rectangle x:Name="TransferOverlay" Fill="Gray" Width="30" Height="30" Visibility="Collapsed" IsHitTestVisible="False">
 				<Rectangle.OpacityMask>
-					<VisualBrush Visual="{Binding ElementName=IconContent}" ViewboxUnits="Absolute" Viewbox="0,0,30,30" />
+					<VisualBrush Visual="{x:Reference IconContent}" ViewboxUnits="Absolute" Viewbox="0,0,30,30" />
 				</Rectangle.OpacityMask>
 			</Rectangle>
 		</Grid>
