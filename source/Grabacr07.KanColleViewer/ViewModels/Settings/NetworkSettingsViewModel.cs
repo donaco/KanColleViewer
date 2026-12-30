@@ -300,6 +300,13 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 
 		public void Apply()
 		{
+			// コピー＆ペーストで混じりやすい前後の空白は取り除きます。
+			this.SpecificHttpProxyHost = this.SpecificHttpProxyHost.Trim();
+			this.SpecificHttpsProxyHost = this.SpecificHttpsProxyHost.Trim();
+			this.SpecificFtpProxyHost = this.SpecificFtpProxyHost.Trim();
+			this.SpecificSocksProxyHost = this.SpecificSocksProxyHost.Trim();
+			this.RelayUpstreamHost = this.RelayUpstreamHost.Trim();
+
 			var isRelayPortValid = TryParsePort(this.RelayUpstreamPort, out var relayPort);
 			if (this.IsRelayEnabled && !isRelayPortValid)
 			{
@@ -308,9 +315,26 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 				return;
 			}
 
-			// 空欄は起動時にエラーとなるため、ここでは対象外です。
+			var invalidHostName = this.ProxyType == ProxyType.SpecificProxy
+				? NetworkSettings.FindInvalidProxyHost(
+					this.IsUseHttpProxyForAllProtocols,
+					this.SpecificHttpProxyHost,
+					this.SpecificHttpsProxyHost,
+					this.SpecificFtpProxyHost,
+					this.SpecificSocksProxyHost)
+				: null;
+			if (invalidHostName is null && this.IsRelayEnabled && !NetworkSettings.IsValidHostFormat(this.RelayUpstreamHost))
+			{
+				invalidHostName = ResourceService.Current["Ui_Proxy_Relay_Host"];
+			}
+			if (invalidHostName is not null)
+			{
+				MessageBox.Show(string.Format(ResourceService.Current["Ui_Proxy_InvalidHost"], invalidHostName),
+					ProductInfo.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+				return;
+			}
+
 			if (this.IsRelayEnabled
-				&& !string.IsNullOrWhiteSpace(this.RelayUpstreamHost)
 				&& !IsLocalHost(this.RelayUpstreamHost)
 				&& MessageBox.Show(ResourceService.Current["Ui_Proxy_Relay_RemoteHostWarning"],
 					ProductInfo.Title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)

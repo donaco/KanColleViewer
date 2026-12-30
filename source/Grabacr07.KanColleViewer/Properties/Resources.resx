@@ -1281,6 +1281,13 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Proxy_Direct_Description" xml:space="preserve">
     <value>すべてのプロトコルでプロキシサーバーを経由せず、サーバーと直接通信します。</value>
   </data>
+  <data name="Ui_Proxy_InvalidHost" xml:space="preserve">
+    <value>「{0}」の欄の入力が正しくありません。
+ホスト名または IP アドレスだけを入力してください（例: localhost、192.168.1.10、[::1]）。
+「http://」やポート番号（:8888 など）は含めません。ポート番号はポート欄に入力します。
+
+通信設定は保存していません。</value>
+  </data>
   <data name="Ui_Proxy_Relay_AcceptFailed" xml:space="preserve">
     <value>内蔵中継プロキシの受付が停止しました。新しい通信を受け付けられません。通信設定を見直して、アプリを再起動してください。直接接続には切り替えていません。</value>
   </data>

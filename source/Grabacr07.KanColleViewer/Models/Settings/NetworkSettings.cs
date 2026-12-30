@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -102,6 +103,37 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 			{
 				return nameof(NetworkSettings) + "." + nameof(Relay) + "." + propertyName;
 			}
+		}
+
+		/// <summary>
+		/// ホスト名または IP アドレスの形式かを判定します。
+		/// </summary>
+		public static bool IsValidHostFormat(string host)
+		{
+			// 全角文字は Uri.CheckHostName を通過するため、先に除外します。
+			if (host.Any(c => c > 127)) return false;
+
+			// 999.999.999.999 などはホスト名扱いになるため、数字とドットだけの値は IPv4 として確認します。
+			if (host.All(c => char.IsDigit(c) || c == '.'))
+				return host.Split('.').Length == 4 && IPAddress.TryParse(host, out _);
+
+			return Uri.CheckHostName(host) != UriHostNameType.Unknown;
+		}
+
+		/// <summary>
+		/// 指定プロキシのホスト欄を調べ、形式が不正な欄の名前を返します。問題がなければ null です。空欄は未指定として扱います。
+		/// </summary>
+		public static string? FindInvalidProxyHost(bool isUseHttpProxyForAllProtocols, string http, string https, string ftp, string socks)
+		{
+			var fields = new[] { (Name: "HTTP", Host: http), (Name: "HTTPS", Host: https), (Name: "FTP", Host: ftp), (Name: "SOCKS", Host: socks) };
+
+			// IPv6 はポート番号と区別できるように、[ ] で囲む必要があります。
+			return fields
+				.Take(isUseHttpProxyForAllProtocols ? 1 : fields.Length)
+				.Where(x => !string.IsNullOrEmpty(x.Host)
+					&& (!IsValidHostFormat(x.Host) || (x.Host.Contains(':') && !x.Host.StartsWith('['))))
+				.Select(x => x.Name)
+				.FirstOrDefault();
 		}
 
 		public static string LocalProxySettingsString

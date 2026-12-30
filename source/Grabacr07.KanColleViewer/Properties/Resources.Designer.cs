@@ -3053,6 +3053,19 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
+        ///   「{0}」の欄の入力が正しくありません。
+        ///ホスト名または IP アドレスだけを入力してください（例: localhost、192.168.1.10、[::1]）。
+        ///「http://」やポート番号（:8888 など）は含めません。ポート番号はポート欄に入力します。
+        ///
+        ///通信設定は保存していません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Proxy_InvalidHost {
+            get {
+                return ResourceManager.GetString("Ui_Proxy_InvalidHost", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   内蔵中継プロキシの受付が停止しました。新しい通信を受け付けられません。通信設定を見直して、アプリを再起動してください。直接接続には切り替えていません。 に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Ui_Proxy_Relay_AcceptFailed {

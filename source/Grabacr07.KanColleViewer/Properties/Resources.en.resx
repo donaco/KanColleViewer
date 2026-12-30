@@ -1280,6 +1280,13 @@ Details: {1}</value>
   <data name="Ui_Proxy_Direct_Description" xml:space="preserve">
     <value>Connect directly to the server without using a proxy for any protocol.</value>
   </data>
+  <data name="Ui_Proxy_InvalidHost" xml:space="preserve">
+    <value>The "{0}" field is not valid.
+Enter only a host name or an IP address (e.g. localhost, 192.168.1.10, [::1]).
+Do not include "http://" or a port number such as :8888. Enter the port number in the port field.
+
+The network settings have not been saved.</value>
+  </data>
   <data name="Ui_Proxy_Relay_AcceptFailed" xml:space="preserve">
     <value>The built-in relay proxy has stopped accepting new connections. Check your network settings and restart the application. Direct connections have not been enabled.</value>
   </data>

@@ -77,6 +77,16 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 						{
 							throw new InvalidOperationException("指定プロキシの HTTPS 欄（または SOCKS 欄）が空欄です。直接通信には切り替えません。");
 						}
+						var invalidHostName = NetworkSettings.FindInvalidProxyHost(
+							NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value,
+							NetworkSettings.Proxy.Host.Value,
+							NetworkSettings.Proxy.HttpsHost.Value,
+							NetworkSettings.Proxy.FtpHost.Value,
+							NetworkSettings.Proxy.SocksHost.Value);
+						if (invalidHostName is not null)
+						{
+							throw new InvalidOperationException($"指定プロキシの {invalidHostName} のホスト欄の形式が不正です。直接通信には切り替えません。");
+						}
 						var proxy = NetworkSettings.LocalProxySettingsString;
 						if (string.IsNullOrWhiteSpace(proxy) || proxy.Any(c => char.IsWhiteSpace(c) || char.IsControl(c) || c == '"'))
 						{
