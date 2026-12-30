@@ -4,6 +4,7 @@ using Grabacr07.KanColleWrapper;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -274,6 +275,11 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 		private static bool TryParsePort(string value, out ushort port)
 			=> ushort.TryParse(value, out port) && port != 0;
 
+		// 名前解決（外部への問い合わせ）はせず、localhost とループバックアドレスだけを自分の PC とみなします。
+		private static bool IsLocalHost(string host)
+			=> string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase)
+				|| (IPAddress.TryParse(host, out var address) && IPAddress.IsLoopback(address));
+
 		public void Initialize()
 		{
 			this.RevertToSavedSettings();
@@ -299,6 +305,16 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			{
 				MessageBox.Show(ResourceService.Current["Ui_Proxy_Relay_InvalidPort"],
 					ProductInfo.Title, MessageBoxButton.OK, MessageBoxImage.Warning);
+				return;
+			}
+
+			// 空欄は起動時にエラーとなるため、ここでは対象外です。
+			if (this.IsRelayEnabled
+				&& !string.IsNullOrWhiteSpace(this.RelayUpstreamHost)
+				&& !IsLocalHost(this.RelayUpstreamHost)
+				&& MessageBox.Show(ResourceService.Current["Ui_Proxy_Relay_RemoteHostWarning"],
+					ProductInfo.Title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+			{
 				return;
 			}
 

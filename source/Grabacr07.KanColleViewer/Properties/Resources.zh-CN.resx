@@ -1298,6 +1298,13 @@
   <data name="Ui_Proxy_Relay_ProxyNotUsed" xml:space="preserve">
     <value>游戏画面不使用代理设置。舰队Collection的通信使用内置的中继代理，其他通信直接连接。检查更新等应用自身的通信使用代理设置。</value>
   </data>
+  <data name="Ui_Proxy_Relay_RemoteHostWarning" xml:space="preserve">
+    <value>转发目标不是本机（localhost）。
+转发期间会允许舰队Collection通信的证书错误，因此通信内容可能被窃听或篡改。
+仅在信任该转发目标时选择“是”。
+
+仍要保存吗？</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>使用指定的代理服务器</value>
   </data>

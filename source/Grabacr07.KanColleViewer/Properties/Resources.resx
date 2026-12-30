@@ -1299,6 +1299,13 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Proxy_Relay_ProxyNotUsed" xml:space="preserve">
     <value>ゲーム画面ではプロキシ設定を使いません。艦これの通信は内蔵の中継プロキシを使用し、それ以外は直接接続します。アップデート確認など、アプリ自体の通信はプロキシ設定を使います。</value>
   </data>
+  <data name="Ui_Proxy_Relay_RemoteHostWarning" xml:space="preserve">
+    <value>転送先が自分のPC（localhost）ではありません。
+中継中は艦これ通信の証明書エラーを許可するため、通信内容を盗み見られたり、書き換えられたりするおそれがあります。
+信頼できる転送先の場合だけ「はい」を選んでください。
+
+このまま保存しますか？</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>プロキシサーバーを指定する</value>
   </data>

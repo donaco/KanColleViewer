@@ -1298,6 +1298,13 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Proxy_Relay_ProxyNotUsed" xml:space="preserve">
     <value>게임 화면에서는 프록시 설정을 사용하지 않습니다. 칸코레 통신은 내장 릴레이 프록시를 사용하고, 그 외의 통신은 직접 연결합니다. 업데이트 확인 등 앱 자체의 통신은 프록시 설정을 사용합니다.</value>
   </data>
+  <data name="Ui_Proxy_Relay_RemoteHostWarning" xml:space="preserve">
+    <value>전달 대상이 이 PC(localhost)가 아닙니다.
+중계 중에는 칸코레 통신의 인증서 오류를 허용하므로, 통신 내용이 도청되거나 변조될 수 있습니다.
+신뢰할 수 있는 전달 대상인 경우에만 "예"를 선택하세요.
+
+그래도 저장하시겠습니까?</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>지정한 프록시 서버 사용</value>
   </data>
