@@ -1295,6 +1295,9 @@
   <data name="Ui_Proxy_Relay_InvalidPort" xml:space="preserve">
     <value>请在转发端口中输入 1～65535 之间的数字。网络设置尚未保存。</value>
   </data>
+  <data name="Ui_Proxy_Relay_ProxyNotUsed" xml:space="preserve">
+    <value>游戏画面不使用代理设置。舰队Collection的通信使用内置的中继代理，其他通信直接连接。检查更新等应用自身的通信使用代理设置。</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>使用指定的代理服务器</value>
   </data>

@@ -1296,6 +1296,9 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Proxy_Relay_InvalidPort" xml:space="preserve">
     <value>転送先のポートは 1～65535 の数値で入力してください。通信設定は保存していません。</value>
   </data>
+  <data name="Ui_Proxy_Relay_ProxyNotUsed" xml:space="preserve">
+    <value>ゲーム画面ではプロキシ設定を使いません。艦これの通信は内蔵の中継プロキシを使用し、それ以外は直接接続します。アップデート確認など、アプリ自体の通信はプロキシ設定を使います。</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>プロキシサーバーを指定する</value>
   </data>

@@ -1295,6 +1295,9 @@ Details: {1}</value>
   <data name="Ui_Proxy_Relay_InvalidPort" xml:space="preserve">
     <value>Enter a number from 1 to 65535 for the forwarding port. The network settings have not been saved.</value>
   </data>
+  <data name="Ui_Proxy_Relay_ProxyNotUsed" xml:space="preserve">
+    <value>The game screen does not use the proxy settings. KanColle traffic goes through the built-in relay proxy, and all other traffic connects directly. The application's own connections, such as update checks, use the proxy settings.</value>
+  </data>
   <data name="Ui_Proxy_Specific" xml:space="preserve">
     <value>Use a specified proxy server</value>
   </data>

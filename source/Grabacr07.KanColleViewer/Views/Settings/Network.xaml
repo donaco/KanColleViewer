@@ -253,6 +253,13 @@
 				<Run Text="{Binding [Ui_Proxy_Relay_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 			</TextBlock>
 
+			<TextBlock Style="{DynamicResource DetailTextStyleKey}"
+					   Visibility="{Binding IsRelayEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
+					   TextWrapping="Wrap"
+					   Margin="20,2">
+				<Run Text="{Binding [Ui_Proxy_Relay_ProxyNotUsed], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+			</TextBlock>
+
 			<Grid IsEnabled="{Binding IsRelayEnabled}"
 				  Margin="20,4,0,0">
 				<Grid.ColumnDefinitions>
