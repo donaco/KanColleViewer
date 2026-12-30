@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -17,13 +17,11 @@ namespace Grabacr07.KanColleWrapper
 
 		ushort HttpsPort { get; }
 
-		string FtpHost { get; }
-
-		ushort FtpPort { get; }
-
 		string SocksHost { get; }
 
 		ushort SocksPort { get; }
+
+		bool IsUseSocks5 { get; }
 
 		bool IsUseHttpProxyForAllProtocols { get; }
 	}

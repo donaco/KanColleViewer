@@ -81,7 +81,6 @@ namespace Grabacr07.KanColleViewer.Models.WebView2
 							NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value,
 							NetworkSettings.Proxy.Host.Value,
 							NetworkSettings.Proxy.HttpsHost.Value,
-							NetworkSettings.Proxy.FtpHost.Value,
 							NetworkSettings.Proxy.SocksHost.Value);
 						if (invalidHostName is not null)
 						{

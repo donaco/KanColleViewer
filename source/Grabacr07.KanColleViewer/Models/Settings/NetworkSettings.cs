@@ -29,17 +29,14 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 			public static SerializableProperty<ushort> HttpsPort { get; }
 				= new SerializableProperty<ushort>(GetKey(), Providers.Local, 443);
 
-			public static SerializableProperty<string> FtpHost { get; }
-				= new SerializableProperty<string>(GetKey(), Providers.Local, string.Empty);
-
-			public static SerializableProperty<ushort> FtpPort { get; }
-				= new SerializableProperty<ushort>(GetKey(), Providers.Local, 21);
-
 			public static SerializableProperty<string> SocksHost { get; }
 				= new SerializableProperty<string>(GetKey(), Providers.Local, string.Empty);
 
 			public static SerializableProperty<ushort> SocksPort { get; }
 				= new SerializableProperty<ushort>(GetKey(), Providers.Local, 1080);
+
+			public static SerializableProperty<bool> IsUseSocks5 { get; }
+				= new SerializableProperty<bool>(GetKey(), Providers.Local, false);
 
 			public static SerializableProperty<bool> IsUseHttpProxyForAllProtocols { get; }
 				= new SerializableProperty<bool>(GetKey(), Providers.Local, true);
@@ -56,13 +53,11 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 
 			ushort IProxySettings.HttpsPort => HttpsPort.Value;
 
-			string IProxySettings.FtpHost => FtpHost.Value;
-
-			ushort IProxySettings.FtpPort => FtpPort.Value;
-
 			string IProxySettings.SocksHost => SocksHost.Value;
 
 			ushort IProxySettings.SocksPort => SocksPort.Value;
+
+			bool IProxySettings.IsUseSocks5 => IsUseSocks5;
 
 			bool IProxySettings.IsUseHttpProxyForAllProtocols => IsUseHttpProxyForAllProtocols;
 
@@ -123,9 +118,9 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 		/// <summary>
 		/// 指定プロキシのホスト欄を調べ、形式が不正な欄の名前を返します。問題がなければ null です。空欄は未指定として扱います。
 		/// </summary>
-		public static string? FindInvalidProxyHost(bool isUseHttpProxyForAllProtocols, string http, string https, string ftp, string socks)
+		public static string? FindInvalidProxyHost(bool isUseHttpProxyForAllProtocols, string http, string https, string socks)
 		{
-			var fields = new[] { (Name: "HTTP", Host: http), (Name: "HTTPS", Host: https), (Name: "FTP", Host: ftp), (Name: "SOCKS", Host: socks) };
+			var fields = new[] { (Name: "HTTP", Host: http), (Name: "HTTPS", Host: https), (Name: "SOCKS", Host: socks) };
 
 			// IPv6 はポート番号と区別できるように、[ ] で囲む必要があります。
 			return fields
@@ -173,13 +168,11 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 
 			public ushort HttpsPort { get; set; }
 
-			public string FtpHost { get; set; } = string.Empty;
-
-			public ushort FtpPort { get; set; }
-
 			public string SocksHost { get; set; } = string.Empty;
 
 			public ushort SocksPort { get; set; }
+
+			public bool IsUseSocks5 { get; set; }
 
 			public bool IsUseHttpProxyForAllProtocols { get; set; }
 
@@ -187,7 +180,7 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 			private const int MaxHostLength = 253;
 
 			private static readonly Regex pattern = new Regex(
-				"(?<scheme>http|https|ftp|socks)=(?<host>[^:;\\s]*)(:(?<port>\\d+))?",
+				"(?<scheme>http|https|socks)=(?<host>[^:;\\s]*)(:(?<port>\\d+))?",
 				RegexOptions.Singleline | RegexOptions.Compiled,
 				TimeSpan.FromSeconds(1));
 
@@ -258,12 +251,6 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 									value.HttpsPort = httpsPort;
 								break;
 
-							case "ftp":
-								value.FtpHost = host;
-								if (ushort.TryParse(groups["port"].Value, out var ftpPort) && ftpPort != 0)
-									value.FtpPort = ftpPort;
-								break;
-
 							case "socks":
 								value.SocksHost = host;
 								if (ushort.TryParse(groups["port"].Value, out var socksPort) && socksPort != 0)
@@ -290,10 +277,9 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 					HttpPort = settings.HttpPort,
 					HttpsHost = settings.HttpsHost,
 					HttpsPort = settings.HttpsPort,
-					FtpHost = settings.FtpHost,
-					FtpPort = settings.FtpPort,
 					SocksHost = settings.SocksHost,
 					SocksPort = settings.SocksPort,
+					IsUseSocks5 = settings.IsUseSocks5,
 					IsUseHttpProxyForAllProtocols = settings.IsUseHttpProxyForAllProtocols,
 				};
 			}
@@ -310,17 +296,18 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 					if (!string.IsNullOrWhiteSpace(this.HttpHost))
 					{
 						values.Add(this.HttpPort == 0 ? $"https={this.HttpHost}" : $"https={this.HttpHost}:{this.HttpPort}");
-						values.Add(this.HttpPort == 0 ? $"ftp={this.HttpHost}" : $"ftp={this.HttpHost}:{this.HttpPort}");
 					}
 				}
 				else
 				{
 					if (!string.IsNullOrWhiteSpace(this.HttpsHost))
 						values.Add(this.HttpsPort == 0 ? $"https={this.HttpsHost}" : $"https={this.HttpsHost}:{this.HttpsPort}");
-					if (!string.IsNullOrWhiteSpace(this.FtpHost))
-						values.Add(this.FtpPort == 0 ? $"ftp={this.FtpHost}" : $"ftp={this.FtpHost}:{this.FtpPort}");
 					if (!string.IsNullOrWhiteSpace(this.SocksHost))
-						values.Add(this.SocksPort == 0 ? $"socks={this.SocksHost}" : $"socks={this.SocksHost}:{this.SocksPort}");
+					{
+						// 方式を付けない場合、Chromium は SOCKS4 として扱います。
+						var socksHost = this.IsUseSocks5 ? $"socks5://{this.SocksHost}" : this.SocksHost;
+						values.Add(this.SocksPort == 0 ? $"socks={socksHost}" : $"socks={socksHost}:{this.SocksPort}");
+					}
 				}
 				return string.Join(";", values);
 			}

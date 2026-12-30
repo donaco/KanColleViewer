@@ -135,46 +135,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 
 		#endregion
 
-		#region SpecificFtpProxyHost 変更通知プロパティ
-
-		private string _SpecificFtpProxyHost = string.Empty;
-
-		public string SpecificFtpProxyHost
-		{
-			get { return this._SpecificFtpProxyHost; }
-			set
-			{
-				if (this._SpecificFtpProxyHost != value)
-				{
-					this._SpecificFtpProxyHost = value;
-					this.RaisePropertyChanged();
-
-				}
-			}
-		}
-
-		#endregion
-
-		#region SpecificFtpProxyPort 変更通知プロパティ
-
-		private string _SpecificFtpProxyPort = string.Empty;
-
-		public string SpecificFtpProxyPort
-		{
-			get { return this._SpecificFtpProxyPort; }
-			set
-			{
-				if (this._SpecificFtpProxyPort != value)
-				{
-					this._SpecificFtpProxyPort = value;
-					this.RaisePropertyChanged();
-
-				}
-			}
-		}
-
-		#endregion
-
 		#region SpecificSocksProxyHost 変更通知プロパティ
 
 		private string _SpecificSocksProxyHost = string.Empty;
@@ -209,6 +169,25 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 					this._SpecificSocksProxyPort = value;
 					this.RaisePropertyChanged();
 
+				}
+			}
+		}
+
+		#endregion
+
+		#region IsUseSocks5 変更通知プロパティ
+
+		private bool _IsUseSocks5;
+
+		public bool IsUseSocks5
+		{
+			get { return this._IsUseSocks5; }
+			set
+			{
+				if (this._IsUseSocks5 != value)
+				{
+					this._IsUseSocks5 = value;
+					this.RaisePropertyChanged();
 				}
 			}
 		}
@@ -288,10 +267,9 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			NetworkSettings.Proxy.Port.Subscribe(x => this.SpecificHttpProxyPort = x.ToString()).AddTo(this);
 			NetworkSettings.Proxy.HttpsHost.Subscribe(x => this.SpecificHttpsProxyHost = x).AddTo(this);
 			NetworkSettings.Proxy.HttpsPort.Subscribe(x => this.SpecificHttpsProxyPort = x.ToString()).AddTo(this);
-			NetworkSettings.Proxy.FtpHost.Subscribe(x => this.SpecificFtpProxyHost = x).AddTo(this);
-			NetworkSettings.Proxy.FtpPort.Subscribe(x => this.SpecificFtpProxyPort = x.ToString()).AddTo(this);
 			NetworkSettings.Proxy.SocksHost.Subscribe(x => this.SpecificSocksProxyHost = x).AddTo(this);
 			NetworkSettings.Proxy.SocksPort.Subscribe(x => this.SpecificSocksProxyPort = x.ToString()).AddTo(this);
+			NetworkSettings.Proxy.IsUseSocks5.Subscribe(x => this.IsUseSocks5 = x).AddTo(this);
 			NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Subscribe(x => this.IsUseHttpProxyForAllProtocols = x).AddTo(this);
 			NetworkSettings.Relay.IsEnabled.Subscribe(x => this.IsRelayEnabled = x).AddTo(this);
 			NetworkSettings.Relay.UpstreamHost.Subscribe(x => this.RelayUpstreamHost = x).AddTo(this);
@@ -303,7 +281,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			// コピー＆ペーストで混じりやすい前後の空白は取り除きます。
 			this.SpecificHttpProxyHost = this.SpecificHttpProxyHost.Trim();
 			this.SpecificHttpsProxyHost = this.SpecificHttpsProxyHost.Trim();
-			this.SpecificFtpProxyHost = this.SpecificFtpProxyHost.Trim();
 			this.SpecificSocksProxyHost = this.SpecificSocksProxyHost.Trim();
 			this.RelayUpstreamHost = this.RelayUpstreamHost.Trim();
 
@@ -320,7 +297,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 					this.IsUseHttpProxyForAllProtocols,
 					this.SpecificHttpProxyHost,
 					this.SpecificHttpsProxyHost,
-					this.SpecificFtpProxyHost,
 					this.SpecificSocksProxyHost)
 				: null;
 			if (invalidHostName is null && this.IsRelayEnabled && !NetworkSettings.IsValidHostFormat(this.RelayUpstreamHost))
@@ -348,10 +324,9 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			NetworkSettings.Proxy.Port.Value = ushort.TryParse(this.SpecificHttpProxyPort, out port) ? port : NetworkSettings.Proxy.Port.Default;
 			NetworkSettings.Proxy.HttpsHost.Value = this.SpecificHttpsProxyHost;
 			NetworkSettings.Proxy.HttpsPort.Value = ushort.TryParse(this.SpecificHttpsProxyPort, out port) ? port : NetworkSettings.Proxy.HttpsPort.Default;
-			NetworkSettings.Proxy.FtpHost.Value = this.SpecificFtpProxyHost;
-			NetworkSettings.Proxy.FtpPort.Value = ushort.TryParse(this.SpecificFtpProxyPort, out port) ? port : NetworkSettings.Proxy.FtpPort.Default;
 			NetworkSettings.Proxy.SocksHost.Value = this.SpecificSocksProxyHost;
 			NetworkSettings.Proxy.SocksPort.Value = ushort.TryParse(this.SpecificSocksProxyPort, out port) ? port : NetworkSettings.Proxy.SocksPort.Default;
+			NetworkSettings.Proxy.IsUseSocks5.Value = this.IsUseSocks5;
 			NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value = this.IsUseHttpProxyForAllProtocols;
 			NetworkSettings.Relay.IsEnabled.Value = this.IsRelayEnabled;
 			NetworkSettings.Relay.UpstreamHost.Value = this.RelayUpstreamHost;
@@ -371,10 +346,9 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			this.SpecificHttpProxyPort = NetworkSettings.Proxy.Port.Value.ToString();
 			this.SpecificHttpsProxyHost = NetworkSettings.Proxy.HttpsHost;
 			this.SpecificHttpsProxyPort = NetworkSettings.Proxy.HttpsPort.Value.ToString();
-			this.SpecificFtpProxyHost = NetworkSettings.Proxy.FtpHost;
-			this.SpecificFtpProxyPort = NetworkSettings.Proxy.FtpPort.Value.ToString();
 			this.SpecificSocksProxyHost = NetworkSettings.Proxy.SocksHost;
 			this.SpecificSocksProxyPort = NetworkSettings.Proxy.SocksPort.Value.ToString();
+			this.IsUseSocks5 = NetworkSettings.Proxy.IsUseSocks5;
 			this.IsUseHttpProxyForAllProtocols = NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols;
 			this.IsRelayEnabled = NetworkSettings.Relay.IsEnabled;
 			this.RelayUpstreamHost = NetworkSettings.Relay.UpstreamHost;
@@ -387,8 +361,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			{
 				this.SpecificHttpsProxyHost = this.SpecificHttpProxyHost;
 				this.SpecificHttpsProxyPort = this.SpecificHttpProxyPort;
-				this.SpecificFtpProxyHost = this.SpecificHttpProxyHost;
-				this.SpecificFtpProxyPort = this.SpecificHttpProxyPort;
 				this.SpecificSocksProxyHost = NetworkSettings.Proxy.SocksHost.Default;
 				this.SpecificSocksProxyPort = NetworkSettings.Proxy.SocksPort.Default.ToString();
 			}
@@ -396,8 +368,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			{
 				this.SpecificHttpsProxyHost = NetworkSettings.Proxy.HttpsHost;
 				this.SpecificHttpsProxyPort = NetworkSettings.Proxy.HttpsPort.Value.ToString();
-				this.SpecificFtpProxyHost = NetworkSettings.Proxy.FtpHost;
-				this.SpecificFtpProxyPort = NetworkSettings.Proxy.FtpPort.Value.ToString();
 				this.SpecificSocksProxyHost = NetworkSettings.Proxy.SocksHost;
 				this.SpecificSocksProxyPort = NetworkSettings.Proxy.SocksPort.Value.ToString();
 			}

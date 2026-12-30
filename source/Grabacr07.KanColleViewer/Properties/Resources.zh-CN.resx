@@ -1330,6 +1330,9 @@
   <data name="Ui_Proxy_UseForAllProtocols" xml:space="preserve">
     <value>所有协议均使用此代理服务器</value>
   </data>
+  <data name="Ui_Proxy_UseSocks5" xml:space="preserve">
+    <value>使用 SOCKS5（未勾选时使用 SOCKS4）</value>
+  </data>
   <data name="Ui_Screenshot_PngRecommended" xml:space="preserve">
     <value>PNG（推荐）</value>
   </data>

@@ -85,10 +85,6 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 			if (NetworkSettings.Proxy.HttpsPort.Value == 0)
 				NetworkSettings.Proxy.HttpsPort.Value = NetworkSettings.Proxy.HttpsPort.Default;
 
-			// 上流プロキシ: FTP ポート
-			if (NetworkSettings.Proxy.FtpPort.Value == 0)
-				NetworkSettings.Proxy.FtpPort.Value = NetworkSettings.Proxy.FtpPort.Default;
-
 			// 上流プロキシ: SOCKS ポート
 			if (NetworkSettings.Proxy.SocksPort.Value == 0)
 				NetworkSettings.Proxy.SocksPort.Value = NetworkSettings.Proxy.SocksPort.Default;

@@ -1330,6 +1330,9 @@ Save the settings anyway?</value>
   <data name="Ui_Proxy_UseForAllProtocols" xml:space="preserve">
     <value>Use this proxy server for all protocols</value>
   </data>
+  <data name="Ui_Proxy_UseSocks5" xml:space="preserve">
+    <value>Use SOCKS5 (SOCKS4 when unchecked)</value>
+  </data>
   <data name="Ui_Screenshot_PngRecommended" xml:space="preserve">
     <value>PNG (Recommended)</value>
   </data>

@@ -1330,6 +1330,9 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Proxy_UseForAllProtocols" xml:space="preserve">
     <value>모든 프로토콜에서 이 프록시 서버 사용</value>
   </data>
+  <data name="Ui_Proxy_UseSocks5" xml:space="preserve">
+    <value>SOCKS5 사용 (해제하면 SOCKS4)</value>
+  </data>
   <data name="Ui_Screenshot_PngRecommended" xml:space="preserve">
     <value>PNG (권장)</value>
   </data>

@@ -1331,6 +1331,9 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Proxy_UseForAllProtocols" xml:space="preserve">
     <value>すべてのプロトコルでこのプロキシサーバーを使用する</value>
   </data>
+  <data name="Ui_Proxy_UseSocks5" xml:space="preserve">
+    <value>SOCKS5 を使う（オフの場合は SOCKS4）</value>
+  </data>
   <data name="Ui_Screenshot_PngRecommended" xml:space="preserve">
     <value>PNG (推奨)</value>
   </data>

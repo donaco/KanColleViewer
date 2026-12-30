@@ -179,12 +179,12 @@
 					<TextBlock Grid.Row="1"
 							   Grid.Column="0"
 							   TextAlignment="Right">
-						<Run Text="FTP" />
+						<Run Text="SOCKS" />
 						<Run Text=": " />
 					</TextBlock>
 					<controls:PromptTextBox Grid.Row="1"
 										 Grid.Column="1"
-										 Text="{Binding SpecificFtpProxyHost, Mode=TwoWay}"
+										 Text="{Binding SpecificSocksProxyHost, Mode=TwoWay}"
 										 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 					<TextBlock Grid.Row="1"
 							   Grid.Column="3">
@@ -192,37 +192,6 @@
 						<Run Text=": " />
 					</TextBlock>
 					<controls:PromptTextBox Grid.Row="1"
-										 Grid.Column="4"
-										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MaxLength="5">
-						<controls:PromptTextBox.Text>
-							<Binding Path="SpecificFtpProxyPort"
-									 UpdateSourceTrigger="PropertyChanged">
-								<Binding.ValidationRules>
-									<controls:Int32Rule Min="1"
-													 Max="65535"
-													 AllowsEmpty="True" />
-								</Binding.ValidationRules>
-							</Binding>
-						</controls:PromptTextBox.Text>
-					</controls:PromptTextBox>
-
-					<TextBlock Grid.Row="2"
-							   Grid.Column="0"
-							   TextAlignment="Right">
-						<Run Text="SOCKS" />
-						<Run Text=": " />
-					</TextBlock>
-					<controls:PromptTextBox Grid.Row="2"
-										 Grid.Column="1"
-										 Text="{Binding SpecificSocksProxyHost, Mode=TwoWay}"
-										 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<TextBlock Grid.Row="2"
-							   Grid.Column="3">
-						<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-						<Run Text=": " />
-					</TextBlock>
-					<controls:PromptTextBox Grid.Row="2"
 										 Grid.Column="4"
 										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
 										 MaxLength="5">
@@ -237,6 +206,13 @@
 							</Binding>
 						</controls:PromptTextBox.Text>
 					</controls:PromptTextBox>
+
+					<CheckBox Grid.Row="2"
+							  Grid.Column="1"
+							  Grid.ColumnSpan="4"
+							  Content="{Binding [Ui_Proxy_UseSocks5], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+							  Margin="-1,4"
+							  IsChecked="{Binding IsUseSocks5, Mode=TwoWay}" />
 				</Grid>
 			</StackPanel>
 

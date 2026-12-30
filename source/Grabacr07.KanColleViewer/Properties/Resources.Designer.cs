@@ -3185,6 +3185,15 @@ namespace Grabacr07.KanColleViewer.Properties {
                 return ResourceManager.GetString("Ui_Proxy_UseForAllProtocols", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   SOCKS5 を使う（オフの場合は SOCKS4） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        public static string Ui_Proxy_UseSocks5 {
+            get {
+                return ResourceManager.GetString("Ui_Proxy_UseSocks5", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   任務一覧 に類似しているローカライズされた文字列を検索します。

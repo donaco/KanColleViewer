@@ -108,10 +108,19 @@ namespace Grabacr07.KanColleViewer.Models
 					};
 
 				case Grabacr07.KanColleWrapper.ProxyType.SpecificProxy:
+					var address = $"{Settings.NetworkSettings.Proxy.Host.Value}:{Settings.NetworkSettings.Proxy.Port.Value}";
+					// HTTP 欄が空欄で SOCKS 欄を使う設定の場合は、SOCKS プロキシを使います。
+					if (!Settings.NetworkSettings.Proxy.IsUseHttpProxyForAllProtocols.Value
+						&& string.IsNullOrWhiteSpace(Settings.NetworkSettings.Proxy.Host.Value)
+						&& !string.IsNullOrWhiteSpace(Settings.NetworkSettings.Proxy.SocksHost.Value))
+					{
+						var scheme = Settings.NetworkSettings.Proxy.IsUseSocks5.Value ? "socks5" : "socks4";
+						address = $"{scheme}://{Settings.NetworkSettings.Proxy.SocksHost.Value}:{Settings.NetworkSettings.Proxy.SocksPort.Value}";
+					}
 					return new HttpClientHandler
 					{
 						UseProxy = true,
-						Proxy = new WebProxy($"{Settings.NetworkSettings.Proxy.Host.Value}:{Settings.NetworkSettings.Proxy.Port.Value}"),
+						Proxy = new WebProxy(address),
 					};
 
 				case Grabacr07.KanColleWrapper.ProxyType.SystemProxy:
