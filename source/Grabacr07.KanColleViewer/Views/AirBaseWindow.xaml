@@ -336,24 +336,6 @@
 																	</TextBlock.Text>
 																</TextBlock>
 
-																<!-- スロット制空値（搭載数の右横）
-																<TextBlock VerticalAlignment="Center" Margin="0,0,6,0"
-																		   Foreground="#FFD49C0F"
-																		   FontSize="12"
-																		   Text="{Binding SlotAirPower, StringFormat='+{0}'}">
-																	<TextBlock.Style>
-																		<Style TargetType="TextBlock">
-																			<Setter Property="Visibility" Value="Visible" />
-																			<Style.Triggers>
-																				<DataTrigger Binding="{Binding SlotAirPower}" Value="0">
-																					<Setter Property="Visibility" Value="Collapsed" />
-																				</DataTrigger>
-																			</Style.Triggers>
-																		</Style>
-																	</TextBlock.Style>
-																</TextBlock>
-																 -->
-
 																<!-- Cond を四角いタイルとして表示 -->
 																<Border VerticalAlignment="Center" Margin="0,0,4,0" Width="14" Height="14" CornerRadius="0">
 																	<Border.Style>
@@ -379,6 +361,24 @@
 																	<Border BorderThickness="1" BorderBrush="#FF666666" />
 																				</Border>
 
+																<!-- スロット制空値（搭載数の右横） -->
+																<TextBlock VerticalAlignment="Center" Margin="0,0,0,0"
+																		   Foreground="White"
+																		   FontSize="12"
+																		   Width="25"
+																		   Text="{Binding SlotAirPower}">
+																	<TextBlock.Style>
+																		<Style TargetType="TextBlock">
+																			<Setter Property="Visibility" Value="Visible" />
+																			<Style.Triggers>
+																				<DataTrigger Binding="{Binding SlotAirPower}" Value="0">
+																					<Setter Property="Visibility" Value="Collapsed" />
+																				</DataTrigger>
+																			</Style.Triggers>
+																		</Style>
+																	</TextBlock.Style>
+																</TextBlock>
+
 																<!-- 装備アイコン -->
 																<Grid Width="24" Height="24" Margin="2,0">
 																	<kcvc:SlotItemIcon x:Name="EmptySlotIcon" Type="{Binding IconType}" Width="24" Height="24" ToolTipService.ShowDuration="60000">
@@ -393,7 +393,7 @@
 																	</kcvc:SlotItemIcon>
 																	<Rectangle x:Name="TransferOverlay" Fill="Gray" Visibility="Collapsed" IsHitTestVisible="False">
 																		<Rectangle.OpacityMask>
-																			<VisualBrush Visual="{Binding ElementName=EmptySlotIcon}" ViewboxUnits="Absolute" Viewbox="0,0,24,24" />
+																			<VisualBrush Visual="{x:Reference EmptySlotIcon}" ViewboxUnits="Absolute" Viewbox="0,0,24,24" />
 																		</Rectangle.OpacityMask>
 																	</Rectangle>
 																</Grid>
