@@ -319,9 +319,6 @@ namespace Grabacr07.KanColleWrapper
 		/// <summary>艦娘装備系（改装系）の共有状態を保護するロックオブジェクト。</summary>
 		internal readonly object KaisouStateLock = new();
 
-		/// <summary>艦娘のライフサイクル（一覧・解体・補給）関連の共有状態を保護するロックオブジェクト。</summary>
-		internal readonly object ShipStateLock = new();
-
 		// start/next で取得した cellNo をキャッシュ（battle で使用）
 		internal int cachedCellNo = 0;
 

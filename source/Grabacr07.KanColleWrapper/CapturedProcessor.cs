@@ -9,8 +9,6 @@ namespace Grabacr07.KanColleWrapper
 		private readonly object capturedLock = new();
 		private bool capturedStart2;
 		private bool capturedRequireInfo;
-		// lastCapturedAt は現在未使用。将来のタイムアウト検出やデバッグ用途に向けて保持。
-		private DateTime lastCapturedAt = DateTime.MinValue;
 
 		private kcsapi_start2? capturedStart2Data;
 		private kcsapi_require_info? capturedRequireInfoData;
@@ -38,8 +36,6 @@ namespace Grabacr07.KanColleWrapper
 
 			try
 			{
-				var now = DateTime.UtcNow;
-
 				lock (this.capturedLock)
 				{
 					// /api_start2/getData を検出してデシリアライズを試みる
@@ -49,7 +45,6 @@ namespace Grabacr07.KanColleWrapper
 						{
 							this.capturedStart2 = true;
 							this.capturedStart2Data = start2;
-							this.lastCapturedAt = now;
 							Debug.WriteLine("CapturedProcessor: api_start2/getData deserialized.");
 						}
 						else
@@ -65,7 +60,6 @@ namespace Grabacr07.KanColleWrapper
 						{
 							this.capturedRequireInfo = true;
 							this.capturedRequireInfoData = requireInfo;
-							this.lastCapturedAt = now;
 							Debug.WriteLine("CapturedProcessor: api_get_member/require_info deserialized.");
 						}
 						else

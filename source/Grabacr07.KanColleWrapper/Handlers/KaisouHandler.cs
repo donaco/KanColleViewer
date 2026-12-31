@@ -230,7 +230,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 							catch (Exception ex) { LogError("TryHandlePowerup", ex); }
 						}
 
-						// 追加: requestBody にあった api_id_items を「艦 ID のみ」として扱う（Organization.Powerup と同様）。
+						// 追加: requestBody にあった api_id_items を「艦 ID のみ」として扱う。
 						// 装備 ID を直接削除しない（装備解除後の api_unset_list による誤削除防止）。
 						if (apiIdItemsRaw != null && apiIdItemsRaw.Length > 0)
 						{
@@ -542,7 +542,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 
 					lock (this.client.KaisouStateLock)
 					{
-						// RawData.api_slot を置き換えて UpdateSlots() を呼ぶ（Organization.ExchangeSlot と同等）
+						// RawData.api_slot を置き換えて UpdateSlots() を呼ぶ
 						ship.RawData.api_slot = apiSlot;
 						ship.UpdateSlots();
 					}

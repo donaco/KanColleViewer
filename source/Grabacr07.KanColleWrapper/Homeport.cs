@@ -106,11 +106,5 @@ namespace Grabacr07.KanColleWrapper
 			if (this.Admiral == null) return;
 			this.Admiral.Comment = comment;
 		}
-
-		internal void StartConditionCount()
-		{
-			//Observable.Timer(TimeSpan.FromSeconds(10), TimeSpan.FromMinutes(3))
-		}
-
 	}
 }

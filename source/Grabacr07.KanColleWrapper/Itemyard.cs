@@ -138,56 +138,6 @@ namespace Grabacr07.KanColleWrapper
 			this.RaiseSlotItemsChanged();
 		}
 
-		internal void RemoveFromRemodel(kcsapi_remodel_slot source)
-		{
-			if (source.api_use_slot_id != null)
-			{
-				foreach (var id in source.api_use_slot_id)
-				{
-					this.SlotItems.Remove(id);
-				}
-				this.RaiseSlotItemsChanged();
-			}
-		}
-
-		private void CreateItem(kcsapi_createitem source)
-		{
-			if (source.api_create_flag == 1 && source.api_slot_item != null)
-			{
-				this.SlotItems.Add(new SlotItem(source.api_slot_item));
-			}
-			this.RaiseSlotItemsChanged();
-		}
-
-		private void DestroyItem(SvData<kcsapi_destroyitem2> data)
-		{
-			if (data == null || !data.IsSuccess) return;
-
-			try
-			{
-				var ids = data.Request["api_slotitem_ids"];
-				if (string.IsNullOrEmpty(ids)) return;
-				foreach (var x in ids.Split(',').Select(int.Parse))
-				{
-					this.SlotItems.Remove(x);
-				}
-				this.RaiseSlotItemsChanged();
-			}
-			catch (Exception ex)
-			{
-				Debug.WriteLine("装備の破棄に失敗しました: {0}", ex);
-			}
-		}
-
-		private void RemodelSlotItem(kcsapi_remodel_slot source)
-		{
-			if (source.api_after_slot == null) return;
-
-			this.SlotItems[source.api_after_slot.api_id]
-				?.Remodel(source.api_after_slot.api_level, source.api_after_slot.api_slotitem_id);
-		}
-
-
 		internal void RaiseSlotItemsChanged()
 		{
 			this.RaisePropertyChanged(nameof(this.SlotItems));

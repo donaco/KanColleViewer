@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -8,11 +8,6 @@ namespace Grabacr07.KanColleWrapper
 {
 	internal static class Calculator
 	{
-		public static double CalcViewRange(this Fleet fleet)
-		{
-			return ViewRangeCalcLogic.Get(KanColleClient.Current.Settings.ViewRangeCalcType).Calc(new[] { fleet });
-		}
-
 		public static bool IsHeavilyDamage(this LimitedValue hp)
 		{
 			return (hp.Current / (double)hp.Maximum) <= 0.25;

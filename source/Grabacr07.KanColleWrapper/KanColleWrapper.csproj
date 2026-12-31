@@ -25,11 +25,4 @@
     <PackageReference Include="System.Reactive" Version="7.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="KanColleProxy.Endpoints.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>KanColleProxy.Endpoints.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-
 </Project>

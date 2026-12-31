@@ -280,7 +280,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 						}
 						catch (Exception ex) { LogError("TryHandleCreateItem", ex); }
 
-						// 4) Dockyard / CreatedSlotItem 更新（Dockyard.CreateSlotItem と同等の反映）
+						// 4) Dockyard / CreatedSlotItem 更新
 						// kcsapi_createitem の api_slot_item が root 下にある場合、それを使って Dockyard.CreatedSlotItem と Dockyard の更新を促す
 						try
 						{
@@ -293,7 +293,6 @@ namespace Grabacr07.KanColleWrapper.Handlers
 								{
 									try
 									{
-										// Dockyard.CreateSlotItem に相当する処理は内部 private のため簡易に CreatedSlotItem を作る
 										dockyard.CreatedSlotItem = new CreatedSlotItem(createTok);
 									}
 									catch (Exception ex) { LogError("TryHandleCreateItem", ex); }

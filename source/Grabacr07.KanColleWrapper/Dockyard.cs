@@ -81,28 +81,5 @@ namespace Grabacr07.KanColleWrapper
 				this.Docks = new MemberTable<BuildingDock>(source.Select(x => new BuildingDock(x)));
 			}
 		}
-
-		private void GetShip(kcsapi_kdock_getship source)
-		{
-			if (source?.api_kdock != null) this.Update(source.api_kdock);
-		}
-
-		private void ChangeSpeed(SvData svd)
-		{
-			try
-			{
-				// 既存処理（ここでは何もしない）
-			}
-			catch (Exception ex)
-			{
-				System.Diagnostics.Debug.WriteLine("高速建造材使用の解析に失敗しました: {0}", ex);
-			}
-		}
-
-		private void CreateSlotItem(SvData<kcsapi_createitem> svd)
-		{
-			if (svd.Data is null) return;
-			this.CreatedSlotItem = new CreatedSlotItem(svd.Data);
-		}
 	}
 }
