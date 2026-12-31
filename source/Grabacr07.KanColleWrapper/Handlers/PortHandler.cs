@@ -1,6 +1,5 @@
 using Grabacr07.KanColleWrapper.Models;
 using Grabacr07.KanColleWrapper.Models.Raw;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Linq;
 
@@ -44,11 +43,6 @@ namespace Grabacr07.KanColleWrapper.Handlers
 			{
 				if (ApiDataDeserializer.TryDeserializeApiData<kcsapi_port>(normalized, out var port))
 				{
-					// JSON 側も柔軟にパースして api_slot_item 等を探すためのトークンを準備
-					JToken? root = null;
-					JToken? dataTok = null;
-					try { root = JToken.Parse(normalized); dataTok = root["api_data"] ?? root; } catch { root = null; dataTok = null; }
-
 					HandlerHelper.RunOnUi(() =>
 					{
 						try
@@ -74,36 +68,6 @@ namespace Grabacr07.KanColleWrapper.Handlers
 
 							if (port.api_material != null) this.client.Homeport.Materials.Update(port.api_material);
 							if (port.api_useitem != null) this.client.Homeport.Itemyard.Update(port.api_useitem);
-
-							// 追加: JSON に api_slot_item が含まれている場合は Itemyard を更新する（kcsapi_port に未定義のため JToken 経由）
-							try
-							{
-								JToken? slotTok = null;
-								if (dataTok != null)
-								{
-									slotTok = dataTok["api_slot_item"] ?? dataTok.SelectToken("api_slot_item");
-								}
-								// さらに root 直下を試す（念のためのフォールバック）
-								if (slotTok == null && root != null)
-								{
-									slotTok = root["api_slot_item"] ?? root.SelectToken("api_slot_item");
-								}
-
-								if (slotTok != null && slotTok.Type == JTokenType.Array)
-								{
-									try
-									{
-										var slotItems = slotTok.ToObject<kcsapi_slotitem[]>();
-										if (slotItems != null)
-										{
-											this.client.Homeport.Itemyard.Update(slotItems);
-											try { this.client.Homeport?.Itemyard?.RaiseSlotItemsChanged(); } catch { }
-										}
-									}
-									catch (Exception ex) { HandlerHelper.LogError("TryHandlePort", ex); }
-								}
-							}
-							catch (Exception ex) { HandlerHelper.LogError("TryHandlePort", ex); }
 
 							// UI バインディングが更新されないケースに備え、明示的に通知を出す
 							try

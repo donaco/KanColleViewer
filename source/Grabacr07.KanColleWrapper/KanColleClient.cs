@@ -397,10 +397,17 @@ namespace Grabacr07.KanColleWrapper
 						&& trimmed[0] == '{'
 						&& trimmed.Contains("\"api_result\""))
 					{
-						var token = Newtonsoft.Json.Linq.JToken.Parse(trimmed).SelectToken("api_result");
-						if (token != null)
+						// 全体を解析せず、直下の api_result までだけ読む（母港のような大きいデータで高速化）
+						using var reader = new Newtonsoft.Json.JsonTextReader(new System.IO.StringReader(trimmed));
+						while (reader.Read())
 						{
-							if (int.TryParse(token.ToString(), out var apiResult) && apiResult != 1) return;
+							if (reader.Depth == 1
+								&& reader.TokenType == Newtonsoft.Json.JsonToken.PropertyName
+								&& (string?)reader.Value == "api_result")
+							{
+								if (reader.Read() && int.TryParse(reader.Value?.ToString(), out var apiResult) && apiResult != 1) return;
+								break;
+							}
 						}
 					}
 				}

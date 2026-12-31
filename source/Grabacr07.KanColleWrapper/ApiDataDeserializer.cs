@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
+using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Text;
 using Newtonsoft.Json;
@@ -10,6 +11,13 @@ namespace Grabacr07.KanColleWrapper
 {
 	public static class ApiDataDeserializer
 	{
+		[DataContract]
+		private sealed class ApiResponse<T>
+		{
+			[DataMember]
+			public T? api_data { get; set; }
+		}
+
 		/// <summary>
 		/// レスポンスボディから svdata を抽出して、api_data 部分をデシリアライズします。
 		/// 成功時に true を返し out にデシリアライズ結果をセットします。
@@ -24,6 +32,26 @@ namespace Grabacr07.KanColleWrapper
 				if (string.IsNullOrEmpty(json))
 				{
 					return false;
+				}
+
+				// 高速化: まず JSON を1回読むだけで api_data を取り出す。
+				// 失敗した場合や api_data が無い場合は、下の従来の方法で処理する。
+				if (default(T) is null)
+				{
+					try
+					{
+						var serializer = new DataContractJsonSerializer(typeof(ApiResponse<T>));
+						using var ms = new MemoryStream(Encoding.UTF8.GetBytes(json));
+						if (serializer.ReadObject(ms) is ApiResponse<T> { api_data: { } data })
+						{
+							result = data;
+							return true;
+						}
+					}
+					catch (Exception ex)
+					{
+						System.Diagnostics.Debug.WriteLine("TryDeserializeApiData: direct read failed: " + ex.Message);
+					}
 				}
 
 				// Newtonsoft.Json でパースして api_data を取り出す
