@@ -107,8 +107,32 @@ namespace Grabacr07.KanColleViewer.ViewModels
 
 		private void InitializeFleets()
 		{
+			var previousFleets = this.allFleets;
 			this.allFleets = KanColleClient.Current.Homeport.Organization.Fleets.Select(kvp => new FleetViewModel(kvp.Value)).ToArray();
 			this.UpdateFleets();
+
+			foreach (var fleet in previousFleets) fleet.Dispose();
+		}
+
+		protected override void Dispose(bool disposing)
+		{
+			if (disposing)
+			{
+				var fleetViewModels = this.allFleets
+					.Concat(this.Fleets.OfType<FleetViewModel>())
+					.Distinct()
+					.ToArray();
+				var combinedFleetViewModels = this.Fleets.OfType<CombinedFleetViewModel>().ToArray();
+
+				this.SelectedFleet = null;
+				this.Fleets = Array.Empty<ItemViewModel>();
+				this.allFleets = Array.Empty<FleetViewModel>();
+
+				foreach (var fleet in combinedFleetViewModels) fleet.Dispose();
+				foreach (var fleet in fleetViewModels) fleet.Dispose();
+			}
+
+			base.Dispose(disposing);
 		}
 
 		#region 艦隊表示の更新
