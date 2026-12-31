@@ -100,6 +100,23 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 		}
 
 		/// <summary>
+		/// 外部サービス「艦ろぐ」との連携に関する設定です。
+		/// </summary>
+		public class Kanlog
+		{
+			/// <summary>
+			/// ドロップ情報を艦ろぐへ送信するかどうかです。
+			/// </summary>
+			public static SerializableProperty<bool> IsEnabled { get; }
+				= new SerializableProperty<bool>(GetKey(), Providers.Local, false);
+
+			private static string GetKey([CallerMemberName] string propertyName = "")
+			{
+				return nameof(NetworkSettings) + "." + nameof(Kanlog) + "." + propertyName;
+			}
+		}
+
+		/// <summary>
 		/// ホスト名または IP アドレスの形式かを判定します。
 		/// </summary>
 		public static bool IsValidHostFormat(string host)

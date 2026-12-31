@@ -1302,6 +1302,12 @@ The network settings have not been saved.</value>
   <data name="Ui_Proxy_Relay_Description" xml:space="preserve">
     <value>KanColleViewer's built-in relay proxy forwards traffic to external tools.</value>
   </data>
+  <data name="Ui_Kanlog_Description" xml:space="preserve">
+    <value>Sends dropped ships and items, the map, the enemy fleet and related details to the external service Kanlog (https://kanlog.info/). Takes effect as soon as you save.</value>
+  </data>
+  <data name="Ui_Kanlog_Enable" xml:space="preserve">
+    <value>Send drop data to Kanlog</value>
+  </data>
   <data name="Ui_Proxy_Relay_Enable" xml:space="preserve">
     <value>Relay traffic to external tools</value>
   </data>
@@ -1351,6 +1357,9 @@ Save the settings anyway?</value>
   <data name="Ui_Settings_DeveloperTools_Description" xml:space="preserve">
     <value>Open the developer tools in a pop-up window in the embedded browser.</value>
   </data>
+  <data name="Ui_Settings_ExternalIntegration" xml:space="preserve">
+    <value>External Integration</value>
+  </data>
   <data name="Ui_Settings_Plugins" xml:space="preserve">
     <value>Plugins</value>
   </data>
@@ -1373,7 +1382,7 @@ Save the settings anyway?</value>
     <value>Success</value>
   </data>
   <data name="Ui_Start_Description" xml:space="preserve">
-    <value>The game runs in the built-in Chromium-based web browser. KanColleViewer is designed not to burden the game servers; it does not alter communications, send information to the servers, or use macros or cheats.</value>
+    <value>The game runs in the built-in Chromium-based web browser. KanColleViewer is designed not to burden the game servers; it does not alter communications, send information to the game servers, or use macros or cheats.</value>
   </data>
   <data name="Ui_StateDetail_Expedition" xml:space="preserve">
     <value>On an expedition</value>

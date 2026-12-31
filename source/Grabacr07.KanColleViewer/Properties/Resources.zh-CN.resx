@@ -1302,6 +1302,12 @@
   <data name="Ui_Proxy_Relay_Description" xml:space="preserve">
     <value>KanColleViewer 内置的中继代理会将流量转发至外部工具。</value>
   </data>
+  <data name="Ui_Kanlog_Description" xml:space="preserve">
+    <value>将掉落的舰娘和道具、海域、敌方编队等信息发送到外部服务 Kanlog (https://kanlog.info/)。保存后立即生效。</value>
+  </data>
+  <data name="Ui_Kanlog_Enable" xml:space="preserve">
+    <value>向 Kanlog 发送掉落信息</value>
+  </data>
   <data name="Ui_Proxy_Relay_Enable" xml:space="preserve">
     <value>将流量转发至外部工具</value>
   </data>
@@ -1351,6 +1357,9 @@
   <data name="Ui_Settings_DeveloperTools_Description" xml:space="preserve">
     <value>在内嵌浏览器中以弹出窗口打开开发者工具。</value>
   </data>
+  <data name="Ui_Settings_ExternalIntegration" xml:space="preserve">
+    <value>外部集成</value>
+  </data>
   <data name="Ui_Settings_Plugins" xml:space="preserve">
     <value>插件</value>
   </data>
@@ -1373,7 +1382,7 @@
     <value>成功</value>
   </data>
   <data name="Ui_Start_Description" xml:space="preserve">
-    <value>游戏运行于内置的 Chromium 浏览器中。KanColleViewer 旨在避免给游戏服务器造成负担；它不会更改通信内容、向服务器发送信息，也不使用宏或作弊程序。</value>
+    <value>游戏运行于内置的 Chromium 浏览器中。KanColleViewer 旨在避免给游戏服务器造成负担；它不会更改通信内容、向游戏服务器发送信息，也不使用宏或作弊程序。</value>
   </data>
   <data name="Ui_StateDetail_Expedition" xml:space="preserve">
     <value>远征中</value>

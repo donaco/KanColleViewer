@@ -251,6 +251,25 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 
 		#endregion
 
+		#region IsKanlogEnabled 変更通知プロパティ
+
+		private bool _IsKanlogEnabled;
+
+		public bool IsKanlogEnabled
+		{
+			get { return this._IsKanlogEnabled; }
+			set
+			{
+				if (this._IsKanlogEnabled != value)
+				{
+					this._IsKanlogEnabled = value;
+					this.RaisePropertyChanged();
+				}
+			}
+		}
+
+		#endregion
+
 		private static bool TryParsePort(string value, out ushort port)
 			=> ushort.TryParse(value, out port) && port != 0;
 
@@ -317,6 +336,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			NetworkSettings.Relay.IsEnabled.Subscribe(x => this.IsRelayEnabled = x).AddTo(this);
 			NetworkSettings.Relay.UpstreamHost.Subscribe(x => this.RelayUpstreamHost = x).AddTo(this);
 			NetworkSettings.Relay.UpstreamPort.Subscribe(x => this.RelayUpstreamPort = x.ToString()).AddTo(this);
+			NetworkSettings.Kanlog.IsEnabled.Subscribe(x => this.IsKanlogEnabled = x).AddTo(this);
 		}
 
 		public void Apply()
@@ -370,6 +390,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			NetworkSettings.Relay.IsEnabled.Value = this.IsRelayEnabled;
 			NetworkSettings.Relay.UpstreamHost.Value = this.RelayUpstreamHost;
 			if (isRelayPortValid) NetworkSettings.Relay.UpstreamPort.Value = relayPort;
+			NetworkSettings.Kanlog.IsEnabled.Value = this.IsKanlogEnabled;
 			this.RevertToSavedSettings();    // Parse 結果書き戻し
 		}
 
@@ -392,6 +413,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 			this.IsRelayEnabled = NetworkSettings.Relay.IsEnabled;
 			this.RelayUpstreamHost = NetworkSettings.Relay.UpstreamHost;
 			this.RelayUpstreamPort = NetworkSettings.Relay.UpstreamPort.Value.ToString();
+			this.IsKanlogEnabled = NetworkSettings.Kanlog.IsEnabled;
 		}
 
 		private void IsUseHttpProxyForAllProtocolsChanged()

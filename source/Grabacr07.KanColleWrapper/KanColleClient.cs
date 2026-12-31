@@ -420,7 +420,11 @@ namespace Grabacr07.KanColleWrapper
 					|| path == "/kcsapi/api_req_battle_midnight/battleresult"
 					|| path == "/kcsapi/api_req_practice/battle_result"
 					|| path == "/kcsapi/api_req_mission/result"
-					|| path == "/kcsapi/api_req_quest/clearitemget")
+					|| path == "/kcsapi/api_req_quest/clearitemget"
+					// 戦闘開始の各 API (艦ろぐ連携で敵の編成と陣形を使います)
+					|| path.StartsWith("/kcsapi/api_req_sortie/")
+					|| path.StartsWith("/kcsapi/api_req_battle_midnight/")
+					|| path.StartsWith("/kcsapi/api_req_combined_battle/"))
 				{
 					try
 					{

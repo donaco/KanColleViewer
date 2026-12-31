@@ -25,238 +25,258 @@
 	</UserControl.Resources>
 
 	<StackPanel>
-		<TextBlock Text="{Binding Resources.Settings_Proxy, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-				   Style="{DynamicResource SettingsHeaderTextStyleKey}" />
+		<!-- プロキシ設定 -->
+		<StackPanel>
+			<TextBlock Text="{Binding Resources.Settings_Proxy, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+					   Style="{DynamicResource SettingsHeaderTextStyleKey}" />
 
-		<StackPanel Margin="20,0,0,0">
-			<RadioButton x:Name="CheckDirectAccess"
-						 GroupName="ProxySettings"
-						 Content="{Binding [Ui_Proxy_Direct], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-						 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=DirectAccess}" />
-
-			<TextBlock Style="{DynamicResource DetailTextStyleKey}"
-					   IsEnabled="{Binding ProxyType, Mode=OneWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=DirectAccess}"
-					   Margin="20,2,0,0">
-					<Run Text="{Binding [Ui_Proxy_Direct_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-			</TextBlock>
-
-			<Border Height="8" />
-			<RadioButton x:Name="CheckUseSystemProxy"
-						 GroupName="ProxySettings"
-						 Content="{Binding [Ui_Proxy_System], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-						 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SystemProxy}" />
-
-			<TextBlock Style="{DynamicResource DetailTextStyleKey}"
-					   IsEnabled="{Binding ProxyType, Mode=OneWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SystemProxy}"
-					   Margin="20,2,0,0">
-					<Run Text="{Binding [Ui_Proxy_System_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-			</TextBlock>
-
-			<Border Height="8" />
-			<RadioButton x:Name="CheckUseSpecificProxy"
-						 GroupName="ProxySettings"
-						 Content="{Binding [Ui_Proxy_Specific], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-						 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SpecificProxy}" />
-
-			<StackPanel IsEnabled="{Binding ProxyType, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SpecificProxy}"
-						Margin="20,0,0,0"
-						Grid.IsSharedSizeScope="True">
-				<StackPanel.Resources>
-					<Style TargetType="{x:Type controls:PromptTextBox}">
-						<Setter Property="Margin"
-								Value="0,3" />
-					</Style>
-				</StackPanel.Resources>
+			<StackPanel Margin="20,0,0,0">
+				<RadioButton x:Name="CheckDirectAccess"
+							 GroupName="ProxySettings"
+							 Content="{Binding [Ui_Proxy_Direct], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+							 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=DirectAccess}" />
 
 				<TextBlock Style="{DynamicResource DetailTextStyleKey}"
-						   Margin="0,2">
-						<Run Text="{Binding [Ui_Proxy_Specific_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<LineBreak />
-						<Run Text="{Binding [Ui_Proxy_Specific_Host_Notice], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+						   IsEnabled="{Binding ProxyType, Mode=OneWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=DirectAccess}"
+						   Margin="20,2,0,0">
+						<Run Text="{Binding [Ui_Proxy_Direct_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 				</TextBlock>
 
-				<Grid>
+				<Border Height="8" />
+				<RadioButton x:Name="CheckUseSystemProxy"
+							 GroupName="ProxySettings"
+							 Content="{Binding [Ui_Proxy_System], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+							 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SystemProxy}" />
+
+				<TextBlock Style="{DynamicResource DetailTextStyleKey}"
+						   IsEnabled="{Binding ProxyType, Mode=OneWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SystemProxy}"
+						   Margin="20,2,0,0">
+						<Run Text="{Binding [Ui_Proxy_System_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+				</TextBlock>
+
+				<Border Height="8" />
+				<RadioButton x:Name="CheckUseSpecificProxy"
+							 GroupName="ProxySettings"
+							 Content="{Binding [Ui_Proxy_Specific], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+							 IsChecked="{Binding ProxyType, Mode=TwoWay, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SpecificProxy}" />
+
+				<StackPanel IsEnabled="{Binding ProxyType, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=SpecificProxy}"
+							Margin="20,0,0,0"
+							Grid.IsSharedSizeScope="True">
+					<StackPanel.Resources>
+						<Style TargetType="{x:Type controls:PromptTextBox}">
+							<Setter Property="Margin"
+									Value="0,3" />
+						</Style>
+					</StackPanel.Resources>
+
+					<TextBlock Style="{DynamicResource DetailTextStyleKey}"
+							   Margin="0,2">
+							<Run Text="{Binding [Ui_Proxy_Specific_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+						<LineBreak />
+							<Run Text="{Binding [Ui_Proxy_Specific_Host_Notice], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+					</TextBlock>
+
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="Auto"
+											  SharedSizeGroup="Col0" />
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition Width="15"
+											  SharedSizeGroup="Col2" />
+							<ColumnDefinition Width="Auto"
+											  SharedSizeGroup="Col3" />
+							<ColumnDefinition Width="60"
+											  SharedSizeGroup="Col4" />
+						</Grid.ColumnDefinitions>
+						<Grid.RowDefinitions>
+							<RowDefinition Height="Auto" />
+							<RowDefinition Height="Auto" />
+						</Grid.RowDefinitions>
+
+						<TextBlock Grid.Row="0"
+								   Grid.Column="0"
+								   TextAlignment="Right">
+							<Run Text="HTTP" />
+							<Run Text=": " />
+						</TextBlock>
+						<controls:PromptTextBox Grid.Row="0"
+											 Grid.Column="1"
+											 Text="{Binding SpecificHttpProxyHost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+						<TextBlock Grid.Row="0"
+								   Grid.Column="3">
+							<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+							<Run Text=": " />
+						</TextBlock>
+						<controls:PromptTextBox Grid.Row="0"
+											 Grid.Column="4"
+											 Text="{Binding SpecificHttpProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+											 MaxLength="5" />
+
+						<CheckBox Grid.Row="1"
+								  Grid.Column="1"
+								  Grid.ColumnSpan="3"
+								  Content="{Binding [Ui_Proxy_UseForAllProtocols], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+								  Margin="-1,4"
+								  IsChecked="{Binding IsUseHttpProxyForAllProtocols, Mode=TwoWay}" />
+					</Grid>
+
+					<Grid IsEnabled="{Binding IsUseHttpProxyForAllProtocols, Converter={StaticResource ReverseBooleanConverter}}">
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition SharedSizeGroup="Col0" />
+							<ColumnDefinition Width="*" />
+							<ColumnDefinition SharedSizeGroup="Col2" />
+							<ColumnDefinition SharedSizeGroup="Col3" />
+							<ColumnDefinition SharedSizeGroup="Col4" />
+						</Grid.ColumnDefinitions>
+						<Grid.RowDefinitions>
+							<RowDefinition Height="Auto" />
+							<RowDefinition Height="Auto" />
+							<RowDefinition Height="Auto" />
+						</Grid.RowDefinitions>
+
+						<TextBlock Grid.Row="0"
+								   Grid.Column="0"
+								   TextAlignment="Right">
+							<Run Text="HTTPS" />
+							<Run Text=": " />
+						</TextBlock>
+						<controls:PromptTextBox Grid.Row="0"
+											 Grid.Column="1"
+											 Text="{Binding SpecificHttpsProxyHost, Mode=TwoWay}"
+											 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+						<TextBlock Grid.Row="0"
+								   Grid.Column="3">
+							<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+							<Run Text=": " />
+						</TextBlock>
+						<controls:PromptTextBox Grid.Row="0"
+											 Grid.Column="4"
+											 Text="{Binding SpecificHttpsProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+											 MaxLength="5" />
+
+						<TextBlock Grid.Row="1"
+								   Grid.Column="0"
+								   TextAlignment="Right">
+							<Run Text="SOCKS" />
+							<Run Text=": " />
+						</TextBlock>
+						<controls:PromptTextBox Grid.Row="1"
+											 Grid.Column="1"
+											 Text="{Binding SpecificSocksProxyHost, Mode=TwoWay}"
+											 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+						<TextBlock Grid.Row="1"
+								   Grid.Column="3">
+							<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+							<Run Text=": " />
+						</TextBlock>
+						<controls:PromptTextBox Grid.Row="1"
+											 Grid.Column="4"
+											 Text="{Binding SpecificSocksProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+											 MaxLength="5" />
+
+						<CheckBox Grid.Row="2"
+								  Grid.Column="1"
+								  Grid.ColumnSpan="4"
+								  Content="{Binding [Ui_Proxy_UseSocks5], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+								  Margin="-1,4"
+								  IsChecked="{Binding IsUseSocks5, Mode=TwoWay}" />
+					</Grid>
+				</StackPanel>
+			</StackPanel>
+		</StackPanel>
+
+		<!-- 外部連携 -->
+		<StackPanel>
+			<Border Height="16" />
+			<TextBlock Text="{Binding [Ui_Settings_ExternalIntegration], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+					   Style="{DynamicResource SettingsHeaderTextStyleKey}" />
+
+			<StackPanel Margin="20,0,0,0">
+				<CheckBox Content="{Binding [Ui_Kanlog_Enable], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+						  IsChecked="{Binding IsKanlogEnabled, Mode=TwoWay}" />
+
+				<TextBlock Style="{DynamicResource DetailTextStyleKey}"
+						   TextWrapping="Wrap"
+						   Margin="20,2">
+					<Run Text="{Binding [Ui_Kanlog_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+				</TextBlock>
+
+				<Border Height="8" />
+				<CheckBox x:Name="CheckRelayEnabled"
+						  Content="{Binding [Ui_Proxy_Relay_Enable], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+						  IsChecked="{Binding IsRelayEnabled, Mode=TwoWay}" />
+
+				<TextBlock Style="{DynamicResource DetailTextStyleKey}"
+						   IsEnabled="{Binding IsRelayEnabled}"
+						   Margin="20,2">
+					<Run Text="{Binding [Ui_Proxy_Relay_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+				</TextBlock>
+
+				<TextBlock Style="{DynamicResource DetailTextStyleKey}"
+						   Visibility="{Binding IsRelayEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
+						   TextWrapping="Wrap"
+						   Margin="20,2">
+					<Run Text="{Binding [Ui_Proxy_Relay_ProxyNotUsed], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+				</TextBlock>
+
+				<Grid IsEnabled="{Binding IsRelayEnabled}"
+					  Margin="20,4,0,0">
 					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="Auto"
-										  SharedSizeGroup="Col0" />
+						<ColumnDefinition Width="Auto" />
 						<ColumnDefinition Width="*" />
-						<ColumnDefinition Width="15"
-										  SharedSizeGroup="Col2" />
-						<ColumnDefinition Width="Auto"
-										  SharedSizeGroup="Col3" />
-						<ColumnDefinition Width="60"
-										  SharedSizeGroup="Col4" />
+						<ColumnDefinition Width="15" />
+						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="60" />
 					</Grid.ColumnDefinitions>
-					<Grid.RowDefinitions>
-						<RowDefinition Height="Auto" />
-						<RowDefinition Height="Auto" />
-					</Grid.RowDefinitions>
 
-					<TextBlock Grid.Row="0"
-							   Grid.Column="0"
-							   TextAlignment="Right">
-						<Run Text="HTTP" />
+					<TextBlock Grid.Column="0"
+							   TextAlignment="Right"
+							   VerticalAlignment="Center">
+						<Run Text="{Binding [Ui_Proxy_Relay_Host], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 						<Run Text=": " />
 					</TextBlock>
-					<controls:PromptTextBox Grid.Row="0"
-										 Grid.Column="1"
-										 Text="{Binding SpecificHttpProxyHost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-										 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<TextBlock Grid.Row="0"
-							   Grid.Column="3">
-						<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+
+					<controls:PromptTextBox Grid.Column="1"
+											 Text="{Binding RelayUpstreamHost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+					<TextBlock Grid.Column="3"
+							   TextAlignment="Right"
+							   VerticalAlignment="Center">
+							<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
 						<Run Text=": " />
 					</TextBlock>
-					<controls:PromptTextBox Grid.Row="0"
-										 Grid.Column="4"
-										 Text="{Binding SpecificHttpProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MaxLength="5" />
 
-					<CheckBox Grid.Row="1"
-							  Grid.Column="1"
-							  Grid.ColumnSpan="3"
-							  Content="{Binding [Ui_Proxy_UseForAllProtocols], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-							  Margin="-1,4"
-							  IsChecked="{Binding IsUseHttpProxyForAllProtocols, Mode=TwoWay}" />
-				</Grid>
-
-				<Grid IsEnabled="{Binding IsUseHttpProxyForAllProtocols, Converter={StaticResource ReverseBooleanConverter}}">
-					<Grid.ColumnDefinitions>
-						<ColumnDefinition SharedSizeGroup="Col0" />
-						<ColumnDefinition Width="*" />
-						<ColumnDefinition SharedSizeGroup="Col2" />
-						<ColumnDefinition SharedSizeGroup="Col3" />
-						<ColumnDefinition SharedSizeGroup="Col4" />
-					</Grid.ColumnDefinitions>
-					<Grid.RowDefinitions>
-						<RowDefinition Height="Auto" />
-						<RowDefinition Height="Auto" />
-						<RowDefinition Height="Auto" />
-					</Grid.RowDefinitions>
-
-					<TextBlock Grid.Row="0"
-							   Grid.Column="0"
-							   TextAlignment="Right">
-						<Run Text="HTTPS" />
-						<Run Text=": " />
-					</TextBlock>
-					<controls:PromptTextBox Grid.Row="0"
-										 Grid.Column="1"
-										 Text="{Binding SpecificHttpsProxyHost, Mode=TwoWay}"
-										 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<TextBlock Grid.Row="0"
-							   Grid.Column="3">
-						<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-						<Run Text=": " />
-					</TextBlock>
-					<controls:PromptTextBox Grid.Row="0"
-										 Grid.Column="4"
-										 Text="{Binding SpecificHttpsProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MaxLength="5" />
-
-					<TextBlock Grid.Row="1"
-							   Grid.Column="0"
-							   TextAlignment="Right">
-						<Run Text="SOCKS" />
-						<Run Text=": " />
-					</TextBlock>
-					<controls:PromptTextBox Grid.Row="1"
-										 Grid.Column="1"
-										 Text="{Binding SpecificSocksProxyHost, Mode=TwoWay}"
-										 Prompt="{Binding Resources.Settings_Proxy_Host, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<TextBlock Grid.Row="1"
-							   Grid.Column="3">
-						<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-						<Run Text=": " />
-					</TextBlock>
-					<controls:PromptTextBox Grid.Row="1"
-										 Grid.Column="4"
-										 Text="{Binding SpecificSocksProxyPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-										 Prompt="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MaxLength="5" />
-
-					<CheckBox Grid.Row="2"
-							  Grid.Column="1"
-							  Grid.ColumnSpan="4"
-							  Content="{Binding [Ui_Proxy_UseSocks5], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-							  Margin="-1,4"
-							  IsChecked="{Binding IsUseSocks5, Mode=TwoWay}" />
+					<controls:PromptTextBox Grid.Column="4"
+											 Text="{Binding RelayUpstreamPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+											 MaxLength="5" />
 				</Grid>
 			</StackPanel>
+		</StackPanel>
 
-			<Border Height="8" />
-			<Rectangle Style="{DynamicResource SeparatorStyleKey}" />
-			<Border Height="8" />
-			<CheckBox x:Name="CheckRelayEnabled"
-					  Content="{Binding [Ui_Proxy_Relay_Enable], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-					  IsChecked="{Binding IsRelayEnabled, Mode=TwoWay}" />
+		<!-- 保存・キャンセル (プロキシ設定と外部連携の両方が対象) -->
+		<Border Height="8" />
+		<StackPanel Orientation="Horizontal"
+					HorizontalAlignment="Right">
+			<TextBlock Text="{Binding [Ui_Settings_RestartRequired], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+					   Style="{DynamicResource DetailTextStyleKey}"
+					   Margin="16,8" />
 
-			<TextBlock Style="{DynamicResource DetailTextStyleKey}"
-					   IsEnabled="{Binding IsRelayEnabled}"
-					   Margin="20,2">
-				<Run Text="{Binding [Ui_Proxy_Relay_Description], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-			</TextBlock>
-
-			<TextBlock Style="{DynamicResource DetailTextStyleKey}"
-					   Visibility="{Binding IsRelayEnabled, Converter={StaticResource BooleanToVisibilityConverter}}"
-					   TextWrapping="Wrap"
-					   Margin="20,2">
-				<Run Text="{Binding [Ui_Proxy_Relay_ProxyNotUsed], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-			</TextBlock>
-
-			<Grid IsEnabled="{Binding IsRelayEnabled}"
-				  Margin="20,4,0,0">
-				<Grid.ColumnDefinitions>
-					<ColumnDefinition Width="Auto" />
-					<ColumnDefinition Width="*" />
-					<ColumnDefinition Width="15" />
-					<ColumnDefinition Width="Auto" />
-					<ColumnDefinition Width="60" />
-				</Grid.ColumnDefinitions>
-
-				<TextBlock Grid.Column="0"
-						   TextAlignment="Right"
-						   VerticalAlignment="Center">
-					<Run Text="{Binding [Ui_Proxy_Relay_Host], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<Run Text=": " />
-				</TextBlock>
-
-				<controls:PromptTextBox Grid.Column="1"
-										 Text="{Binding RelayUpstreamHost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-
-				<TextBlock Grid.Column="3"
-						   TextAlignment="Right"
-						   VerticalAlignment="Center">
-						<Run Text="{Binding Resources.Settings_Proxy_Port, Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-					<Run Text=": " />
-				</TextBlock>
-
-				<controls:PromptTextBox Grid.Column="4"
-										 Text="{Binding RelayUpstreamPort, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-										 MaxLength="5" />
-			</Grid>
-
-			<Border Height="8" />
-			<StackPanel Orientation="Horizontal"
-						HorizontalAlignment="Right">
-				<TextBlock Text="{Binding [Ui_Settings_RestartRequired], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-						   Style="{DynamicResource DetailTextStyleKey}"
-						   Margin="16,8" />
-
-				<metro2:CallMethodButton MethodTarget="{Binding}"
-										 MethodName="Apply"
-										 Content="{Binding [Ui_Action_Save], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MinWidth="110"
-										 Padding="16,6" />
-				<Border Width="8" />
-				<metro2:CallMethodButton MethodTarget="{Binding}"
-										 MethodName="Cancel"
-										 Content="{Binding [Ui_Action_Cancel], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-										 MinWidth="110"
-										 Padding="16,6" />
-			</StackPanel>
+			<metro2:CallMethodButton MethodTarget="{Binding}"
+									 MethodName="Apply"
+									 Content="{Binding [Ui_Action_Save], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+									 MinWidth="110"
+									 Padding="16,6" />
+			<Border Width="8" />
+			<metro2:CallMethodButton MethodTarget="{Binding}"
+									 MethodName="Cancel"
+									 Content="{Binding [Ui_Action_Cancel], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+									 MinWidth="110"
+									 Padding="16,6" />
 		</StackPanel>
 
 		<!-- 開発者向けオプション -->

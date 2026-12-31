@@ -112,6 +112,7 @@ namespace Grabacr07.KanColleViewer
 				GeneralSettings.Culture.Subscribe(x => ResourceService.Current.ChangeCulture(x)).AddTo(this);
 				KanColleClient.Current.Settings = new KanColleSettings();
 				this.compositeDisposable.Add(SenkaService.Current);
+				this.compositeDisposable.Add(KanlogService.Current);
 
 				AppThemeService.Current.Register(this, AppAccent.Purple, GeneralSettings.Theme.Value);
 				GeneralSettings.Theme.Subscribe(x => AppThemeService.Current.ChangeTheme(x)).AddTo(this);

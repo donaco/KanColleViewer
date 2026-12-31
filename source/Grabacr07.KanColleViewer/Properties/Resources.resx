@@ -1287,6 +1287,12 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Proxy_HttpsOrSocksHostRequired" xml:space="preserve">
     <value>指定プロキシの HTTPS 欄か SOCKS 欄にホスト名または IP アドレスを入力してください。通信設定は保存していません。</value>
   </data>
+  <data name="Ui_Kanlog_Description" xml:space="preserve">
+    <value>ドロップした艦娘・アイテム、海域、敵の編成などを、外部サービス「艦ろぐ」(https://kanlog.info/) へ送信します。保存するとすぐに反映されます。</value>
+  </data>
+  <data name="Ui_Kanlog_Enable" xml:space="preserve">
+    <value>艦ろぐへドロップ情報を送信する</value>
+  </data>
   <data name="Ui_Proxy_InvalidHost" xml:space="preserve">
     <value>「{0}」の欄の入力が正しくありません。
 ホスト名または IP アドレスだけを入力してください（例: localhost、192.168.1.10、[::1]）。
@@ -1352,6 +1358,9 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Settings_DeveloperTools_Description" xml:space="preserve">
     <value>埋め込みブラウザーに開発者ツールをポップアップ表示します。</value>
   </data>
+  <data name="Ui_Settings_ExternalIntegration" xml:space="preserve">
+    <value>外部連携</value>
+  </data>
   <data name="Ui_Settings_Plugins" xml:space="preserve">
     <value>プラグイン</value>
   </data>
@@ -1374,7 +1383,7 @@ WebView2 フォルダーと親フォルダーは削除しません。
     <value>成功</value>
   </data>
   <data name="Ui_Start_Description" xml:space="preserve">
-    <value>ゲームは内蔵の Chromium ベース Web ブラウザーで動作します。ゲームサーバーに負荷をかけないよう設計されており、通信内容の変更、サーバーへの情報送信、マクロやチート行為は行いません。</value>
+    <value>ゲームは内蔵の Chromium ベース Web ブラウザーで動作します。ゲームサーバーに負荷をかけないよう設計されており、通信内容の変更、ゲームサーバーへの情報送信、マクロやチート行為は行いません。</value>
   </data>
   <data name="Ui_StateDetail_Expedition" xml:space="preserve">
     <value>遠征中</value>

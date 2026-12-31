@@ -1302,6 +1302,12 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Proxy_Relay_Description" xml:space="preserve">
     <value>KanColleViewer 내장 릴레이 프록시가 외부 도구로 트래픽을 전달합니다.</value>
   </data>
+  <data name="Ui_Kanlog_Description" xml:space="preserve">
+    <value>드롭한 함선·아이템, 해역, 적 편성 등의 정보를 외부 서비스 Kanlog(https://kanlog.info/)로 전송합니다. 저장하면 바로 적용됩니다.</value>
+  </data>
+  <data name="Ui_Kanlog_Enable" xml:space="preserve">
+    <value>Kanlog에 드롭 정보 전송</value>
+  </data>
   <data name="Ui_Proxy_Relay_Enable" xml:space="preserve">
     <value>외부 도구로 트래픽 전달</value>
   </data>
@@ -1351,6 +1357,9 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Settings_DeveloperTools_Description" xml:space="preserve">
     <value>내장 브라우저에서 개발자 도구를 팝업 창으로 엽니다.</value>
   </data>
+  <data name="Ui_Settings_ExternalIntegration" xml:space="preserve">
+    <value>외부 연동</value>
+  </data>
   <data name="Ui_Settings_Plugins" xml:space="preserve">
     <value>플러그인</value>
   </data>
@@ -1373,7 +1382,7 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
     <value>성공</value>
   </data>
   <data name="Ui_Start_Description" xml:space="preserve">
-    <value>게임은 내장 Chromium 기반 웹 브라우저에서 실행됩니다. KanColleViewer는 게임 서버에 부담을 주지 않도록 설계되어 통신을 변경하거나 서버에 정보를 전송하지 않으며, 매크로나 치트를 사용하지 않습니다.</value>
+    <value>게임은 내장 Chromium 기반 웹 브라우저에서 실행됩니다. KanColleViewer는 게임 서버에 부담을 주지 않도록 설계되어 통신을 변경하거나 게임 서버에 정보를 전송하지 않으며, 매크로나 치트를 사용하지 않습니다.</value>
   </data>
   <data name="Ui_StateDetail_Expedition" xml:space="preserve">
     <value>원정 중</value>
