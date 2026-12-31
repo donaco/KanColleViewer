@@ -12,14 +12,6 @@ namespace Grabacr07.KanColleViewer.Plugins
 
 		private readonly IAppNotificationService appNotificationService;
 
-		/// <summary>
-		/// トースト通知機能をサポートしているかどうかを示す値を取得します。
-		/// </summary>
-		/// <returns>
-		/// 動作しているオペレーティング システムが Windows 10 以降で、ホストのトースト通知が利用可能な場合は true。
-		/// </returns>
-		public bool IsSupported => IsWindows10OrLater && this.appNotificationService.IsAvailable;
-
 		public event Action? Activated;
 
 		public event Action<Exception>? ToastFailed;
