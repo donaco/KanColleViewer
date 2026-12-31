@@ -34,10 +34,10 @@ Microsoft Edge WebView2 を使った内蔵ブラウザーで艦これを表示�
 
 ### 動作環境
 * Windows 11
-* Windows 10
+* Windows 10 (非推奨)
 * [Microsoft Edge WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
-※ Windows 10 では JSON データの自動更新は利用できません。最新のデータは、アプリのバージョンアップで反映されます。
+※ Windows 10 では JSON データの自動更新は利用できません。最新のデータは、アプリのVerUPで反映されます。
 
 標準プラグインと必要なDLLは同梱されていますが、
 環境によっては WebView2 Runtime のインストールが必要です。
