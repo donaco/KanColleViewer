@@ -146,7 +146,7 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 			= new SerializableProperty<bool>(GetKey(), Providers.Roaming, false);
 
 		/// <summary>
-		/// 総合タブの艦隊情報に装備アイコンを表示するかどうかを示す設定値を取得します。
+		/// 総合タブの艦隊情報に装備アイコン、燃料・弾薬ゲージを表示するかどうかを示す設定値を取得します。
 		/// </summary>
 		public static SerializableProperty<bool> ShowFleetEquipmentIcons { get; }
 			= new SerializableProperty<bool>(GetKey(), Providers.Roaming, true);

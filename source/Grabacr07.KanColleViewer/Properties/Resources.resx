@@ -1171,7 +1171,7 @@ WebView2 フォルダーと親フォルダーは削除しません。
     <value>航空戦マス・防空戦のみ制空権の情報を表示する</value>
   </data>
   <data name="Ui_Operation_ShowFleetEquipmentIcons" xml:space="preserve">
-    <value>総合タブの艦隊情報に装備アイコンを表示する</value>
+    <value>総合タブの艦隊情報に装備アイコン、燃料・弾薬ゲージを表示する</value>
   </data>
   <data name="Ui_Operation_ShowNextCell" xml:space="preserve">
     <value>次の行き先を表示する（チェックなし: 戦闘開始時に表示）</value>

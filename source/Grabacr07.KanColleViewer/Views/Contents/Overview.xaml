@@ -216,6 +216,8 @@
 												<ColumnDefinition Width="Auto"
 																  SharedSizeGroup="Condition" />
 												<ColumnDefinition Width="Auto"
+																  SharedSizeGroup="Resources" />
+												<ColumnDefinition Width="Auto"
 																  SharedSizeGroup="SlotItems" />
 												<ColumnDefinition Width="Auto"
 																  SharedSizeGroup="ExSlotItem" />
@@ -288,13 +290,35 @@
 												<Run Text="{Binding Ship.Condition, Mode=OneWay}"
 													 Style="{DynamicResource EmphaticTextElementStyleKey}" />
 												<LineBreak />
-												<Run Text="condition"
-													 FontSize="9" />
-											</TextBlock>
+														<Run Text="condition"
+															 FontSize="9" />
+												</TextBlock>
 
-											<ItemsControl Grid.Column="4"
-															  ItemsSource="{Binding Ship.Slots}"
-															  Margin="7,0"
+												<StackPanel Grid.Column="4"
+																Margin="7,0,0,0"
+																VerticalAlignment="Center"
+																Visibility="{Binding Source={x:Static settings:KanColleSettings.ShowFleetEquipmentIcons}, Path=Value, Converter={StaticResource BooleanToVisibilityConverter}}">
+													<Border Width="45"
+															Height="6"
+															Margin="0,0,0,4"
+															Padding="0"
+															BorderBrush="{DynamicResource BorderBrushKey}"
+															BorderThickness="1">
+														<kcvc:ColorIndicator Height="4" Columns="5" LimitedValue="{Binding Ship.Fuel, Mode=OneWay}" />
+													</Border>
+													<Border Width="45"
+															Height="6"
+															Margin="0"
+															Padding="0"
+															BorderBrush="{DynamicResource BorderBrushKey}"
+															BorderThickness="1">
+														<kcvc:ColorIndicator Height="4" Columns="5" LimitedValue="{Binding Ship.Bull, Mode=OneWay}" />
+													</Border>
+												</StackPanel>
+
+												<ItemsControl Grid.Column="5"
+																				  ItemsSource="{Binding Ship.Slots}"
+																				  Margin="7,0"
 															  VerticalAlignment="Center"
 															  Visibility="{Binding Source={x:Static settings:KanColleSettings.ShowFleetEquipmentIcons}, Path=Value, Converter={StaticResource BooleanToVisibilityConverter}}">
 												<ItemsControl.ItemsPanel>
@@ -304,13 +328,13 @@
 														</ItemsControl.ItemsPanel>
 														<ItemsControl.ItemTemplate>
 															<StaticResource ResourceKey="FleetEquipmentTemplate" />
-														</ItemsControl.ItemTemplate>
-													</ItemsControl>
+																							</ItemsControl.ItemTemplate>
+																						</ItemsControl>
 
-											<DockPanel Grid.Column="5"
-														   VerticalAlignment="Center">
-												<DockPanel.Style>
-													<Style TargetType="{x:Type DockPanel}">
+														<DockPanel Grid.Column="6"
+																						   VerticalAlignment="Center">
+															<DockPanel.Style>
+																<Style TargetType="{x:Type DockPanel}">
 														<Setter Property="Visibility"
 																Value="{Binding Ship.ExSlot.Equipped, Converter={StaticResource BooleanToVisibilityConverter}}" />
 														<Style.Triggers>

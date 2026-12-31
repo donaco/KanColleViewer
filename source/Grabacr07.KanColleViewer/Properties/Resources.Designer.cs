@@ -2835,9 +2835,9 @@ namespace Grabacr07.KanColleViewer.Properties {
                 return ResourceManager.GetString("Ui_Operation_ShowAirSuperiority", resourceCulture);
             }
         }
-        
+
         /// <summary>
-        ///   総合タブの艦隊情報に装備アイコンを表示する に類似しているローカライズされた文字列を検索します。
+        ///   総合タブの艦隊情報に装備アイコン、燃料・弾薬ゲージを表示する に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Ui_Operation_ShowFleetEquipmentIcons {
             get {

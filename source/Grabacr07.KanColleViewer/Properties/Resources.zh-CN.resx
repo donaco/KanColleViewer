@@ -1170,7 +1170,7 @@
     <value>仅在航空战和防空节点显示制空信息</value>
   </data>
   <data name="Ui_Operation_ShowFleetEquipmentIcons" xml:space="preserve">
-    <value>在总览标签页的舰队信息中显示装备图标</value>
+    <value>在总览标签页的舰队信息中显示装备图标、燃料和弹药量表</value>
   </data>
   <data name="Ui_Operation_ShowNextCell" xml:space="preserve">
     <value>显示下一目的地（否则将在战斗开始时显示）</value>

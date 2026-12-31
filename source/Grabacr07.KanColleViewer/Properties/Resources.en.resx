@@ -1170,7 +1170,7 @@ Details: {1}</value>
     <value>Show air superiority information only for air battle and air defense nodes</value>
   </data>
   <data name="Ui_Operation_ShowFleetEquipmentIcons" xml:space="preserve">
-    <value>Show equipment icons in fleet info on the Overview tab</value>
+    <value>Show equipment icons and fuel and ammunition gauges in fleet info on the Overview tab</value>
   </data>
   <data name="Ui_Operation_ShowNextCell" xml:space="preserve">
     <value>Reveal the next destination (otherwise shown when battle starts)</value>
