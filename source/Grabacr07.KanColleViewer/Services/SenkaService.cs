@@ -114,6 +114,24 @@ namespace Grabacr07.KanColleViewer.Services
 			return true;
 		}
 
+		// port の応答は大きいため、戦果の記録に使う api_result と api_basic だけを取り出す (メモリ確保を減らす)。
+		private static JObject ParsePortSummary(string body)
+		{
+			using var document = JsonDocument.Parse(body);
+			var source = document.RootElement;
+			var root = new JObject();
+			if (source.TryGetProperty("api_result", out var result))
+				root["api_result"] = JToken.Parse(result.GetRawText());
+			if (source.TryGetProperty("api_data", out var data) && data.ValueKind == JsonValueKind.Object)
+			{
+				var summary = new JObject();
+				if (data.TryGetProperty("api_basic", out var basic))
+					summary["api_basic"] = JToken.Parse(basic.GetRawText());
+				root["api_data"] = summary;
+			}
+			return root;
+		}
+
 		private void HandleSession(ApiSession session)
 		{
 			var changed = false;
@@ -125,7 +143,9 @@ namespace Grabacr07.KanColleViewer.Services
 			}
 			try
 			{
-				var root = JObject.Parse(session.Response.Body);
+				var root = session.Request.PathAndQuery == "/kcsapi/api_port/port"
+					? ParsePortSummary(session.Response.Body)
+					: JObject.Parse(session.Response.Body);
 				if (root["api_result"]?.Type == JTokenType.Integer && root["api_result"]?.Value<int>() != 1)
 					return;
 				var data = root["api_data"] as JObject ?? throw new InvalidDataException("api_data がありません。");
@@ -289,7 +309,7 @@ namespace Grabacr07.KanColleViewer.Services
 				ShowErrorDialog("戦果の記録を停止しました", $"戦果履歴の{ex.Operation}に失敗したため、記録を停止しました。\nアプリを再起動してください。\n\n{ex.InnerException?.Message}");
 				changed = true;
 			}
-			catch (Exception ex) when (ex is InvalidDataException || ex is Newtonsoft.Json.JsonException
+			catch (Exception ex) when (ex is InvalidDataException || ex is Newtonsoft.Json.JsonException || ex is System.Text.Json.JsonException
 				|| ex is FormatException || ex is InvalidOperationException || ex is OverflowException || ex is ArgumentException)
 			{
 				var notify = false;
