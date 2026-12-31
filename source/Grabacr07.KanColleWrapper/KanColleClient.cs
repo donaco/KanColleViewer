@@ -229,20 +229,19 @@ namespace Grabacr07.KanColleWrapper
 
 			// CapturedProcessor を初期化
 			this.capturedProcessor = new CapturedProcessor(
-				// isStartedProvider
-				() => this.IsStarted,
 				// onInitialized
 				(start2, requireInfo) =>
 				{
 					try
 					{
 						// UI スレッドで Master/Homeport/SetRequireInfo/IsStarted を設定する
+						// 再読み込み時は Homeport を作り直さない（画面側の変更通知の購読が切れないようにするため）
 						if (Application.Current != null)
 						{
 							Application.Current.Dispatcher.Invoke(() =>
 							{
 								this.Master = new Master(start2);
-								this.Homeport = new Homeport();
+								if (!this.IsStarted) this.Homeport = new Homeport();
 								this.SetRequireInfo(requireInfo);
 								this.IsStarted = true;
 							});
@@ -251,7 +250,7 @@ namespace Grabacr07.KanColleWrapper
 						{
 							// UI が存在しない（テスト等）の場合は通常実行
 							this.Master = new Master(start2);
-							this.Homeport = new Homeport();
+							if (!this.IsStarted) this.Homeport = new Homeport();
 							this.SetRequireInfo(requireInfo);
 							this.IsStarted = true;
 						}

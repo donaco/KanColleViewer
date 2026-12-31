@@ -15,17 +15,16 @@ namespace Grabacr07.KanColleWrapper
 		private kcsapi_start2? capturedStart2Data;
 		private kcsapi_require_info? capturedRequireInfoData;
 
-		private readonly Func<bool> isStartedProvider;
 		private readonly Action<kcsapi_start2, kcsapi_require_info> onInitialized;
 
-		public CapturedProcessor(Func<bool> isStartedProvider, Action<kcsapi_start2, kcsapi_require_info> onInitialized)
+		public CapturedProcessor(Action<kcsapi_start2, kcsapi_require_info> onInitialized)
 		{
-			this.isStartedProvider = isStartedProvider ?? (() => false);
 			this.onInitialized = onInitialized ?? throw new ArgumentNullException(nameof(onInitialized));
 		}
 
 		/// <summary>
 		/// URL とレスポンスボディを受け取り、start2 + require_info を検出したらコールバックで初期化を行う。
+		/// ゲームの再読み込み時にもコールバックを呼び出す。
 		/// スレッドセーフに動作します。
 		/// </summary>
 		public void Process(string url, string responseBody)
@@ -43,9 +42,6 @@ namespace Grabacr07.KanColleWrapper
 
 				lock (this.capturedLock)
 				{
-					// 既にアプリが開始済みなら何もしない（上位が正確ならここは早期抜け）
-					if (this.isStartedProvider()) return;
-
 					// /api_start2/getData を検出してデシリアライズを試みる
 					if (!this.capturedStart2 && url.Contains("/api_start2/getData"))
 					{
