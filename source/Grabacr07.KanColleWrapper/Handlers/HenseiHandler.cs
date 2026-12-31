@@ -353,6 +353,11 @@ namespace Grabacr07.KanColleWrapper.Handlers
 										catch (Exception ex) { LogError("TryHandleDecks", ex); }
 									}
 
+									// 自動選択が編成先になるよう、移動元を先に通知する
+									if (currentFleet != null && currentFleet != fleet)
+									{
+										try { currentFleet.RaiseShipsUpdated(); } catch { }
+									}
 									try { fleet.RaiseShipsUpdated(); } catch { }
 									try
 									{

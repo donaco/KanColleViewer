@@ -191,10 +191,21 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.Fleets
 		private FleetViewModel ToViewModel(Fleet fleet)
 		{
 			var vm = new FleetViewModel(fleet).AddTo(this.fleetListeners);
-			fleet.Subscribe(nameof(Fleet.ShipsUpdated), () => { if (KanColleSettings.AutoFleetSelectWhenShipsChanged) this.SelectedFleet = vm; }, false).AddTo(this.fleetListeners);
+			var shipIds = GetShipIds(fleet);
+			fleet.Subscribe(nameof(Fleet.ShipsUpdated), () =>
+			{
+				// ShipsUpdated は母港に戻った時など、編成が同じでも通知される
+				var newShipIds = GetShipIds(fleet);
+				if (shipIds.SequenceEqual(newShipIds)) return;
+				shipIds = newShipIds;
+
+				if (KanColleSettings.AutoFleetSelectWhenShipsChanged) this.SelectedFleet = vm;
+			}, false).AddTo(this.fleetListeners);
 			fleet.Subscribe(nameof(Fleet.IsInSortie), () => { if (KanColleSettings.AutoFleetSelectWhenSortie) this.SelectedFleet = vm; }, false).AddTo(this.fleetListeners);
 
 			return vm;
 		}
+
+		private static int[] GetShipIds(Fleet fleet) => fleet.Ships.Select(x => x.Id).ToArray();
 	}
 }
