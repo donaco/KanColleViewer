@@ -80,15 +80,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 			}
 		}
 
-		/// <summary>
-		/// プラグインの設定画面を取得します。
-		/// </summary>
-		public object? SettingsView
-		{
-			get { return this.Plugin.OfType<ISettings>().Select(x => x.View).FirstOrDefault(); }
-		}
-
-
 		public PluginViewModel(Plugin plugin)
 		{
 			this.Plugin = plugin;
@@ -115,11 +106,6 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 		{
 			this.RaisePropertyChanged(nameof(this.Title));
 			this.RaisePropertyChanged(nameof(this.Description));
-		}
-
-		public void OpenSettings()
-		{
-
 		}
 
 		public void TestNotifier()

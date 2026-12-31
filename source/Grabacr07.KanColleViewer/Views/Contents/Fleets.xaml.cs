@@ -18,11 +18,6 @@ namespace Grabacr07.KanColleViewer.Views.Contents
 			InitializeComponent();
 		}
 
-		private void Button_Click(object sender, RoutedEventArgs e)
-		{
-
-		}
-
 		private void Selector_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
 		{
 			if (sender is ItemsControl selector && e.OriginalSource is DependencyObject source &&

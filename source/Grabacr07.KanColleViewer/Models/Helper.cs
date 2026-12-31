@@ -16,18 +16,6 @@ namespace Grabacr07.KanColleViewer.Models
 {
 	internal static class Helper
 	{
-		static Helper()
-		{
-			var version = Environment.OSVersion.Version;
-			IsWindows8OrGreater = (version.Major == 6 && version.Minor >= 2) || version.Major > 6;
-		}
-
-
-		/// <summary>
-		/// Windows 8 またはそれ以降のバージョンで動作しているかどうかを確認します。
-		/// </summary>
-		public static bool IsWindows8OrGreater { get; private set; }
-
 		/// <summary>
 		/// デザイナーのコンテキストで実行されているかどうかを取得します。
 		/// </summary>

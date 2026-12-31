@@ -154,6 +154,7 @@
   <ItemGroup>
     <Folder Include="Infrastructure\Desktop\" />
     <Folder Include="Infrastructure\Linq\" />
+    <Folder Include="Infrastructure\Threading\" />
     <Folder Include="Themes\Accents\" />
   </ItemGroup>
 

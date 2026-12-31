@@ -58,17 +58,6 @@ namespace Grabacr07.KanColleViewer.Models
 			}
 		}
 
-		public static bool IsDebug
-		{
-			get
-			{
-#if DEBUG
-				return true;
-#else
-				return false;
-#endif
-			}
-		}
 		// ReSharper restore ConvertPropertyToExpressionBody
 
 		public class Library

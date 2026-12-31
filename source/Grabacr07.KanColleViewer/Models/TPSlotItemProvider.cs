@@ -106,16 +106,6 @@ namespace Grabacr07.KanColleViewer.Models
 			}
 		}
 
-		public static IEnumerable<int> GetSlotItemIds(Func<TPSlotItemEntry, bool> predicate)
-		{
-			if (predicate == null)
-				return Enumerable.Empty<int>();
-
-			return Entries.Values
-				.Where(predicate)
-				.Select(x => x.slotitemId);
-		}
-
 		private static IReadOnlyDictionary<int, TPSlotItemEntry> Load()
 		{
 			try

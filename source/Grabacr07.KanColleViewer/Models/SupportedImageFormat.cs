@@ -44,20 +44,5 @@ namespace Grabacr07.KanColleViewer.Models
 					return "";
 			}
 		}
-
-		public static string ToMimeType(this SupportedImageFormat format)
-		{
-			switch (format)
-			{
-				case SupportedImageFormat.Png:
-					return "image/png";
-
-				case SupportedImageFormat.Jpeg:
-					return "image/jpeg";
-
-				default:
-					return "";
-			}
-		}
 	}
 }

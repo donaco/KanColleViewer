@@ -235,11 +235,5 @@ namespace Grabacr07.KanColleViewer.ViewModels.Catalogs
 				.ThenBy(x => x.Target.Id)
 				.ToList();
 		}
-
-		public void SetSlotItemType(int[] ids)
-		{
-			foreach (var type in this.SlotItemTypes) type.Set(ids.Any(id => type.Id == id));
-			this.Update();
-		}
 	}
 }
