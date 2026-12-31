@@ -199,7 +199,7 @@
   <data name="MaterialChart_Apply" xml:space="preserve"><value>修正</value></data>
   <data name="MaterialChart_Cancel" xml:space="preserve"><value>キャンセル</value></data>
   <data name="MaterialChart_Unknown" xml:space="preserve"><value>不明</value></data>
-  <data name="MaterialChart_ImportFilter" xml:space="preserve"><value>データファイル(*.dat)|*dat|すべてのファイル(*.*)|*.*</value></data>
+  <data name="MaterialChart_ImportFilter" xml:space="preserve"><value>データファイル (*.dat;*.csv)|*.dat;*.csv|すべてのファイル (*.*)|*.*</value></data>
   <data name="MaterialChart_ExportFilter" xml:space="preserve"><value>データファイル (*.dat)|*.dat|CSVファイル (*.csv)|*.csv</value></data>
   <data name="MaterialChart_ImportTitle" xml:space="preserve"><value>インポートデータの選択</value></data>
   <data name="MaterialChart_ExportTitle" xml:space="preserve"><value>エクスポート先の選択</value></data>
@@ -207,6 +207,8 @@
   <data name="MaterialChart_ConfirmTitle" xml:space="preserve"><value>上書き確認</value></data>
   <data name="MaterialChart_MigrationFailed" xml:space="preserve"><value>MaterialChart のデータ移行に失敗しました。元のデータは削除していません。&#xD;&#xA;&#xD;&#xA;エラーの詳細: {0}</value></data>
   <data name="MaterialChart_EmptyHistory" xml:space="preserve"><value>資材履歴が空です。</value></data>
+  <data name="MaterialChart_InvalidCsvRow" xml:space="preserve"><value>CSVの{0}行目を読み取れません。列数、日時、数値を確認してください。</value></data>
+  <data name="MaterialChart_SenkaImportUnavailable" xml:space="preserve"><value>戦果データを取り込めません。母港を表示して戦果履歴が読み込まれてから再試行してください。</value></data>
   <data name="MaterialChart_ImportLoadFailed" xml:space="preserve"><value>資材データを読み込めませんでした。現在の履歴は変更していません。</value></data>
   <data name="MaterialChart_LoadFailedDetail" xml:space="preserve"><value>資材データを読み込めませんでした。元ファイルを保護するため、自動保存を停止しました。</value></data>
   <data name="MaterialChart_LoadFailed" xml:space="preserve"><value>読み込み失敗</value></data>

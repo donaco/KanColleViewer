@@ -7,7 +7,7 @@ namespace Grabacr07.KanColleViewer.Services
 {
 	[Export(typeof(ISenkaProvider))]
 	[PartCreationPolicy(CreationPolicy.Shared)]
-	public sealed class SenkaProviderExport : ISenkaProvider
+	public sealed class SenkaProviderExport : ISenkaProvider, ISenkaImportProvider
 	{
 		public long? CurrentSenka => SenkaService.Current.CurrentSenka;
 
@@ -21,5 +21,8 @@ namespace Grabacr07.KanColleViewer.Services
 			=> SenkaService.Current.GetSenkaSeries(now, period);
 
 		public bool SetCurrentSenka(int value) => SenkaService.Current.SetCurrentSenka(value);
+
+		public bool ImportSenkaSeries(IReadOnlyList<SenkaDataPoint> series)
+			=> SenkaService.Current.ImportSenkaSeries(series);
 	}
 }

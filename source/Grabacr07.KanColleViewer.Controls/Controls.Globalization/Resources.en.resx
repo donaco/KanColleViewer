@@ -199,7 +199,7 @@
   <data name="MaterialChart_Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="MaterialChart_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="MaterialChart_Unknown" xml:space="preserve"><value>Unknown</value></data>
-  <data name="MaterialChart_ImportFilter" xml:space="preserve"><value>Data files (*.dat)|*dat|All files (*.*)|*.*</value></data>
+  <data name="MaterialChart_ImportFilter" xml:space="preserve"><value>Data files (*.dat;*.csv)|*.dat;*.csv|All files (*.*)|*.*</value></data>
   <data name="MaterialChart_ExportFilter" xml:space="preserve"><value>Data files (*.dat)|*.dat|CSV files (*.csv)|*.csv</value></data>
   <data name="MaterialChart_ImportTitle" xml:space="preserve"><value>Select data to import</value></data>
   <data name="MaterialChart_ExportTitle" xml:space="preserve"><value>Select export destination</value></data>
@@ -207,6 +207,8 @@
   <data name="MaterialChart_ConfirmTitle" xml:space="preserve"><value>Confirm overwrite</value></data>
   <data name="MaterialChart_MigrationFailed" xml:space="preserve"><value>MaterialChart data migration failed. The original data was not deleted.&#xD;&#xA;&#xD;&#xA;Error: {0}</value></data>
   <data name="MaterialChart_EmptyHistory" xml:space="preserve"><value>Resource history is empty.</value></data>
+  <data name="MaterialChart_InvalidCsvRow" xml:space="preserve"><value>Could not read CSV row {0}. Check its columns, date/time, and numbers.</value></data>
+  <data name="MaterialChart_SenkaImportUnavailable" xml:space="preserve"><value>Could not import Senka data. Open the home port and wait for Senka history to load before retrying.</value></data>
   <data name="MaterialChart_ImportLoadFailed" xml:space="preserve"><value>Could not load resource data. Current history was not changed.</value></data>
   <data name="MaterialChart_LoadFailedDetail" xml:space="preserve"><value>Could not load resource data. Automatic saving was stopped to protect the original file.</value></data>
   <data name="MaterialChart_LoadFailed" xml:space="preserve"><value>Load failed</value></data>

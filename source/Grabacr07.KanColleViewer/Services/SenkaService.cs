@@ -21,6 +21,7 @@ namespace Grabacr07.KanColleViewer.Services
 		private readonly object gate = new();
 		private readonly IDisposable subscription;
 		private List<SenkaEvent> events = new();
+		private List<SenkaDataPoint> importedSeries = new();
 		private string? memberId;
 		private int? lastAdmiralExperience;
 		private long pendingBattleExperience;
@@ -41,7 +42,7 @@ namespace Grabacr07.KanColleViewer.Services
 				lock (gate)
 				{
 					if (memberId == null || failed) return null;
-					return SenkaCalculator.CalculateCurrent(events, DateTimeOffset.UtcNow);
+					return CalculateCurrentSenka(DateTimeOffset.UtcNow);
 				}
 			}
 		}
@@ -68,9 +69,87 @@ namespace Grabacr07.KanColleViewer.Services
 		{
 			lock (gate)
 			{
-				return memberId == null || failed
-					? Array.Empty<SenkaDataPoint>()
-					: SenkaCalculator.CreateSeries(events.ToArray(), now, period);
+				if (memberId == null || failed) return Array.Empty<SenkaDataPoint>();
+				var series = SenkaCalculator.CreateSeries(events.ToArray(), now, period);
+				return MergeImportedSenkaSeries(series, now, period);
+			}
+		}
+
+		public bool ImportSenkaSeries(IReadOnlyList<SenkaDataPoint> series)
+		{
+			var imported = series.OrderBy(point => point.Time).ToList();
+			if (imported.Any(point => !IsValidSenkaPoint(point)))
+				throw new InvalidDataException("インポートされた戦果データの形式が不正です。");
+			if (imported.Count == 0) return true;
+
+			lock (gate)
+			{
+				if (failed || memberId == null) return false;
+				importedSeries = imported;
+				RunHistoryOperation(Save, "保存");
+			}
+
+			SenkaChanged?.Invoke(this, EventArgs.Empty);
+			return true;
+		}
+
+		private double CalculateCurrentSenka(DateTimeOffset now)
+		{
+			if (importedSeries.Count > 0 && now.LocalDateTime <= importedSeries[^1].Time)
+			{
+				var importedPoint = importedSeries.LastOrDefault(point => new DateTimeOffset(point.Time) <= now);
+				if (importedPoint != null) return importedPoint.Value;
+			}
+
+			var current = SenkaCalculator.CalculateCurrent(events, now);
+			return importedSeries.Count > 0 && now.LocalDateTime > importedSeries[^1].Time
+				? current + GetImportedSenkaOffset()
+				: current;
+		}
+
+		private IReadOnlyList<SenkaDataPoint> MergeImportedSenkaSeries(
+			IReadOnlyList<SenkaDataPoint> currentSeries, DateTimeOffset now, TimeSpan period)
+		{
+			if (importedSeries.Count == 0) return currentSeries;
+
+			var firstImportedTime = importedSeries[0].Time;
+			var lastImportedTime = importedSeries[^1].Time;
+			var offset = now.LocalDateTime > lastImportedTime ? GetImportedSenkaOffset() : 0;
+			var merged = currentSeries
+				.Where(point => point.Time < firstImportedTime || point.Time > lastImportedTime)
+				.Select(point => point.Time > lastImportedTime
+					? new SenkaDataPoint(point.Time, point.Value + offset)
+					: point)
+				.ToList();
+
+			var start = now.LocalDateTime - period;
+			var firstVisible = importedSeries.FindIndex(point => point.Time >= start);
+			if (firstVisible < 0) firstVisible = importedSeries.Count;
+			if (firstVisible > 0) firstVisible--;
+			for (var i = firstVisible; i < importedSeries.Count && importedSeries[i].Time <= now.LocalDateTime; i++)
+				merged.Add(importedSeries[i]);
+
+			return merged.OrderBy(point => point.Time).ToArray();
+		}
+
+		private double GetImportedSenkaOffset()
+		{
+			var lastImportedPoint = importedSeries[^1];
+			return lastImportedPoint.Value
+				- SenkaCalculator.CalculateCurrent(events, new DateTimeOffset(lastImportedPoint.Time));
+		}
+
+		private static bool IsValidSenkaPoint(SenkaDataPoint point)
+		{
+			if (point.Time == default || !double.IsFinite(point.Value) || point.Value < 0) return false;
+			try
+			{
+				_ = new DateTimeOffset(point.Time);
+				return true;
+			}
+			catch (ArgumentException)
+			{
+				return false;
 			}
 		}
 
@@ -91,7 +170,14 @@ namespace Grabacr07.KanColleViewer.Services
 					{
 						foreach (var entry in events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience))
 							entry.Kind = SenkaEventKind.OtherExperience;
-						events.Add(new SenkaEvent { Time = DateTimeOffset.UtcNow, Kind = SenkaEventKind.ManualCorrection, Value = value });
+						var correctionTime = DateTimeOffset.UtcNow;
+						events.Add(new SenkaEvent { Time = correctionTime, Kind = SenkaEventKind.ManualCorrection, Value = value });
+						if (importedSeries.Count > 0)
+						{
+							var correctionPoint = new SenkaDataPoint(correctionTime.LocalDateTime, value);
+							importedSeries.RemoveAll(point => point.Time >= correctionPoint.Time);
+							importedSeries.Add(correctionPoint);
+						}
 						RunHistoryOperation(Save, "保存");
 					}
 				}
@@ -388,6 +474,8 @@ namespace Grabacr07.KanColleViewer.Services
 				? JsonSerializer.Deserialize<SenkaState>(File.ReadAllText(path)) ?? throw new InvalidDataException("戦果履歴が空です。")
 				: new SenkaState();
 			if (state.Events == null || state.PendingBattleExperience < 0 || state.LastAdmiralExperience < 0
+				|| state.ImportedSeries == null || state.ImportedSeries.Any(point => !IsValidSenkaPoint(point))
+				|| state.ImportedSeries.Zip(state.ImportedSeries.Skip(1), (a, b) => a.Time > b.Time).Any(outOfOrder => outOfOrder)
 				|| (state.RecordMismatchStreak != 0 && state.RecordMismatchStreak != 1)
 				|| (state.RecordMismatchStreak == 0) != (state.RecordMismatchExperience == null)
 				|| state.RecordMismatchExperience < 0
@@ -396,6 +484,7 @@ namespace Grabacr07.KanColleViewer.Services
 				|| state.Events.Zip(state.Events.Skip(1), (a, b) => a.Time > b.Time).Any(outOfOrder => outOfOrder))
 				throw new InvalidDataException("戦果履歴の形式が不正です。");
 			events = state.Events;
+			importedSeries = state.ImportedSeries;
 			lastAdmiralExperience = state.LastAdmiralExperience;
 			pendingBattleExperience = state.PendingBattleExperience;
 			recordMismatchStreak = state.RecordMismatchStreak;
@@ -414,6 +503,7 @@ namespace Grabacr07.KanColleViewer.Services
 				var state = new SenkaState
 				{
 					Events = events,
+					ImportedSeries = importedSeries,
 					LastAdmiralExperience = lastAdmiralExperience,
 					PendingBattleExperience = pendingBattleExperience,
 					RecordMismatchStreak = recordMismatchStreak,
@@ -456,6 +546,7 @@ namespace Grabacr07.KanColleViewer.Services
 		public sealed class SenkaState
 		{
 			public List<SenkaEvent> Events { get; set; } = new();
+			public List<SenkaDataPoint> ImportedSeries { get; set; } = new();
 			public int? LastAdmiralExperience { get; set; }
 			public long PendingBattleExperience { get; set; }
 			public int RecordMismatchStreak { get; set; }

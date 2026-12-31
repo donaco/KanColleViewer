@@ -22,6 +22,13 @@ public interface ISenkaProvider
 	event EventHandler? SenkaChanged;
 }
 
+/// <summary>推定戦果系列のインポートに対応するプロバイダーです。</summary>
+public interface ISenkaImportProvider
+{
+	/// <summary>インポートした推定戦果系列を保存します。履歴を利用できない場合は false を返します。</summary>
+	bool ImportSenkaSeries(IReadOnlyList<SenkaDataPoint> series);
+}
+
 /// <summary>推定戦果を表示するときの丸め処理です。</summary>
 public static class SenkaDisplay
 {
