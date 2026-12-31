@@ -350,6 +350,11 @@ namespace Grabacr07.KanColleWrapper
 			// オリジン検証：正規サーバー以外からの注入を遮断する
 			if (!KanColleServerOrigin.IsValid(url)) return;
 
+			// 【一時的な計測コード】
+			var isPort = url.Contains("/kcsapi/api_port/port");
+			if (isPort) PortPerf.Begin(responseBody?.Length ?? 0);
+			using var portPerfTotal = isPort ? PortPerf.Step("裏側の処理 合計 (ProcessCaptured)") : null;
+
 			try
 			{
 				this.capturedProcessor.Process(url, responseBody);
