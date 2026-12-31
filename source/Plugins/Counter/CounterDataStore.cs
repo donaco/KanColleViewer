@@ -15,6 +15,7 @@ namespace Counter
 	public static class CounterDataStore
 	{
 		private static readonly string FilePath;
+		private static bool isSaveBlocked;
 
 		static CounterDataStore()
 		{
@@ -98,6 +99,8 @@ namespace Counter
 			bool showAirSuperiority,
 			bool isTopMost)
 		{
+			if (isSaveBlocked) return;
+
 			try
 			{
 				var data = new CounterSaveData
@@ -219,15 +222,31 @@ namespace Counter
 				}
 
 				var json = File.ReadAllText(FilePath);
-				var data = JsonConvert.DeserializeObject<CounterSaveData>(json);
+				var data = JsonConvert.DeserializeObject<CounterSaveData>(json)
+					?? throw new JsonSerializationException("保存データが空です。");
 
-				System.Diagnostics.Debug.WriteLine($"[Counter] データ読み込み完了: 保存日時={data?.SavedAt}");
+				System.Diagnostics.Debug.WriteLine($"[Counter] データ読み込み完了: 保存日時={data.SavedAt}");
 				return data;
 			}
 			catch (Exception ex)
 			{
 				System.Diagnostics.Debug.WriteLine($"[Counter] データ読み込み失敗: {ex.Message}");
+				BackupUnreadableFile();
 				return null;
+			}
+		}
+
+		private static void BackupUnreadableFile()
+		{
+			try
+			{
+				File.Copy(FilePath, $"{FilePath}.{DateTime.Now:yyyyMMdd-HHmmss}.bak");
+			}
+			catch (Exception ex)
+			{
+				// 退避できない場合は、元の記録を守るため今回は保存しない
+				isSaveBlocked = true;
+				System.Diagnostics.Debug.WriteLine($"[Counter] 退避失敗: {ex.Message}");
 			}
 		}
 	}
