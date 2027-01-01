@@ -69,10 +69,11 @@ namespace Grabacr07.KanColleWrapper.Handlers
 							if (port.api_material != null) this.client.Homeport.Materials.Update(port.api_material);
 							if (port.api_useitem != null) this.client.Homeport.Itemyard.Update(port.api_useitem);
 
-							// UI バインディングが更新されないケースに備え、明示的に通知を出す
+							// 艦隊の更新後の状態を艦娘一覧へ反映させるため、艦娘の変更だけを再通知する。
+							// Fleets まで再通知すると艦隊の画面がすべて作り直され、カクつきの原因になる。
 							try
 							{
-								this.client.Homeport?.Organization?.NotifyUpdated();
+								this.client.Homeport?.Organization?.RaiseShipsChanged();
 							}
 							catch (Exception)
 							{

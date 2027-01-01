@@ -9,7 +9,18 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents
 {
 	public class ShipViewModel : ViewModelBase
 	{
-		public Ship Ship { get; }
+		public Ship Ship
+		{
+			get => field;
+			internal set
+			{
+				if (field != value)
+				{
+					field = value;
+					this.RaisePropertyChanged();
+				}
+			}
+		}
 
 		public ShipViewModel(Ship ship)
 		{

@@ -18,13 +18,12 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.Fleets
 
 		public string Name => string.IsNullOrEmpty(this.Source.Name.Trim()) ? "(第 " + this.Source.Id + " 艦隊)" : this.Source.Name;
 
+		private ShipViewModel[]? ships;
+
 		/// <summary>
 		/// 艦隊に所属している艦娘のコレクションを取得します。
 		/// </summary>
-		public ShipViewModel[] Ships
-		{
-			get { return this.Source.Ships.Select(x => new ShipViewModel(x)).ToArray(); }
-		}
+		public ShipViewModel[] Ships => this.ships ??= this.Source.Ships.Select(x => new ShipViewModel(x)).ToArray();
 
 		public FleetStateViewModel State { get; }
 
@@ -57,7 +56,11 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.Fleets
 		{
 			this.Source = fleet;
 
-			System.ComponentModel.PropertyChangedEventHandler fleetHandler = (s, a) => this.RaisePropertyChanged(a.PropertyName);
+			System.ComponentModel.PropertyChangedEventHandler fleetHandler = (s, a) =>
+			{
+				if (a.PropertyName == nameof(fleet.Ships)) this.UpdateShips();
+				else this.RaisePropertyChanged(a.PropertyName);
+			};
 			fleet.PropertyChanged += fleetHandler;
 			this.CompositeDisposable.Add(new Grabacr07.KanColleViewer.Infrastructure.Lifetime.DelegateDisposable(() => fleet.PropertyChanged -= fleetHandler));
 
@@ -70,6 +73,24 @@ namespace Grabacr07.KanColleViewer.ViewModels.Contents.Fleets
 
 			this.Expedition = new ExpeditionViewModel(fleet.Expedition);
 			this.CompositeDisposable.Add(this.Expedition);
+		}
+
+		private void UpdateShips()
+		{
+			var source = this.Source.Ships;
+
+			// 母港受信では全艦娘が新しいオブジェクトになる。編成 (ID と並び) が同じなら、
+			// 描画負荷の高い行の作り直しを避けて中身だけを差し替える。
+			if (this.ships != null
+				&& this.ships.Length == source.Length
+				&& this.ships.Zip(source).All(x => x.First.Ship != x.Second && x.First.Ship.Id == x.Second.Id))
+			{
+				for (var i = 0; i < source.Length; i++) this.ships[i].Ship = source[i];
+				return;
+			}
+
+			this.ships = null;
+			this.RaisePropertyChanged(nameof(this.Ships));
 		}
 	}
 }
