@@ -8,6 +8,7 @@ using System.Reactive.Linq;
 using System.Text.Json;
 using System.Windows;
 using Grabacr07.KanColleViewer.Composition;
+using Grabacr07.KanColleViewer.Properties;
 using Grabacr07.KanColleWrapper;
 using Newtonsoft.Json.Linq;
 
@@ -79,14 +80,14 @@ namespace Grabacr07.KanColleViewer.Services
 		{
 			var imported = series.OrderBy(point => point.Time).ToList();
 			if (imported.Any(point => !IsValidSenkaPoint(point)))
-				throw new InvalidDataException("インポートされた戦果データの形式が不正です。");
+				throw new InvalidDataException(GetText("Senka_Error_ImportedDataInvalid"));
 			if (imported.Count == 0) return true;
 
 			lock (gate)
 			{
 				if (failed || memberId == null) return false;
 				importedSeries = imported;
-				RunHistoryOperation(Save, "保存");
+				RunHistoryOperation(Save, GetText("Senka_Operation_Save"));
 			}
 
 			SenkaChanged?.Invoke(this, EventArgs.Empty);
@@ -163,9 +164,9 @@ namespace Grabacr07.KanColleViewer.Services
 				lock (gate)
 				{
 					if (failed)
-						unavailableMessage = "戦果の記録が停止しているため、修正できません。アプリを再起動してください。";
+						unavailableMessage = GetText("Senka_Error_CorrectionUnavailable_RecordingStopped");
 					else if (memberId == null)
-						unavailableMessage = "提督情報を取得していないため、修正できません。母港を表示してください。";
+						unavailableMessage = GetText("Senka_Error_CorrectionUnavailable_MissingAdmiralInfo");
 					else
 					{
 						foreach (var entry in events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience))
@@ -178,21 +179,22 @@ namespace Grabacr07.KanColleViewer.Services
 							importedSeries.RemoveAll(point => point.Time >= correctionPoint.Time);
 							importedSeries.Add(correctionPoint);
 						}
-						RunHistoryOperation(Save, "保存");
+						RunHistoryOperation(Save, GetText("Senka_Operation_Save"));
 					}
 				}
 			}
 			catch (SenkaHistoryException ex)
 			{
 				Trace.WriteLine($"Senka: 戦果履歴の処理エラーにより記録を停止しました。 {ex}");
-				ShowErrorDialog("戦果の記録を停止しました", $"戦果履歴の{ex.Operation}に失敗したため、記録を停止しました。\nアプリを再起動してください。\n\n{ex.InnerException?.Message}");
+				ShowErrorDialog(GetText("Senka_Error_RecordingStopped_Title"), string.Format(Resources.Culture,
+					GetText("Senka_Error_RecordingStopped_Message"), ex.Operation, ex.InnerException?.Message ?? string.Empty));
 				SenkaChanged?.Invoke(this, EventArgs.Empty);
 				return false;
 			}
 
 			if (unavailableMessage != null)
 			{
-				ShowErrorDialog("戦果を修正できません", unavailableMessage);
+				ShowErrorDialog(GetText("Senka_Error_CorrectionUnavailable_Title"), unavailableMessage);
 				return false;
 			}
 
@@ -234,21 +236,21 @@ namespace Grabacr07.KanColleViewer.Services
 					: JObject.Parse(session.Response.Body);
 				if (root["api_result"]?.Type == JTokenType.Integer && root["api_result"]?.Value<int>() != 1)
 					return;
-				var data = root["api_data"] as JObject ?? throw new InvalidDataException("api_data がありません。");
+				var data = root["api_data"] as JObject ?? throw new InvalidDataException(GetText("Senka_Error_ApiDataMissing"));
 				lock (gate)
 				{
 					if (failed) return;
 					var now = DateTimeOffset.UtcNow;
 					if (session.Request.PathAndQuery == "/kcsapi/api_port/port")
 					{
-						var basic = data["api_basic"] as JObject ?? throw new InvalidDataException("提督情報がありません。");
+						var basic = data["api_basic"] as JObject ?? throw new InvalidDataException(GetText("Senka_Error_AdmiralInfoMissing"));
 						var id = basic["api_member_id"]?.ToString();
 						if (string.IsNullOrEmpty(id) || id.Any(c => c < '0' || c > '9'))
-							throw new InvalidDataException("提督 ID が不正です。");
+							throw new InvalidDataException(GetText("Senka_Error_AdmiralIdInvalid"));
 						var experience = ReadNonNegativeInt(basic["api_experience"], "api_experience");
 						if (memberId != id)
 						{
-							RunHistoryOperation(() => Load(id), "読み込み");
+							RunHistoryOperation(() => Load(id), GetText("Senka_Operation_Load"));
 							changed = true;
 						}
 
@@ -258,7 +260,7 @@ namespace Grabacr07.KanColleViewer.Services
 						{
 							lastAdmiralExperience = experience;
 							pendingBattleExperience = 0;
-							RunHistoryOperation(Save, "保存");
+							RunHistoryOperation(Save, GetText("Senka_Operation_Save"));
 							changed = true;
 						}
 					}
@@ -279,11 +281,11 @@ namespace Grabacr07.KanColleViewer.Services
 						{
 							var id = data["api_member_id"]?.ToString();
 							if (string.IsNullOrEmpty(id) || id != memberId)
-								throw new InvalidDataException("提督 ID が一致しません。");
+								throw new InvalidDataException(GetText("Senka_Error_AdmiralIdMismatch"));
 							var experienceArray = data["api_experience"] as JArray
-								?? throw new InvalidDataException("api_experience がありません。");
+								?? throw new InvalidDataException(GetText("Senka_Error_ExperienceMissing"));
 							if (experienceArray.Count == 0)
-								throw new InvalidDataException("api_experience が空です。");
+								throw new InvalidDataException(GetText("Senka_Error_ExperienceEmpty"));
 							var experience = ReadNonNegativeInt(experienceArray[0], "api_experience[0]");
 
 							var gained = lastAdmiralExperience.HasValue
@@ -306,7 +308,7 @@ namespace Grabacr07.KanColleViewer.Services
 									recordMismatchStreak = 0;
 									recordMismatchExperience = null;
 									changed = true;
-									AppNotificationService.Show("戦果の記録について", "戦果集計にズレが生じたため、提督経験値をサーバーの値に合わせて再同期しました。", () => { }, ex => Trace.WriteLine(ex));
+									AppNotificationService.Show(GetText("Senka_Notification_Title"), GetText("Senka_Notification_ExperienceResynced"), () => { }, ex => Trace.WriteLine(ex));
 								}
 								// この回の record は確定値を保留しているため、通常戦果への反映は行わない。
 							}
@@ -369,7 +371,7 @@ namespace Grabacr07.KanColleViewer.Services
 						{
 							var bonuses = data["api_bounus"] ?? data["api_bonus"];
 							if (bonuses != null && bonuses.Type != JTokenType.Array)
-								throw new InvalidDataException("任務報酬の形式が不正です。");
+								throw new InvalidDataException(GetText("Senka_Error_QuestRewardFormatInvalid"));
 							if (bonuses is JArray array)
 							{
 								long total = 0;
@@ -385,14 +387,15 @@ namespace Grabacr07.KanColleViewer.Services
 								}
 							}
 						}
-						if (changed || stateChanged) RunHistoryOperation(Save, "保存");
+						if (changed || stateChanged) RunHistoryOperation(Save, GetText("Senka_Operation_Save"));
 					}
 				}
 			}
 			catch (SenkaHistoryException ex)
 			{
 				Trace.WriteLine($"Senka: 戦果履歴の処理エラーにより記録を停止しました。 {ex}");
-				ShowErrorDialog("戦果の記録を停止しました", $"戦果履歴の{ex.Operation}に失敗したため、記録を停止しました。\nアプリを再起動してください。\n\n{ex.InnerException?.Message}");
+				ShowErrorDialog(GetText("Senka_Error_RecordingStopped_Title"), string.Format(Resources.Culture,
+					GetText("Senka_Error_RecordingStopped_Message"), ex.Operation, ex.InnerException?.Message ?? string.Empty));
 				changed = true;
 			}
 			catch (Exception ex) when (ex is InvalidDataException || ex is Newtonsoft.Json.JsonException || ex is System.Text.Json.JsonException
@@ -409,14 +412,15 @@ namespace Grabacr07.KanColleViewer.Services
 				}
 				Trace.WriteLine($"Senka: 不正な API レスポンスをスキップしました ({session.Request.PathAndQuery})。 {ex}");
 				if (notify)
-					ShowErrorDialog("戦果の記録について", $"API の解析に失敗したため、一部の戦果を記録できませんでした。記録は続行しますが、表示値に不足が生じる可能性があります。\n\n対象: {session.Request.PathAndQuery}\n理由: {ex.Message}");
+					ShowErrorDialog(GetText("Senka_Notification_Title"), string.Format(Resources.Culture,
+						GetText("Senka_Error_InvalidApiResponse"), session.Request.PathAndQuery, ex.Message));
 			}
 			finally
 			{
 				if (notifyBeforePort)
 				{
 					Trace.WriteLine("Senka: 最初の port レスポンスより前に受信したイベントをスキップしました。");
-					AppNotificationService.Show("戦果の記録について", "提督情報を取得する前の戦果は記録できません。母港を表示してください。", () => { }, ex => Trace.WriteLine(ex));
+					AppNotificationService.Show(GetText("Senka_Notification_Title"), GetText("Senka_Notification_BeforePort"), () => { }, ex => Trace.WriteLine(ex));
 				}
 			}
 			if (changed) SenkaChanged?.Invoke(this, EventArgs.Empty);
@@ -437,6 +441,8 @@ namespace Grabacr07.KanColleViewer.Services
 				throw new SenkaHistoryException(description, ex);
 			}
 		}
+
+		private static string GetText(string name) => Resources.ResourceManager.GetString(name, Resources.Culture) ?? name;
 
 		private static void ShowErrorDialog(string title, string message)
 		{
@@ -466,9 +472,9 @@ namespace Grabacr07.KanColleViewer.Services
 		private static int ReadNonNegativeInt(JToken? token, string name)
 		{
 			if (token == null || token.Type != JTokenType.Integer)
-				throw new InvalidDataException($"{name} が不正です。");
+				throw new InvalidDataException(string.Format(Resources.Culture, GetText("Senka_Error_FieldInvalid"), name));
 			var value = token.Value<int>();
-			if (value < 0) throw new InvalidDataException($"{name} が負数です。");
+			if (value < 0) throw new InvalidDataException(string.Format(Resources.Culture, GetText("Senka_Error_FieldNegative"), name));
 			return value;
 		}
 
@@ -478,7 +484,7 @@ namespace Grabacr07.KanColleViewer.Services
 				return ReadNonNegativeInt(token, "api_get_exmap_rate");
 			if (token.Type == JTokenType.String && int.TryParse(token.Value<string>(), NumberStyles.None, CultureInfo.InvariantCulture, out var value) && value >= 0)
 				return value;
-			throw new InvalidDataException("api_get_exmap_rate が不正です。");
+			throw new InvalidDataException(GetText("Senka_Error_ExmapRateInvalid"));
 		}
 
 		private static string DataDirectoryPath => Path.Combine(
@@ -491,7 +497,7 @@ namespace Grabacr07.KanColleViewer.Services
 		{
 			var path = FilePath(id);
 			var state = File.Exists(path)
-				? JsonSerializer.Deserialize<SenkaState>(File.ReadAllText(path)) ?? throw new InvalidDataException("戦果履歴が空です。")
+				? JsonSerializer.Deserialize<SenkaState>(File.ReadAllText(path)) ?? throw new InvalidDataException(GetText("Senka_Error_HistoryEmpty"))
 				: new SenkaState();
 			if (state.Events == null || state.PendingBattleExperience < 0 || state.LastAdmiralExperience < 0
 				|| state.ImportedSeries == null || state.ImportedSeries.Any(point => !IsValidSenkaPoint(point))
@@ -502,7 +508,7 @@ namespace Grabacr07.KanColleViewer.Services
 				|| (state.RecordMismatchStreak != 0 && !state.LastAdmiralExperience.HasValue)
 				|| state.Events.Any(e => e == null || e.Value < 0 || !Enum.IsDefined(e.Kind) || e.Time == default)
 				|| state.Events.Zip(state.Events.Skip(1), (a, b) => a.Time > b.Time).Any(outOfOrder => outOfOrder))
-				throw new InvalidDataException("戦果履歴の形式が不正です。");
+				throw new InvalidDataException(GetText("Senka_Error_HistoryFormatInvalid"));
 			events = state.Events;
 			importedSeries = state.ImportedSeries;
 			lastAdmiralExperience = state.LastAdmiralExperience;

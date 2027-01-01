@@ -1537,4 +1537,76 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="StatusBar_Speed_Slow" xml:space="preserve">
     <value>低速艦隊</value>
   </data>
+  <data name="Senka_Error_RecordingStopped_Title" xml:space="preserve">
+    <value>戦果の記録を停止しました</value>
+  </data>
+  <data name="Senka_Error_RecordingStopped_Message" xml:space="preserve">
+    <value>戦果履歴の{0}に失敗したため、記録を停止しました。&#xA;アプリを再起動してください。&#xA;&#xA;{1}</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_Title" xml:space="preserve">
+    <value>戦果を修正できません</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_RecordingStopped" xml:space="preserve">
+    <value>戦果の記録が停止しているため、修正できません。アプリを再起動してください。</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_MissingAdmiralInfo" xml:space="preserve">
+    <value>提督情報を取得していないため、修正できません。母港を表示してください。</value>
+  </data>
+  <data name="Senka_Error_InvalidApiResponse" xml:space="preserve">
+    <value>API の解析に失敗したため、一部の戦果を記録できませんでした。記録は続行しますが、表示値に不足が生じる可能性があります。&#xA;&#xA;対象: {0}&#xA;理由: {1}</value>
+  </data>
+  <data name="Senka_Error_ImportedDataInvalid" xml:space="preserve">
+    <value>インポートされた戦果データの形式が不正です。</value>
+  </data>
+  <data name="Senka_Error_ApiDataMissing" xml:space="preserve">
+    <value>api_data がありません。</value>
+  </data>
+  <data name="Senka_Error_AdmiralInfoMissing" xml:space="preserve">
+    <value>提督情報がありません。</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdInvalid" xml:space="preserve">
+    <value>提督 ID が不正です。</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdMismatch" xml:space="preserve">
+    <value>提督 ID が一致しません。</value>
+  </data>
+  <data name="Senka_Error_ExperienceMissing" xml:space="preserve">
+    <value>api_experience がありません。</value>
+  </data>
+  <data name="Senka_Error_ExperienceEmpty" xml:space="preserve">
+    <value>api_experience が空です。</value>
+  </data>
+  <data name="Senka_Error_QuestRewardFormatInvalid" xml:space="preserve">
+    <value>任務報酬の形式が不正です。</value>
+  </data>
+  <data name="Senka_Error_FieldInvalid" xml:space="preserve">
+    <value>{0} が不正です。</value>
+  </data>
+  <data name="Senka_Error_FieldNegative" xml:space="preserve">
+    <value>{0} が負数です。</value>
+  </data>
+  <data name="Senka_Error_ExmapRateInvalid" xml:space="preserve">
+    <value>api_get_exmap_rate が不正です。</value>
+  </data>
+  <data name="Senka_Error_HistoryEmpty" xml:space="preserve">
+    <value>戦果履歴が空です。</value>
+  </data>
+  <data name="Senka_Error_HistoryFormatInvalid" xml:space="preserve">
+    <value>戦果履歴の形式が不正です。</value>
+  </data>
+  <data name="Senka_Notification_Title" xml:space="preserve">
+    <value>戦果の記録について</value>
+  </data>
+  <data name="Senka_Notification_ExperienceResynced" xml:space="preserve">
+    <value>戦果集計にズレが生じたため、提督経験値をサーバーの値に合わせて再同期しました。</value>
+  </data>
+  <data name="Senka_Notification_BeforePort" xml:space="preserve">
+    <value>提督情報を取得する前の戦果は記録できません。母港を表示してください。</value>
+  </data>
+  <data name="Senka_Operation_Load" xml:space="preserve">
+    <value>読み込み</value>
+  </data>
+  <data name="Senka_Operation_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
 </root>

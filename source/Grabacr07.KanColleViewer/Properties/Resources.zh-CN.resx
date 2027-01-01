@@ -1536,4 +1536,76 @@
   <data name="StatusBar_Speed_Slow" xml:space="preserve">
     <value>低速舰队</value>
   </data>
+  <data name="Senka_Error_RecordingStopped_Title" xml:space="preserve">
+    <value>战果记录已停止</value>
+  </data>
+  <data name="Senka_Error_RecordingStopped_Message" xml:space="preserve">
+    <value>战果历史{0}失败，因此已停止记录。&#xA;请重新启动应用程序。&#xA;&#xA;{1}</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_Title" xml:space="preserve">
+    <value>无法修正战果</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_RecordingStopped" xml:space="preserve">
+    <value>战果记录已停止，无法修正。请重新启动应用程序。</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_MissingAdmiralInfo" xml:space="preserve">
+    <value>尚未获取提督信息，无法修正战果。请打开母港。</value>
+  </data>
+  <data name="Senka_Error_InvalidApiResponse" xml:space="preserve">
+    <value>无法解析 API 响应，因此未能记录部分战果。记录将继续，但显示值可能不完整。&#xA;&#xA;请求：{0}&#xA;原因：{1}</value>
+  </data>
+  <data name="Senka_Error_ImportedDataInvalid" xml:space="preserve">
+    <value>导入的战果数据格式无效。</value>
+  </data>
+  <data name="Senka_Error_ApiDataMissing" xml:space="preserve">
+    <value>缺少 api_data。</value>
+  </data>
+  <data name="Senka_Error_AdmiralInfoMissing" xml:space="preserve">
+    <value>缺少提督信息。</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdInvalid" xml:space="preserve">
+    <value>提督 ID 无效。</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdMismatch" xml:space="preserve">
+    <value>提督 ID 不匹配。</value>
+  </data>
+  <data name="Senka_Error_ExperienceMissing" xml:space="preserve">
+    <value>缺少 api_experience。</value>
+  </data>
+  <data name="Senka_Error_ExperienceEmpty" xml:space="preserve">
+    <value>api_experience 为空。</value>
+  </data>
+  <data name="Senka_Error_QuestRewardFormatInvalid" xml:space="preserve">
+    <value>任务奖励格式无效。</value>
+  </data>
+  <data name="Senka_Error_FieldInvalid" xml:space="preserve">
+    <value>{0} 无效。</value>
+  </data>
+  <data name="Senka_Error_FieldNegative" xml:space="preserve">
+    <value>{0} 为负数。</value>
+  </data>
+  <data name="Senka_Error_ExmapRateInvalid" xml:space="preserve">
+    <value>api_get_exmap_rate 无效。</value>
+  </data>
+  <data name="Senka_Error_HistoryEmpty" xml:space="preserve">
+    <value>战果历史为空。</value>
+  </data>
+  <data name="Senka_Error_HistoryFormatInvalid" xml:space="preserve">
+    <value>战果历史格式无效。</value>
+  </data>
+  <data name="Senka_Notification_Title" xml:space="preserve">
+    <value>战果记录</value>
+  </data>
+  <data name="Senka_Notification_ExperienceResynced" xml:space="preserve">
+    <value>战果统计出现偏差，因此已将提督经验值重新同步为服务器的值。</value>
+  </data>
+  <data name="Senka_Notification_BeforePort" xml:space="preserve">
+    <value>获取提督信息前获得的战果无法记录。请打开母港。</value>
+  </data>
+  <data name="Senka_Operation_Load" xml:space="preserve">
+    <value>读取</value>
+  </data>
+  <data name="Senka_Operation_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
 </root>

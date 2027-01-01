@@ -1536,4 +1536,76 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="StatusBar_Speed_Slow" xml:space="preserve">
     <value>저속함대</value>
   </data>
+  <data name="Senka_Error_RecordingStopped_Title" xml:space="preserve">
+    <value>전과 기록이 중지되었습니다</value>
+  </data>
+  <data name="Senka_Error_RecordingStopped_Message" xml:space="preserve">
+    <value>전과 기록 {0} 작업에 실패하여 기록을 중지했습니다.&#xA;앱을 다시 시작해 주세요.&#xA;&#xA;{1}</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_Title" xml:space="preserve">
+    <value>전과를 수정할 수 없습니다</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_RecordingStopped" xml:space="preserve">
+    <value>전과 기록이 중지되어 수정할 수 없습니다. 앱을 다시 시작해 주세요.</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_MissingAdmiralInfo" xml:space="preserve">
+    <value>제독 정보를 가져오지 않아 전과를 수정할 수 없습니다. 모항을 표시해 주세요.</value>
+  </data>
+  <data name="Senka_Error_InvalidApiResponse" xml:space="preserve">
+    <value>API 응답을 분석하지 못해 일부 전과를 기록하지 못했습니다. 기록은 계속되지만 표시 값이 불완전할 수 있습니다.&#xA;&#xA;요청: {0}&#xA;원인: {1}</value>
+  </data>
+  <data name="Senka_Error_ImportedDataInvalid" xml:space="preserve">
+    <value>가져온 전과 데이터 형식이 잘못되었습니다.</value>
+  </data>
+  <data name="Senka_Error_ApiDataMissing" xml:space="preserve">
+    <value>api_data가 없습니다.</value>
+  </data>
+  <data name="Senka_Error_AdmiralInfoMissing" xml:space="preserve">
+    <value>제독 정보가 없습니다.</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdInvalid" xml:space="preserve">
+    <value>제독 ID가 잘못되었습니다.</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdMismatch" xml:space="preserve">
+    <value>제독 ID가 일치하지 않습니다.</value>
+  </data>
+  <data name="Senka_Error_ExperienceMissing" xml:space="preserve">
+    <value>api_experience가 없습니다.</value>
+  </data>
+  <data name="Senka_Error_ExperienceEmpty" xml:space="preserve">
+    <value>api_experience가 비어 있습니다.</value>
+  </data>
+  <data name="Senka_Error_QuestRewardFormatInvalid" xml:space="preserve">
+    <value>임무 보상 형식이 잘못되었습니다.</value>
+  </data>
+  <data name="Senka_Error_FieldInvalid" xml:space="preserve">
+    <value>{0}이(가) 잘못되었습니다.</value>
+  </data>
+  <data name="Senka_Error_FieldNegative" xml:space="preserve">
+    <value>{0}이(가) 음수입니다.</value>
+  </data>
+  <data name="Senka_Error_ExmapRateInvalid" xml:space="preserve">
+    <value>api_get_exmap_rate가 잘못되었습니다.</value>
+  </data>
+  <data name="Senka_Error_HistoryEmpty" xml:space="preserve">
+    <value>전과 기록이 비어 있습니다.</value>
+  </data>
+  <data name="Senka_Error_HistoryFormatInvalid" xml:space="preserve">
+    <value>전과 기록 형식이 잘못되었습니다.</value>
+  </data>
+  <data name="Senka_Notification_Title" xml:space="preserve">
+    <value>전과 기록 안내</value>
+  </data>
+  <data name="Senka_Notification_ExperienceResynced" xml:space="preserve">
+    <value>전과 집계에 차이가 발생하여 제독 경험치를 서버 값에 맞춰 다시 동기화했습니다.</value>
+  </data>
+  <data name="Senka_Notification_BeforePort" xml:space="preserve">
+    <value>제독 정보를 가져오기 전에 획득한 전과는 기록할 수 없습니다. 모항을 표시해 주세요.</value>
+  </data>
+  <data name="Senka_Operation_Load" xml:space="preserve">
+    <value>읽기</value>
+  </data>
+  <data name="Senka_Operation_Save" xml:space="preserve">
+    <value>저장</value>
+  </data>
 </root>

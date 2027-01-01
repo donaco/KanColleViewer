@@ -1536,4 +1536,76 @@ Save the settings anyway?</value>
   <data name="StatusBar_Speed_Slow" xml:space="preserve">
     <value>Slow Fleet</value>
   </data>
+  <data name="Senka_Error_RecordingStopped_Title" xml:space="preserve">
+    <value>Senka recording stopped</value>
+  </data>
+  <data name="Senka_Error_RecordingStopped_Message" xml:space="preserve">
+    <value>Recording stopped because the Senka history {0} operation failed.&#xA;Restart the application.&#xA;&#xA;{1}</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_Title" xml:space="preserve">
+    <value>Cannot correct Senka</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_RecordingStopped" xml:space="preserve">
+    <value>Senka recording has stopped, so it cannot be corrected. Restart the application.</value>
+  </data>
+  <data name="Senka_Error_CorrectionUnavailable_MissingAdmiralInfo" xml:space="preserve">
+    <value>Admiral information has not been retrieved, so Senka cannot be corrected. Open the home port.</value>
+  </data>
+  <data name="Senka_Error_InvalidApiResponse" xml:space="preserve">
+    <value>Some Senka could not be recorded because an API response could not be parsed. Recording will continue, but the displayed value may be incomplete.&#xA;&#xA;Request: {0}&#xA;Reason: {1}</value>
+  </data>
+  <data name="Senka_Error_ImportedDataInvalid" xml:space="preserve">
+    <value>The imported Senka data has an invalid format.</value>
+  </data>
+  <data name="Senka_Error_ApiDataMissing" xml:space="preserve">
+    <value>api_data is missing.</value>
+  </data>
+  <data name="Senka_Error_AdmiralInfoMissing" xml:space="preserve">
+    <value>Admiral information is missing.</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdInvalid" xml:space="preserve">
+    <value>The admiral ID is invalid.</value>
+  </data>
+  <data name="Senka_Error_AdmiralIdMismatch" xml:space="preserve">
+    <value>The admiral ID does not match.</value>
+  </data>
+  <data name="Senka_Error_ExperienceMissing" xml:space="preserve">
+    <value>api_experience is missing.</value>
+  </data>
+  <data name="Senka_Error_ExperienceEmpty" xml:space="preserve">
+    <value>api_experience is empty.</value>
+  </data>
+  <data name="Senka_Error_QuestRewardFormatInvalid" xml:space="preserve">
+    <value>The quest reward format is invalid.</value>
+  </data>
+  <data name="Senka_Error_FieldInvalid" xml:space="preserve">
+    <value>{0} is invalid.</value>
+  </data>
+  <data name="Senka_Error_FieldNegative" xml:space="preserve">
+    <value>{0} is negative.</value>
+  </data>
+  <data name="Senka_Error_ExmapRateInvalid" xml:space="preserve">
+    <value>api_get_exmap_rate is invalid.</value>
+  </data>
+  <data name="Senka_Error_HistoryEmpty" xml:space="preserve">
+    <value>The Senka history is empty.</value>
+  </data>
+  <data name="Senka_Error_HistoryFormatInvalid" xml:space="preserve">
+    <value>The Senka history format is invalid.</value>
+  </data>
+  <data name="Senka_Notification_Title" xml:space="preserve">
+    <value>Senka recording</value>
+  </data>
+  <data name="Senka_Notification_ExperienceResynced" xml:space="preserve">
+    <value>A discrepancy was detected in the Senka total, so admiral experience was resynchronized with the server value.</value>
+  </data>
+  <data name="Senka_Notification_BeforePort" xml:space="preserve">
+    <value>Senka earned before admiral information is retrieved cannot be recorded. Open the home port.</value>
+  </data>
+  <data name="Senka_Operation_Load" xml:space="preserve">
+    <value>load</value>
+  </data>
+  <data name="Senka_Operation_Save" xml:space="preserve">
+    <value>save</value>
+  </data>
 </root>
