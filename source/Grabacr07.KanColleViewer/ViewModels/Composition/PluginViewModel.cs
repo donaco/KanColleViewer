@@ -22,6 +22,8 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 		private static readonly Guid EventMapHpViewerPluginId = new Guid("101436F4-9308-4892-A88A-19EFBDF2ED5F");
 		private static readonly Guid MaterialChartPluginId = new Guid("56B66906-608A-4BCC-9FE2-6B3B0093F377");
 		private readonly INotifier? notifier;
+		private readonly ILocalizedPluginInfo? localizedInfo;
+		// ILocalizedPluginInfo に未対応のプラグインは、本体の翻訳を使う
 		private readonly string? titleResourceKey;
 		private readonly string? descriptionResourceKey;
 
@@ -29,13 +31,15 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 
 		#region metadata
 
-		public string Title => this.titleResourceKey != null
-			? Controls.Globalization.ResourceService.Current[this.titleResourceKey]
-			: this.Plugin.Metadata.Title;
+		public string Title => this.localizedInfo?.Title
+			?? (this.titleResourceKey != null
+				? Controls.Globalization.ResourceService.Current[this.titleResourceKey]
+				: this.Plugin.Metadata.Title);
 
-		public string Description => this.descriptionResourceKey != null
-			? Controls.Globalization.ResourceService.Current[this.descriptionResourceKey]
-			: this.Plugin.Metadata.Description;
+		public string Description => this.localizedInfo?.Description
+			?? (this.descriptionResourceKey != null
+				? Controls.Globalization.ResourceService.Current[this.descriptionResourceKey]
+				: this.Plugin.Metadata.Description);
 
 		public string Author => this.Plugin.Metadata.Author;
 
@@ -83,6 +87,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 		public PluginViewModel(Plugin plugin)
 		{
 			this.Plugin = plugin;
+			this.localizedInfo = plugin.OfType<ILocalizedPluginInfo>().FirstOrDefault();
 			this.titleResourceKey = plugin.Id == ExpeditionProgressPluginId ? "TaskbarProgress_ExpeditionTitle" : null;
 			this.descriptionResourceKey = plugin.Id == CounterPluginId ? "Counter_Description"
 				: plugin.Id == WindowsNotifierPluginId ? "WindowsNotifier_Description"
@@ -93,7 +98,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Composition
 				: plugin.Id == MaterialChartPluginId ? "MaterialChart_Description"
 				: null;
 
-			if (this.titleResourceKey != null || this.descriptionResourceKey != null)
+			if (this.localizedInfo != null || this.titleResourceKey != null || this.descriptionResourceKey != null)
 			{
 				PropertyChangedEventManager.AddHandler(Controls.Globalization.ResourceService.Current, this.OnCultureChanged, "Item[]");
 			}

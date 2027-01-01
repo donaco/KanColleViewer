@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using Counter.Globalization;
 
 namespace Counter
 {

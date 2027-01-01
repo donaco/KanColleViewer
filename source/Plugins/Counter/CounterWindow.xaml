@@ -6,7 +6,7 @@
 				   xmlns:metro="http://schemes.grabacr.net/winfx/2014/controls"
 				   xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
 				   xmlns:counter="clr-namespace:Counter"
-				   xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
+				   xmlns:globalization="clr-namespace:Counter.Globalization"
 				   mc:Ignorable="d"
 				   d:DataContext="{d:DesignInstance counter:CounterViewModel}"
 				   Title="{Binding [Counter_Title], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"

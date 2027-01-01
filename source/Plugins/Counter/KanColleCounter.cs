@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Threading.Tasks;
+using Counter.Globalization;
 using Grabacr07.KanColleViewer.Composition;
 using Grabacr07.KanColleWrapper;
 
@@ -12,12 +13,13 @@ namespace Counter
 	[Export(typeof(IPlugin))]
 	[Export(typeof(ITool))]
 	[Export(typeof(IRequestNotify))]
+	[Export(typeof(ILocalizedPluginInfo))]
 	[ExportMetadata("Guid", "65BE3E80-8EC1-41BD-85E0-78AEFD45A757")]
 	[ExportMetadata("Title", "KanColleCounter")]
 	[ExportMetadata("Description", "回数カウント機能や出撃履歴を提供します")]
 	[ExportMetadata("Version", PluginVersion.Value)]
 	[ExportMetadata("Author", "@Grabacr07")]
-	public class KanColleCounter : IPlugin, ITool, IRequestNotify
+	public class KanColleCounter : IPlugin, ITool, IRequestNotify, ILocalizedPluginInfo
 	{
 		private CounterViewModel? viewModel;
 		private bool _dataSaved;
@@ -25,6 +27,10 @@ namespace Counter
 		string ITool.Name => "Counter";
 
 		object ITool.View => new CounterView { DataContext = this.viewModel, };
+
+		string ILocalizedPluginInfo.Title => "KanColleCounter";
+
+		string ILocalizedPluginInfo.Description => ResourceService.Current["Counter_Description"];
 
 		public event EventHandler<NotifyEventArgs>? NotifyRequested;
 

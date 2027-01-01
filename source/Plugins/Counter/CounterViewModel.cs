@@ -5,7 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using Counter.Globalization;
 using static Counter.SortieAreaCount;
 
 namespace Counter

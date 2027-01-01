@@ -60,6 +60,9 @@ namespace Grabacr07.KanColleViewer.Composition
 		private IEnumerable<Lazy<ILocalizable, IPluginGuid>> importedLocalizables = Array.Empty<Lazy<ILocalizable, IPluginGuid>>();
 
 		[ImportMany(RequiredCreationPolicy = CreationPolicy.Shared)]
+		private IEnumerable<Lazy<ILocalizedPluginInfo, IPluginGuid>> importedPluginInfos = Array.Empty<Lazy<ILocalizedPluginInfo, IPluginGuid>>();
+
+		[ImportMany(RequiredCreationPolicy = CreationPolicy.Shared)]
 		private IEnumerable<Lazy<ITaskbarProgress, IPluginGuid>> importedTaskbarProgress = Array.Empty<Lazy<ITaskbarProgress, IPluginGuid>>();
 
 #pragma warning restore 649
@@ -165,6 +168,7 @@ namespace Grabacr07.KanColleViewer.Composition
 			this.Load(this.importedNotifyRequesters);
 			this.Load(this.importedTools);
 			this.Load(this.importedLocalizables);
+			this.Load(this.importedPluginInfos);
 			this.Load(this.importedTaskbarProgress);
 			this.PluginsReloaded?.Invoke();
 		}
