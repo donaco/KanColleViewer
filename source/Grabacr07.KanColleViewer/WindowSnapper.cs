@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -12,16 +13,16 @@ namespace Grabacr07.KanColleViewer
 	{
 		private const int SnapDistance = 12;
 		private readonly Window window;
-		private readonly Func<Window?> getPrimaryWindow;
+		private readonly Func<IEnumerable<Window>> getSnapTargets;
 		private HwndSource? source;
 		private NativeMethods.Point? dragStartCursor;
 		private NativeMethods.Rect dragStartRect;
 		private bool dragFailed;
 
-		public WindowSnapper(Window window, Func<Window?> getPrimaryWindow)
+		public WindowSnapper(Window window, Func<IEnumerable<Window>> getSnapTargets)
 		{
 			this.window = window;
-			this.getPrimaryWindow = getPrimaryWindow;
+			this.getSnapTargets = getSnapTargets;
 			window.SourceInitialized += this.HandleSourceInitialized;
 			this.AttachSource();
 		}
@@ -51,23 +52,18 @@ namespace Grabacr07.KanColleViewer
 			}
 			else if (message == NativeMethods.WM_MOVING && lParam != IntPtr.Zero && !this.dragFailed)
 			{
-				var primary = this.getPrimaryWindow();
-				if (primary == null || !primary.IsVisible || primary.WindowState == WindowState.Minimized
-					|| this.window.WindowState != WindowState.Normal || (NativeMethods.GetKeyState(NativeMethods.VK_LBUTTON) & 0x8000) == 0)
+				if (this.window.WindowState != WindowState.Normal || (NativeMethods.GetKeyState(NativeMethods.VK_LBUTTON) & 0x8000) == 0)
 				{
 					this.dragStartCursor = null;
 					return IntPtr.Zero;
 				}
 
-				var primaryHandle = new WindowInteropHelper(primary).Handle;
-				if (primaryHandle == IntPtr.Zero) return IntPtr.Zero;
 				if (!NativeMethods.GetCursorPos(out var cursor))
 				{
 					this.FailDrag("GetCursorPos", new Win32Exception(Marshal.GetLastWin32Error()).Message);
 					return IntPtr.Zero;
 				}
-				if (!this.TryGetVisibleBounds(primaryHandle, out _, out var mainBounds)
-					|| !this.TryGetVisibleBounds(hwnd, out var currentBounds, out var visibleBounds)) return IntPtr.Zero;
+				if (!this.TryGetVisibleBounds(hwnd, out var currentBounds, out var visibleBounds)) return IntPtr.Zero;
 
 				var dpi = NativeMethods.GetDpiForWindow(hwnd);
 				if (dpi == 0)
@@ -93,19 +89,28 @@ namespace Grabacr07.KanColleViewer
 				var visibleRight = left + width + visibleBounds.Right - currentBounds.Right;
 				var visibleBottom = top + height + visibleBounds.Bottom - currentBounds.Bottom;
 				var threshold = (int)Math.Ceiling(SnapDistance * dpi / 96.0);
-				var bestDistance = threshold + 1;
+				var bestDistanceX = threshold + 1;
+				var bestDistanceY = threshold + 1;
 				var offsetX = 0;
 				var offsetY = 0;
 
-				if (visibleTop < mainBounds.Bottom && visibleBottom > mainBounds.Top)
+				foreach (var target in this.getSnapTargets())
 				{
-					ChooseOffset(mainBounds.Left - visibleRight, true, ref bestDistance, ref offsetX, ref offsetY);
-					ChooseOffset(mainBounds.Right - visibleLeft, true, ref bestDistance, ref offsetX, ref offsetY);
-				}
-				if (visibleLeft < mainBounds.Right && visibleRight > mainBounds.Left)
-				{
-					ChooseOffset(mainBounds.Top - visibleBottom, false, ref bestDistance, ref offsetX, ref offsetY);
-					ChooseOffset(mainBounds.Bottom - visibleTop, false, ref bestDistance, ref offsetX, ref offsetY);
+					if (ReferenceEquals(target, this.window) || !target.IsVisible || target.WindowState == WindowState.Minimized) continue;
+					var targetHandle = new WindowInteropHelper(target).Handle;
+					if (targetHandle == IntPtr.Zero) continue;
+					if (!this.TryGetVisibleBounds(targetHandle, out _, out var targetBounds)) return IntPtr.Zero;
+
+					if (visibleTop < targetBounds.Bottom && visibleBottom > targetBounds.Top)
+					{
+						ChooseOffset(targetBounds.Left - visibleRight, ref bestDistanceX, ref offsetX);
+						ChooseOffset(targetBounds.Right - visibleLeft, ref bestDistanceX, ref offsetX);
+					}
+					if (visibleLeft < targetBounds.Right && visibleRight > targetBounds.Left)
+					{
+						ChooseOffset(targetBounds.Top - visibleBottom, ref bestDistanceY, ref offsetY);
+						ChooseOffset(targetBounds.Bottom - visibleTop, ref bestDistanceY, ref offsetY);
+					}
 				}
 
 				proposed.Left = left + offsetX;
@@ -119,13 +124,12 @@ namespace Grabacr07.KanColleViewer
 			return IntPtr.Zero;
 		}
 
-		private static void ChooseOffset(int offset, bool horizontal, ref int bestDistance, ref int offsetX, ref int offsetY)
+		private static void ChooseOffset(int offset, ref int bestDistance, ref int bestOffset)
 		{
 			var distance = Math.Abs(offset);
 			if (distance >= bestDistance) return;
 			bestDistance = distance;
-			offsetX = horizontal ? offset : 0;
-			offsetY = horizontal ? 0 : offset;
+			bestOffset = offset;
 		}
 
 		private bool TryGetVisibleBounds(IntPtr hwnd, out NativeMethods.Rect windowBounds, out NativeMethods.Rect visibleBounds)

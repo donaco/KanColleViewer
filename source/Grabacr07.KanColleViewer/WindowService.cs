@@ -351,7 +351,7 @@ namespace Grabacr07.KanColleViewer
 			if (this.isDisposed || ReferenceEquals(window, this.primaryWindow) || window.DataContext is DialogViewModel) return;
 			if (!this.followedWindows.Add(window)) return;
 
-			this.windowSnappers.Add(window, new WindowSnapper(window, () => this.primaryWindow));
+			this.windowSnappers.Add(window, new WindowSnapper(window, this.GetSnapTargets));
 			window.LocationChanged += this.HandleFollowedWindowLocationChanged;
 			window.Closed += this.HandleFollowedWindowClosed;
 			this.ObserveWindowZOrder(window);
@@ -362,6 +362,9 @@ namespace Grabacr07.KanColleViewer
 			}
 			this.RequestWindowZOrderUpdate();
 		}
+
+		private IEnumerable<Window> GetSnapTargets()
+			=> this.primaryWindow == null ? this.followedWindows : this.followedWindows.Prepend(this.primaryWindow);
 
 		private void SetPrimaryWindow(Window window)
 		{
