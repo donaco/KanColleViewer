@@ -24,7 +24,7 @@
 	<StackPanel>
 		<TextBlock Text="{Binding Resources.Common_Notifications_Title, Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
 				   Style="{DynamicResource SettingsHeaderTextStyleKey}" />
-
+		<!-- 通知状態の表示 -->
 		<StackPanel Margin="20,0,0,0">
 			<TextBlock Text="{Binding [Ui_Notification_Diagnostics_Title], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
 					   Foreground="{DynamicResource ActiveForegroundBrushKey}" />
@@ -48,7 +48,11 @@
 					   Visibility="Collapsed"
 					   Style="{DynamicResource DetailTextStyleKey}"
 					   TextWrapping="Wrap" />
-
+			<Rectangle Style="{DynamicResource SeparatorStyleKey}"
+					   Margin="0,8" />
+			<!-- ここからチェックボックス -->
+			<CheckBox Content="{Binding [Ui_Notification_HeavilyDamaged], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
+					  IsChecked="{Binding Source={x:Static ms:KanColleSettings.NotifyHeavilyDamaged}, Path=Value}" />
 			<Rectangle Style="{DynamicResource SeparatorStyleKey}"
 					   Margin="0,8" />
 

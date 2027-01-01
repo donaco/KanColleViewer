@@ -196,6 +196,23 @@ namespace Grabacr07.KanColleViewer.Models
 				fleet.State.Condition.Rejuvenated += this.HandleConditionRejuvenated;
 				this.organizationDisposables.Add(new DelegateDisposable(() => fleet.State.Condition.Rejuvenated -= this.HandleConditionRejuvenated));
 
+				var wasHeavilyDamagedInSortie = IsHeavilyDamagedInSortie(fleet.State.Situation);
+				fleet.State.Subscribe(nameof(FleetState.Situation), () =>
+				{
+					var isHeavilyDamagedInSortie = IsHeavilyDamagedInSortie(fleet.State.Situation);
+					var shouldNotify = isHeavilyDamagedInSortie && !wasHeavilyDamagedInSortie;
+					wasHeavilyDamagedInSortie = isHeavilyDamagedInSortie;
+					if (shouldNotify && KanColleSettings.NotifyHeavilyDamaged.Value)
+					{
+						var resources = ResourceService.Current;
+						this.Notify(Notification.Create(
+							Notification.Types.HeavilyDamaged,
+							resources["Ui_Notification_HeavilyDamaged_Title"],
+							string.Format(resources["Ui_Notification_HeavilyDamaged_Body"], fleet.Name),
+							() => WindowService.Current.MainWindow.Activate()));
+					}
+				}, false).AddTo(this.organizationDisposables);
+
 				// api_req_hensei/change などの編成変更を検知してタイマーをリセット
 				System.ComponentModel.PropertyChangedEventHandler fleetChanged = (s, e) =>
 				{
@@ -226,6 +243,12 @@ namespace Grabacr07.KanColleViewer.Models
 					this.fleetCompositionSignatures.Remove(id);
 				}
 			}
+		}
+
+		private static bool IsHeavilyDamagedInSortie(FleetSituation situation)
+		{
+			return situation.HasFlag(FleetSituation.Sortie)
+				&& situation.HasFlag(FleetSituation.HeavilyDamaged);
 		}
 
 		private bool UpdateFleetCompositionSignature(Fleet fleet)

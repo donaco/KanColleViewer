@@ -1085,6 +1085,15 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Notification_FleetRejuvenated" xml:space="preserve">
     <value>함대 칸무스의 피로가 회복되면 알림</value>
   </data>
+  <data name="Ui_Notification_HeavilyDamaged" xml:space="preserve">
+    <value>출격 중 대파 판정 시 알림 표시</value>
+  </data>
+  <data name="Ui_Notification_HeavilyDamaged_Title" xml:space="preserve">
+    <value>대파 경고</value>
+  </data>
+  <data name="Ui_Notification_HeavilyDamaged_Body" xml:space="preserve">
+    <value>{0}에 대파된 칸무스가 있습니다!</value>
+  </data>
   <data name="Ui_Notification_NosakiTimer" xml:space="preserve">
     <value>모항 급양함 타이머 실행 중 알림</value>
   </data>

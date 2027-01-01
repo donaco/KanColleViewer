@@ -45,6 +45,11 @@ namespace Grabacr07.KanColleViewer.Composition;
 			public static string Test { get; } = nameof(Test);
 
 			/// <summary>
+			/// 出撃中の艦隊に大破した艦娘がいることを示す通知を識別するための文字列を取得します。
+			/// </summary>
+			public static string HeavilyDamaged { get; } = nameof(HeavilyDamaged);
+
+			/// <summary>
 			/// 工廠で艦娘の建造が完了したことを示す通知を識別するための文字列を取得します。
 			/// </summary>
 			public static string BuildingCompleted { get; } = nameof(BuildingCompleted);

@@ -43,6 +43,12 @@ namespace Grabacr07.KanColleViewer.Models.Settings
 			= new SerializableProperty<bool>(GetKey(), Providers.Roaming, true);
 
 		/// <summary>
+		/// 出撃中の大破判定時に通知するかどうかを示す設定値を取得します。
+		/// </summary>
+		public static SerializableProperty<bool> NotifyHeavilyDamaged { get; }
+			= new SerializableProperty<bool>(GetKey(), Providers.Roaming, false);
+
+		/// <summary>
 		/// 建造完了時に通知するかどうかを示す設定値を取得します。
 		/// </summary>
 		public static SerializableProperty<bool> NotifyBuildingCompleted { get; }

@@ -1086,6 +1086,15 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Notification_FleetRejuvenated" xml:space="preserve">
     <value>艦隊に編成されている艦娘の疲労が回復したら通知する</value>
   </data>
+  <data name="Ui_Notification_HeavilyDamaged" xml:space="preserve">
+    <value>大破判定時に通知を表示する</value>
+  </data>
+  <data name="Ui_Notification_HeavilyDamaged_Title" xml:space="preserve">
+    <value>大破警告</value>
+  </data>
+  <data name="Ui_Notification_HeavilyDamaged_Body" xml:space="preserve">
+    <value>{0}に大破した艦娘がいます！</value>
+  </data>
   <data name="Ui_Notification_NosakiTimer" xml:space="preserve">
     <value>母港給糧艦システムが動作時に通知する</value>
   </data>
@@ -1135,7 +1144,7 @@ WebView2 フォルダーと親フォルダーは削除しません。
     <value>再出撃可能とするコンディション値</value>
   </data>
   <data name="Ui_Notification_ResortieCondition_Note" xml:space="preserve">
-    <value>※[動作設定] &gt; [出撃コンディション] から設定できます。</value>
+    <value>※[動作設定] &gt; [艦隊ステータス] から設定できます。</value>
   </data>
   <data name="Ui_Notification_ResortieDescription" xml:space="preserve">
     <value>艦隊に編成されているすべての艦娘のコンディション値が上記の値以上になると通知されます。コンディション値は3分間で3ずつ回復します。通知が数秒から最大3分程度遅れる場合があります。</value>
