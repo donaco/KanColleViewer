@@ -22,14 +22,7 @@ public interface ISenkaProvider
 	event EventHandler? SenkaChanged;
 }
 
-/// <summary>特別戦果と年間引き継ぎの未記録分の補正に対応するプロバイダーです。</summary>
-public interface ISenkaAdditionalCorrectionProvider
-{
-	/// <summary>現在値を修正し、指定された未記録分を上書きします。null は変更しません。</summary>
-	bool SetCurrentSenka(int value, int? special, int? carry);
-}
-
-/// <summary>小数第２位までの現在戦果の修正に対応するプロバイダーです。</summary>
+/// <summary>小数第２位までの現在戦果と追加補正に対応するプロバイダーです。</summary>
 public interface ISenkaFractionalCorrectionProvider
 {
 	/// <summary>現在値を 0～9999.99 に修正し、指定された未記録分を上書きします。null は変更しません。</summary>

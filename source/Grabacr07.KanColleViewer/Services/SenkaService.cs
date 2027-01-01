@@ -154,12 +154,10 @@ namespace Grabacr07.KanColleViewer.Services
 			}
 		}
 
-		public bool SetCurrentSenka(int value) => SetCurrentSenka(value, null, null);
-
-		public bool SetCurrentSenka(int value, int? special, int? carry)
+		public bool SetCurrentSenka(int value)
 		{
 			if (value < 0 || value > 9999) throw new ArgumentOutOfRangeException(nameof(value));
-			return SetCurrentSenka((decimal)value, special, carry);
+			return SetCurrentSenka((decimal)value, null, null);
 		}
 
 		public bool SetCurrentSenka(decimal value, int? special, int? carry)

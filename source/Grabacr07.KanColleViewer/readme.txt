@@ -105,7 +105,6 @@ https://developer.microsoft.com/microsoft-edge/webview2/
 
 ■戦果の推定
 戦果履歴は提督ごとの `%LOCALAPPDATA%\grabacr.net\KanColleViewer\senka-<提督ID>.json` に保存されます。
-資材データのインポート・エクスポートには含まれません。
 
 
 ■開発環境・言語
