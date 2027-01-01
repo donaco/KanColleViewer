@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>任务栏远征监视器</value></data>
+  <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>在任务栏指示器中显示远征进度。</value></data>
+  <data name="TaskbarProgress_HpDescription" xml:space="preserve"><value>在任务栏指示器中显示舰队中受损最重舰娘的 HP。</value></data>
+  <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>远征进度</value></data>
+  <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>舰队中受损最重舰娘的 HP</value></data>
+  <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>所有舰队均未远征时显示错误状态</value></data>
+</root>

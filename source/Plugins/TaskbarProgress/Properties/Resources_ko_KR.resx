@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TaskbarProgress_ExpeditionTitle" xml:space="preserve"><value>작업 표시줄 원정 모니터</value></data>
+  <data name="TaskbarProgress_ExpeditionDescription" xml:space="preserve"><value>원정 진행 상황을 작업 표시줄 표시기에 표시합니다.</value></data>
+  <data name="TaskbarProgress_HpDescription" xml:space="preserve"><value>함대에서 가장 손상된 함선의 HP를 작업 표시줄 표시기에 표시합니다.</value></data>
+  <data name="TaskbarProgress_ExpeditionDisplayName" xml:space="preserve"><value>원정 진행 상황</value></data>
+  <data name="TaskbarProgress_HpDisplayName" xml:space="preserve"><value>함대에서 가장 손상된 함선의 HP</value></data>
+  <data name="TaskbarProgress_ErrorIfAllWaiting" xml:space="preserve"><value>모든 함대가 원정 중이 아닐 때 오류로 표시</value></data>
+</root>

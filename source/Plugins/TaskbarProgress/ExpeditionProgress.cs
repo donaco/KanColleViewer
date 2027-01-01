@@ -5,7 +5,7 @@ using System.Linq;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using Grabacr07.KanColleViewer.Composition;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using Grabacr07.KanColleViewer.Plugins.Globalization;
 using Grabacr07.KanColleViewer.Plugins.Properties;
 using Grabacr07.KanColleWrapper;
 using Kcv.Taskbar.Lifetime;
@@ -16,12 +16,13 @@ namespace Grabacr07.KanColleViewer.Plugins
 	[Export(typeof(IPlugin))]
 	[Export(typeof(ITaskbarProgress))]
 	[Export(typeof(ISettings))]
+	[Export(typeof(ILocalizedPluginInfo))]
 	[ExportMetadata("Guid", guid)]
 	[ExportMetadata("Title", "タスク バー遠征モニター")]
 	[ExportMetadata("Description", "遠征の状況をタスク バー インジケーターに報告します。")]
 	[ExportMetadata("Version", PluginVersion.Value)]
 	[ExportMetadata("Author", "@Grabacr07")]
-	public class ExpeditionProgress : IPlugin, ITaskbarProgress, ISettings, IDisposableHolder
+	public class ExpeditionProgress : IPlugin, ITaskbarProgress, ISettings, ILocalizedPluginInfo, IDisposableHolder
 	{
 		private const string guid = "C8BF00A6-9FD4-4CC4-8FC5-ECCC5675CDEB";
 
@@ -51,6 +52,10 @@ namespace Grabacr07.KanColleViewer.Plugins
 		}
 
 		object ISettings.View => new ExpeditionProgressSettings { DataContext = this, };
+
+		string ILocalizedPluginInfo.Title => ResourceService.Current["TaskbarProgress_ExpeditionTitle"];
+
+		string ILocalizedPluginInfo.Description => ResourceService.Current["TaskbarProgress_ExpeditionDescription"];
 
 		public event EventHandler? Updated;
 

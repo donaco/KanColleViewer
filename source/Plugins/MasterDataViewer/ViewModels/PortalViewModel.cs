@@ -9,7 +9,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Windows;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using Grabacr07.KanColleViewer.Plugins.Globalization;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
 using Microsoft.Win32;
@@ -327,7 +327,7 @@ namespace Grabacr07.KanColleViewer.Plugins.ViewModels
 
 		private static MasterDataItemViewModel CreateItem(int id, string name, string detailKey, params object?[] values)
 		{
-			var japaneseFormat = Resources.ResourceManager.GetString(detailKey, CultureInfo.InvariantCulture)
+			var japaneseFormat = Properties.Resources.ResourceManager.GetString(detailKey, CultureInfo.InvariantCulture)
 				?? throw new InvalidOperationException($"Missing resource: {detailKey}");
 			return new MasterDataItemViewModel(id, name,
 				string.Format(ResourceService.Current[detailKey], values),

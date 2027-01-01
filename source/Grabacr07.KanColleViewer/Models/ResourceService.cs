@@ -72,10 +72,11 @@ namespace Grabacr07.KanColleViewer.Models
 			Resources.Culture = this.SupportedCultures.SingleOrDefault(x => x.Name == name) ?? CultureInfo.InvariantCulture;
 			
 			GeneralSettings.Culture.Value = Resources.Culture?.Name ?? string.Empty;
+			// 下の通知で画面がプラグインの翻訳を読み直すため、プラグインが参照する言語を先に切り替える
+			Controls.Globalization.ResourceService.Current.ChangeCulture(name);
 			this.OnPropertyChanged(nameof(this.Resources));
 			this.OnPropertyChanged("Item[]");
 
-			Controls.Globalization.ResourceService.Current.ChangeCulture(name);
 			foreach (var plugin in PluginService.Current.Get<ILocalizable>()) plugin.ChangeCulture(name);
 		}
 	}

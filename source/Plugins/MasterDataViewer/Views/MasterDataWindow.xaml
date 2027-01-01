@@ -7,7 +7,7 @@
 				   xmlns:metro2="http://schemes.grabacr.net/winfx/2015/personal/controls"
 				   xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
 				   xmlns:viewModels="clr-namespace:Grabacr07.KanColleViewer.Plugins.ViewModels"
-				   xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
+				   xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Plugins.Globalization"
 				   mc:Ignorable="d"
 				   d:DataContext="{d:DesignInstance viewModels:PortalViewModel}"
 				   Title="{Binding [MasterData_Title], Source={x:Static globalization:ResourceService.Current}, Mode=OneWay}"

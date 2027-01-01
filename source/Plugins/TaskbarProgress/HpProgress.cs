@@ -5,7 +5,7 @@ using System.Linq;
 using System.Windows.Shell;
 using System.Windows.Threading;
 using Grabacr07.KanColleViewer.Composition;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using Grabacr07.KanColleViewer.Plugins.Globalization;
 using Grabacr07.KanColleViewer.Plugins.Properties;
 using Grabacr07.KanColleWrapper;
 using Grabacr07.KanColleWrapper.Models;
@@ -16,12 +16,13 @@ namespace Grabacr07.KanColleViewer.Plugins
 {
 	[Export(typeof(IPlugin))]
 	[Export(typeof(ITaskbarProgress))]
+	[Export(typeof(ILocalizedPluginInfo))]
 	[ExportMetadata("Guid", guid)]
 	[ExportMetadata("Title", "HpProgressIndicator")]
 	[ExportMetadata("Description", "艦隊内の最大損害艦 HP をタスク バー インジケーターに報告します。")]
 	[ExportMetadata("Version", PluginVersion.Value)]
 	[ExportMetadata("Author", "@veigr")]
-	public class HpProgress : IPlugin, ITaskbarProgress, IDisposableHolder
+	public class HpProgress : IPlugin, ITaskbarProgress, ILocalizedPluginInfo, IDisposableHolder
 	{
 		private const string guid = "DA0E7091-F4A6-4467-9812-3C3E0DF946EA";
 
@@ -37,6 +38,10 @@ namespace Grabacr07.KanColleViewer.Plugins
 		public TaskbarItemProgressState State { get; private set; }
 
 		public double Value { get; private set; }
+
+		string ILocalizedPluginInfo.Title => "HpProgressIndicator";
+
+		string ILocalizedPluginInfo.Description => ResourceService.Current["TaskbarProgress_HpDescription"];
 
 		public event EventHandler? Updated;
 

@@ -145,12 +145,7 @@ namespace Grabacr07.KanColleViewer.ViewModels.Settings
 		{
 			this.TaskbarProgressFeatures = EnumerableEx
 				.Return(GeneralSettings.TaskbarProgressSource.ToDefaultDisplay(ResourceService.Current["Ui_Window_TaskbarProgress_None"]))
-				.Concat(TaskbarProgress.Features.ToDisplay(x => x.Id, x => x.Id switch
-				{
-					"C8BF00A6-9FD4-4CC4-8FC5-ECCC5675CDEB-1" => ResourceService.Current["Ui_Window_TaskbarProgress_Expedition"],
-					"DA0E7091-F4A6-4467-9812-3C3E0DF946EA-1" => ResourceService.Current["Ui_Window_TaskbarProgress_FleetHp"],
-					_ => x.DisplayName,
-				}))
+				.Concat(TaskbarProgress.Features.ToDisplay(x => x.Id, x => x.DisplayName))
 				.ToList();
 		}
 
