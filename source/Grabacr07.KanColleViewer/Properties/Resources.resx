@@ -1507,12 +1507,6 @@ WebView2 フォルダーと親フォルダーは削除しません。
   <data name="Ui_Window_TaskbarProgress" xml:space="preserve">
     <value>インジケーターの動作</value>
   </data>
-  <data name="Ui_Window_TaskbarProgress_Expedition" xml:space="preserve">
-    <value>遠征状況</value>
-  </data>
-  <data name="Ui_Window_TaskbarProgress_FleetHp" xml:space="preserve">
-    <value>艦隊内の最大損害艦 HP</value>
-  </data>
   <data name="Ui_Window_TaskbarProgress_None" xml:space="preserve">
     <value>使用しない</value>
   </data>

@@ -4344,24 +4344,6 @@ namespace Grabacr07.KanColleViewer.Properties {
         }
         
         /// <summary>
-        ///   遠征状況 に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Ui_Window_TaskbarProgress_Expedition {
-            get {
-                return ResourceManager.GetString("Ui_Window_TaskbarProgress_Expedition", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   艦隊内の最大損害艦 HP に類似しているローカライズされた文字列を検索します。
-        /// </summary>
-        public static string Ui_Window_TaskbarProgress_FleetHp {
-            get {
-                return ResourceManager.GetString("Ui_Window_TaskbarProgress_FleetHp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   使用しない に類似しているローカライズされた文字列を検索します。
         /// </summary>
         public static string Ui_Window_TaskbarProgress_None {

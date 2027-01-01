@@ -1506,12 +1506,6 @@ Save the settings anyway?</value>
   <data name="Ui_Window_TaskbarProgress" xml:space="preserve">
     <value>Indicator Behavior</value>
   </data>
-  <data name="Ui_Window_TaskbarProgress_Expedition" xml:space="preserve">
-    <value>Expedition Progress</value>
-  </data>
-  <data name="Ui_Window_TaskbarProgress_FleetHp" xml:space="preserve">
-    <value>HP of Most Damaged Ship in Fleet</value>
-  </data>
   <data name="Ui_Window_TaskbarProgress_None" xml:space="preserve">
     <value>Do Not Use</value>
   </data>

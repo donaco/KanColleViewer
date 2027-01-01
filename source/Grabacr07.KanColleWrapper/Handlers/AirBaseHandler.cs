@@ -324,10 +324,8 @@ namespace Grabacr07.KanColleWrapper.Handlers
 								else
 								{
 									var airBases = this.client.Homeport?.AirBases;
-									if (airBases?.AreaGroup.ContainsKey(areaId) == true)
-									{
-										airBases.AreaGroup[areaId].UpdateFromSupply(planeInfo, distance, baseId);
-									}
+									var airBase = airBases?.AreaGroup[areaId];
+									airBase?.UpdateFromSupply(planeInfo, distance, baseId);
 								}
 							}
 

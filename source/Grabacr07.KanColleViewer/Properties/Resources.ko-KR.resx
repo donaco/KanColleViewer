@@ -1506,12 +1506,6 @@ WebView2 폴더와 상위 폴더는 삭제하지 않습니다.
   <data name="Ui_Window_TaskbarProgress" xml:space="preserve">
     <value>작업 표시줄 표시 동작</value>
   </data>
-  <data name="Ui_Window_TaskbarProgress_Expedition" xml:space="preserve">
-    <value>원정 진행 상황</value>
-  </data>
-  <data name="Ui_Window_TaskbarProgress_FleetHp" xml:space="preserve">
-    <value>함대에서 가장 손상된 함선의 HP</value>
-  </data>
   <data name="Ui_Window_TaskbarProgress_None" xml:space="preserve">
     <value>사용 안 함</value>
   </data>

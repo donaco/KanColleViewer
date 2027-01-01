@@ -1506,12 +1506,6 @@
   <data name="Ui_Window_TaskbarProgress" xml:space="preserve">
     <value>指示器行为</value>
   </data>
-  <data name="Ui_Window_TaskbarProgress_Expedition" xml:space="preserve">
-    <value>远征进度</value>
-  </data>
-  <data name="Ui_Window_TaskbarProgress_FleetHp" xml:space="preserve">
-    <value>舰队中受损最重舰娘的 HP</value>
-  </data>
   <data name="Ui_Window_TaskbarProgress_None" xml:space="preserve">
     <value>不使用</value>
   </data>
