@@ -154,9 +154,20 @@ namespace Grabacr07.KanColleViewer.Services
 			}
 		}
 
-		public bool SetCurrentSenka(int value)
+		public bool SetCurrentSenka(int value) => SetCurrentSenka(value, null, null);
+
+		public bool SetCurrentSenka(int value, int? special, int? carry)
 		{
 			if (value < 0 || value > 9999) throw new ArgumentOutOfRangeException(nameof(value));
+			return SetCurrentSenka((decimal)value, special, carry);
+		}
+
+		public bool SetCurrentSenka(decimal value, int? special, int? carry)
+		{
+			if (value < 0 || value > 9999.99m || value * 100 != decimal.Truncate(value * 100))
+				throw new ArgumentOutOfRangeException(nameof(value));
+			if (special < 0) throw new ArgumentOutOfRangeException(nameof(special));
+			if (carry < 0) throw new ArgumentOutOfRangeException(nameof(carry));
 
 			string? unavailableMessage = null;
 			try
@@ -172,10 +183,20 @@ namespace Grabacr07.KanColleViewer.Services
 						foreach (var entry in events.Where(e => e.Kind == SenkaEventKind.PendingOtherExperience))
 							entry.Kind = SenkaEventKind.OtherExperience;
 						var correctionTime = DateTimeOffset.UtcNow;
-						events.Add(new SenkaEvent { Time = correctionTime, Kind = SenkaEventKind.ManualCorrection, Value = value });
+						if (special.HasValue)
+							events.Add(new SenkaEvent { Time = correctionTime, Kind = SenkaEventKind.ManualSpecialCorrection, Value = special.Value });
+						if (carry.HasValue)
+							events.Add(new SenkaEvent { Time = correctionTime, Kind = SenkaEventKind.ManualCarryCorrection, Value = carry.Value });
+						var isInteger = value == decimal.Truncate(value);
+						events.Add(new SenkaEvent
+						{
+							Time = correctionTime,
+							Kind = isInteger ? SenkaEventKind.ManualCorrection : SenkaEventKind.ManualFractionalCorrection,
+							Value = isInteger ? (long)value : (long)(value * 100),
+						});
 						if (importedSeries.Count > 0)
 						{
-							var correctionPoint = new SenkaDataPoint(correctionTime.LocalDateTime, value);
+							var correctionPoint = new SenkaDataPoint(correctionTime.LocalDateTime, (double)value);
 							importedSeries.RemoveAll(point => point.Time >= correctionPoint.Time);
 							importedSeries.Add(correctionPoint);
 						}
@@ -560,7 +581,7 @@ namespace Grabacr07.KanColleViewer.Services
 
 		// 既存のシリアライズ済み値と衝突させないよう、既存メンバーの番号は維持したまま
 		// 末尾に追加する。これらは履歴の後方互換性を保つためのイベント種別である。
-		public enum SenkaEventKind { BattleExperience, ExtraOperation, Special, OtherExperience, ManualCorrection, PendingOtherExperience, NormalExperienceCorrection }
+		public enum SenkaEventKind { BattleExperience, ExtraOperation, Special, OtherExperience, ManualCorrection, PendingOtherExperience, NormalExperienceCorrection, ManualSpecialCorrection, ManualCarryCorrection, ManualFractionalCorrection }
 
 		public sealed class SenkaEvent
 		{
@@ -595,6 +616,8 @@ namespace Grabacr07.KanColleViewer.Services
 				var normal = new Dictionary<DateTime, double>();
 				var special = new Dictionary<DateTime, long>();
 				var experience = new Dictionary<int, long>();
+				var manualSpecial = new Dictionary<DateTime, long>();
+				var manualCarry = new Dictionary<int, long>();
 				var points = new List<SenkaDataPoint>();
 				var month = OperationMonth(ToJapanTime(entries[0].Time), 22);
 				double carry = 0;
@@ -615,7 +638,9 @@ namespace Grabacr07.KanColleViewer.Services
 						AddPoint(cutoff, Current());
 						var previous = month;
 						month = month.AddMonths(1);
-						carry = month.Month == 1 ? 0 : experience.GetValueOrDefault(month.Year) / 50000.0 + special.GetValueOrDefault(previous) / 35.0;
+						carry = month.Month == 1 ? 0 : experience.GetValueOrDefault(month.Year) / 50000.0
+							+ manualCarry.GetValueOrDefault(month.Year)
+							+ (special.GetValueOrDefault(previous) + manualSpecial.GetValueOrDefault(previous)) / 35.0;
 						correctedValue = null;
 						AddPoint(cutoff, Current());
 					}
@@ -647,8 +672,15 @@ namespace Grabacr07.KanColleViewer.Services
 						case SenkaEventKind.NormalExperienceCorrection:
 							normal[month] = normal.GetValueOrDefault(month) + entry.Value * 7.0 / 10000.0;
 							break;
+						case SenkaEventKind.ManualSpecialCorrection:
+							manualSpecial[month] = entry.Value;
+							break;
+						case SenkaEventKind.ManualCarryCorrection:
+							manualCarry[month.Year] = entry.Value;
+							break;
 						case SenkaEventKind.ManualCorrection:
-							correctedValue = entry.Value;
+						case SenkaEventKind.ManualFractionalCorrection:
+							correctedValue = entry.Kind == SenkaEventKind.ManualCorrection ? entry.Value : entry.Value / 100.0;
 							normalAtCorrection = normal.GetValueOrDefault(month);
 							specialAtCorrection = special.GetValueOrDefault(month);
 							break;
