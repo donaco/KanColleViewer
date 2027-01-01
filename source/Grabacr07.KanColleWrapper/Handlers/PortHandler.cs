@@ -41,19 +41,10 @@ namespace Grabacr07.KanColleWrapper.Handlers
 
 			try
 			{
-				kcsapi_port? port;
-				bool deserialized;
-				using (PortPerf.Step("データ解析 (裏側)"))
-					deserialized = ApiDataDeserializer.TryDeserializeApiData(normalized, out port);
-
-				if (deserialized && port != null)
+				if (ApiDataDeserializer.TryDeserializeApiData<kcsapi_port>(normalized, out var port))
 				{
-					PortPerf.Add($"艦娘 {port.api_ship?.Length ?? 0} 隻");
 					HandlerHelper.RunOnUi(() =>
 					{
-						using var uiTotal = PortPerf.Step("画面スレッドの反映 合計");
-						PortPerf.Add("表示中の画面: " + string.Join(", ", System.Windows.Application.Current?.Windows
-							.Cast<System.Windows.Window>().Where(w => w.IsVisible).Select(w => w.GetType().Name) ?? []));
 						try
 						{
 							// Homeport が未初期化の場合は安全に作成する
@@ -68,30 +59,21 @@ namespace Grabacr07.KanColleWrapper.Handlers
 							}
 							if (this.client.Homeport == null) return;
 
-							using (PortPerf.Step("提督情報"))
-								if (port.api_basic != null) this.client.Homeport.UpdateAdmiral(port.api_basic);
-							using (PortPerf.Step("艦娘一覧"))
-								if (port.api_ship != null) this.client.Homeport.Organization.Update(port.api_ship);
-							using (PortPerf.Step("入渠"))
-								if (port.api_ndock != null) this.client.Homeport.Repairyard.Update(port.api_ndock);
-							using (PortPerf.Step("艦隊"))
-								if (port.api_deck_port != null) this.client.Homeport.Organization.Update(port.api_deck_port);
+							if (port.api_basic != null) this.client.Homeport.UpdateAdmiral(port.api_basic);
+							if (port.api_ship != null) this.client.Homeport.Organization.Update(port.api_ship);
+							if (port.api_ndock != null) this.client.Homeport.Repairyard.Update(port.api_ndock);
+							if (port.api_deck_port != null) this.client.Homeport.Organization.Update(port.api_deck_port);
 
-							using (PortPerf.Step("連合艦隊"))
-								this.client.Homeport.Organization.Combined = port.api_combined_flag != 0;
+							this.client.Homeport.Organization.Combined = port.api_combined_flag != 0;
 
-							using (PortPerf.Step("資材・アイテム"))
-							{
-								if (port.api_material != null) this.client.Homeport.Materials.Update(port.api_material);
-								if (port.api_useitem != null) this.client.Homeport.Itemyard.Update(port.api_useitem);
-							}
+							if (port.api_material != null) this.client.Homeport.Materials.Update(port.api_material);
+							if (port.api_useitem != null) this.client.Homeport.Itemyard.Update(port.api_useitem);
 
 							// 艦隊の更新後の状態を艦娘一覧へ反映させるため、艦娘の変更だけを再通知する。
 							// Fleets まで再通知すると艦隊の画面がすべて作り直され、カクつきの原因になる。
 							try
 							{
-								using (PortPerf.Step("艦娘一覧の再通知"))
-									this.client.Homeport?.Organization?.RaiseShipsChanged();
+								this.client.Homeport?.Organization?.RaiseShipsChanged();
 							}
 							catch (Exception)
 							{
@@ -103,7 +85,6 @@ namespace Grabacr07.KanColleWrapper.Handlers
 								var org = this.client.Homeport?.Organization;
 								if (org != null)
 								{
-									using var fleetStep = PortPerf.Step("艦隊の再計算と再通知");
 									foreach (var f in org.Fleets.Values)
 									{
 										try
@@ -186,8 +167,7 @@ namespace Grabacr07.KanColleWrapper.Handlers
 			{
 			}
 
-			using (PortPerf.Step("戦果記録などへの通知 (裏側)"))
-				this.client.Proxy.PublishSession("/kcsapi/api_port/port", normalized);
+			this.client.Proxy.PublishSession("/kcsapi/api_port/port", normalized);
 			return true;
 		}
 
