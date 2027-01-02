@@ -92,22 +92,22 @@
 							</Style>
 						</Border.Style>
 						<StackPanel Orientation="Horizontal">
-							<TextBlock x:Name="WarningText"
-									   Foreground="White">
+							<TextBlock x:Name="WarningText">
 								<TextBlock.Style>
 									<Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextStyleKey}">
 										<Setter Property="Text" Value="{Binding [Ui_StateDetail_Sortie], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+										<Setter Property="Foreground" Value="White" />
 									</Style>
 								</TextBlock.Style>
 							</TextBlock>
 							<!-- マップ位置表示（設定で表示/非表示を切り替え） -->
 							<TextBlock x:Name="SortieInfoText"
 									   Text="{Binding SortieInfo.DisplayText, FallbackValue=''}"
-									   Foreground="White"
 									   Margin="8,0,0,0">
 								<TextBlock.Style>
 									<Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextStyleKey}">
 										<Setter Property="Visibility" Value="Visible" />
+										<Setter Property="Foreground" Value="White" />
 										<Style.Triggers>
 											<DataTrigger Binding="{Binding SortieInfo.IsActive}" Value="False">
 												<Setter Property="Visibility" Value="Collapsed" />
@@ -126,6 +126,8 @@
 					<DataTrigger Binding="{Binding State.Situation, Converter={StaticResource HasFlagConverter}, ConverterParameter=Sortie|HeavilyDamaged}" Value="True">
 						<Setter TargetName="Border" Property="Background" Value="{DynamicResource HeavilyDamagedAlertBrushKey}" />
 						<Setter TargetName="WarningText" Property="Text" Value="{Binding [Ui_StateDetail_HeavilyDamaged], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+						<Setter TargetName="WarningText" Property="Foreground" Value="{DynamicResource HeavilyDamagedAlertForegroundBrushKey}" />
+						<Setter TargetName="SortieInfoText" Property="Foreground" Value="{DynamicResource HeavilyDamagedAlertForegroundBrushKey}" />
 					</DataTrigger>
 				</DataTemplate.Triggers>
 			</DataTemplate>

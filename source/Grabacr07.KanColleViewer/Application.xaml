@@ -18,7 +18,10 @@
 				<ResourceDictionary Source="pack://application:,,,/KanColleViewer;component/Styles/Controls.xaml" />
 			</ResourceDictionary.MergedDictionaries>
 
-			<SolidColorBrush x:Key="HeavilyDamagedAlertBrushKey" Color="Red" />
+			<!-- 大破時の色はここで変更する -->
+			<Color x:Key="HeavilyDamagedColorKey">Red</Color>
+			<SolidColorBrush x:Key="HeavilyDamagedBrushKey" Color="{StaticResource HeavilyDamagedColorKey}" />
+			<SolidColorBrush x:Key="HeavilyDamagedAlertBrushKey" Color="{StaticResource HeavilyDamagedColorKey}" />
 			<BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 			<converters:UniversalBooleanToVisibilityConverter x:Key="UniversalBooleanToVisibilityConverter" />
 			<converters:StringToVisiblityConverter x:Key="StringToVisiblityConverter" />

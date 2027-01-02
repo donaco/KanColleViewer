@@ -104,20 +104,19 @@
 						   x:FieldModifier="private"
 						   DockPanel.Dock="Top"
 						   MaxWidth="{Binding ToolAreaMaxWidth}">
-					<Border DockPanel.Dock="Right">
-						<Border.Style>
-							<Style TargetType="Border">
-								<Style.Triggers>
-									<DataTrigger Binding="{Binding IsHeavilyDamagedAlertEmphasized, Source={x:Static root:WindowService.Current}}" Value="True">
-										<Setter Property="Background" Value="#FF0000" />
-									</DataTrigger>
-								</Style.Triggers>
-							</Style>
-						</Border.Style>
-						<views:KanColleWindowButtons VolumeChangeRequested="HandleVolumeChangeRequested"
-													 VolumeDisplayRequested="HandleVolumeDisplayRequested"
-													 Margin="8,4,4,4" />
-					</Border>
+					<DockPanel.Style>
+						<Style TargetType="DockPanel">
+							<Style.Triggers>
+								<DataTrigger Binding="{Binding IsHeavilyDamagedAlertEmphasized, Source={x:Static root:WindowService.Current}}" Value="True">
+									<Setter Property="Background" Value="{DynamicResource HeavilyDamagedBrushKey}" />
+								</DataTrigger>
+							</Style.Triggers>
+						</Style>
+					</DockPanel.Style>
+					<views:KanColleWindowButtons DockPanel.Dock="Right"
+												 VolumeChangeRequested="HandleVolumeChangeRequested"
+												 VolumeDisplayRequested="HandleVolumeDisplayRequested"
+												 Margin="8,4,4,4" />
 					<ContentControl Content="{Binding Content}">
 						<ContentControl.Resources>
 							<DataTemplate DataType="{x:Type viewModels:StartContentViewModel}">
@@ -127,15 +126,6 @@
 							</DataTemplate>
 							<DataTemplate DataType="{x:Type viewModels:InformationViewModel}">
 								<DockPanel>
-									<DockPanel.Style>
-										<Style TargetType="DockPanel">
-											<Style.Triggers>
-												<DataTrigger Binding="{Binding IsHeavilyDamagedAlertEmphasized, Source={x:Static root:WindowService.Current}}" Value="True">
-													<Setter Property="Background" Value="#FF0000" />
-												</DataTrigger>
-											</Style.Triggers>
-										</Style>
-									</DockPanel.Style>
 									<contents:Homeport Margin="0,8" />
 								</DockPanel>
 							</DataTemplate>

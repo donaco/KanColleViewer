@@ -68,8 +68,8 @@ namespace Grabacr07.KanColleViewer
 		// 各艦隊の Situation 変化購読を管理する
 		private CompositeDisposable fleetStateListeners = new CompositeDisposable();
 
-		// 大破時のアクセントカラー (Red)
-		private static readonly Color HeavilyDamagedColor = Colors.Red;
+		// 大破時の色 (Application.xaml で定義)
+		private static Color HeavilyDamagedColor => (Color)System.Windows.Application.Current.FindResource("HeavilyDamagedColorKey");
 		private static readonly TimeSpan heavilyDamagedAlertFadeDuration = TimeSpan.FromMilliseconds(300);
 		private bool isHeavilyDamagedAlertEmphasized;
 

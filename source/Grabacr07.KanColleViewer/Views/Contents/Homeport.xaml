@@ -21,8 +21,17 @@
 			<ColumnDefinition Width="Auto" />
 		</Grid.ColumnDefinitions>
 		<Grid.Resources>
-			<Style TargetType="{x:Type TextBlock}"
+			<Style x:Key="HomeportTextStyleKey"
+				   TargetType="{x:Type TextBlock}"
 				   BasedOn="{StaticResource DefaultTextStyleKey}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding IsHeavilyDamagedAlertEmphasized, Source={x:Static root:WindowService.Current}}" Value="True">
+						<Setter Property="Foreground" Value="{DynamicResource HeavilyDamagedAlertForegroundBrushKey}" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
+			<Style TargetType="{x:Type TextBlock}"
+				   BasedOn="{StaticResource HomeportTextStyleKey}">
 				<Setter Property="Margin"
 						Value="12,0" />
 			</Style>
@@ -71,7 +80,7 @@
 								<ColumnDefinition Width="Auto"/>
 								<ColumnDefinition Width="*"/>
 							</Grid.ColumnDefinitions>
-							<TextBlock Style="{DynamicResource DefaultTextStyleKey}"
+							<TextBlock Style="{StaticResource HomeportTextStyleKey}"
 									   VerticalAlignment="Bottom">
 								<Run Text="{Binding Display, Mode=OneWay}" />
 								<Run Text=":" />

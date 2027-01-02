@@ -115,7 +115,7 @@ namespace Grabacr07.KanColleViewer.Models
             app.Dispatcher.Invoke(() =>
             {
                 var baseColor = (Color)app.FindResource("ThemeColorKey");
-                this._heavilyDamagedAlertBrush = CreateBlinkBrush(color, baseColor, color, fadeDuration);
+                this._heavilyDamagedAlertBrush = CreateBlinkBrush(baseColor, color, fadeDuration);
                 this._blinkColor = color;
                 this._blinkFadeDuration = fadeDuration;
                 app.Resources["HeavilyDamagedAlertBrushKey"] = this._heavilyDamagedAlertBrush;
@@ -134,9 +134,9 @@ namespace Grabacr07.KanColleViewer.Models
             });
         }
 
-        private static SolidColorBrush CreateBlinkBrush(Color original, Color from, Color to, TimeSpan fadeDuration)
+        private static SolidColorBrush CreateBlinkBrush(Color from, Color to, TimeSpan fadeDuration)
         {
-            var brush = new SolidColorBrush(original);
+            var brush = new SolidColorBrush(to);
             // リソースへ登録する前にアニメーションを開始すると、ブラシは凍結されません。
             AnimateBlinkBrush(brush, from, to, fadeDuration);
             return brush;
@@ -189,29 +189,23 @@ namespace Grabacr07.KanColleViewer.Models
             });
         }
 
-        private void SetBrushResource(ResourceDictionary rd, string key, Color color)
+        private static void SetBrushResource(ResourceDictionary rd, string key, Color color)
         {
             // MergedDictionaries を再帰的に検索して上書き
-            this.SetBrushResourceCore(rd, key, color);
+            SetBrushResourceCore(rd, key, color);
         }
 
-        private void SetBrushResourceCore(ResourceDictionary rd, string key, Color color)
+        private static void SetBrushResourceCore(ResourceDictionary rd, string key, Color color)
         {
             if (rd.Contains(key))
             {
                 if (rd[key] is SolidColorBrush brush)
                 {
-                    // フリーズ済みブラシと点滅中のブラシは新しいインスタンスで置き換える
-                    if (brush.IsFrozen || brush.HasAnimatedProperties)
-                    {
-                        if (!brush.IsFrozen && !ReferenceEquals(brush, this._heavilyDamagedAlertBrush))
-                            brush.BeginAnimation(SolidColorBrush.ColorProperty, null);
+                    // フリーズ済みブラシは新しいインスタンスで置き換える
+                    if (brush.IsFrozen)
                         rd[key] = new SolidColorBrush(color);
-                    }
                     else
-                    {
                         brush.Color = color;
-                    }
                 }
                 else if (rd[key] is Color)
                 {

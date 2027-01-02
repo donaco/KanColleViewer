@@ -22,6 +22,7 @@
 
 	<Color x:Key="ForegroundColorKey">#FF333333</Color>
 	<SolidColorBrush x:Key="ForegroundBrushKey" Color="#FF333333" />
+	<SolidColorBrush x:Key="HeavilyDamagedAlertForegroundBrushKey" Color="Black" />
 	<SolidColorBrush x:Key="FleetHealthyStatusForegroundBrushKey" Color="#FF222222" />
 	<SolidColorBrush x:Key="FleetHealthyStatusBackgroundBrushKey" Color="#FFa8a3a0" />
 
