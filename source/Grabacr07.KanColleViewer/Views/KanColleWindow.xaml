@@ -7,6 +7,7 @@
 				   xmlns:metro="http://schemes.grabacr.net/winfx/2014/controls"
 				   xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
 				   xmlns:kcvv="http://schemes.grabacr.net/winfx/2015/kancolleviewer/converters"
+				   xmlns:root="clr-namespace:Grabacr07.KanColleViewer"
 				   xmlns:properties="clr-namespace:Grabacr07.KanColleViewer.Properties"
 				   xmlns:views="clr-namespace:Grabacr07.KanColleViewer.Views"
 				   xmlns:viewModels="clr-namespace:Grabacr07.KanColleViewer.ViewModels"
@@ -103,10 +104,20 @@
 						   x:FieldModifier="private"
 						   DockPanel.Dock="Top"
 						   MaxWidth="{Binding ToolAreaMaxWidth}">
-					<views:KanColleWindowButtons DockPanel.Dock="Right"
-												 VolumeChangeRequested="HandleVolumeChangeRequested"
-												 VolumeDisplayRequested="HandleVolumeDisplayRequested"
-												 Margin="8,4,4,4" />
+					<Border DockPanel.Dock="Right">
+						<Border.Style>
+							<Style TargetType="Border">
+								<Style.Triggers>
+									<DataTrigger Binding="{Binding IsHeavilyDamagedAlertEmphasized, Source={x:Static root:WindowService.Current}}" Value="True">
+										<Setter Property="Background" Value="#FF0000" />
+									</DataTrigger>
+								</Style.Triggers>
+							</Style>
+						</Border.Style>
+						<views:KanColleWindowButtons VolumeChangeRequested="HandleVolumeChangeRequested"
+													 VolumeDisplayRequested="HandleVolumeDisplayRequested"
+													 Margin="8,4,4,4" />
+					</Border>
 					<ContentControl Content="{Binding Content}">
 						<ContentControl.Resources>
 							<DataTemplate DataType="{x:Type viewModels:StartContentViewModel}">
@@ -116,6 +127,15 @@
 							</DataTemplate>
 							<DataTemplate DataType="{x:Type viewModels:InformationViewModel}">
 								<DockPanel>
+									<DockPanel.Style>
+										<Style TargetType="DockPanel">
+											<Style.Triggers>
+												<DataTrigger Binding="{Binding IsHeavilyDamagedAlertEmphasized, Source={x:Static root:WindowService.Current}}" Value="True">
+													<Setter Property="Background" Value="#FF0000" />
+												</DataTrigger>
+											</Style.Triggers>
+										</Style>
+									</DockPanel.Style>
 									<contents:Homeport Margin="0,8" />
 								</DockPanel>
 							</DataTemplate>

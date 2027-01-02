@@ -29,7 +29,6 @@ namespace Grabacr07.KanColleViewer.Models
         private Application? _app;
         private AppAccent _currentAccent = AppAccent.Purple;
         private AppTheme? _currentTheme;
-        private bool _isAccentBlinking;
         private SolidColorBrush? _heavilyDamagedAlertBrush;
         private Color _blinkColor;
         private TimeSpan _blinkFadeDuration;
@@ -82,11 +81,6 @@ namespace Grabacr07.KanColleViewer.Models
                 {
                     var baseColor = (Color)dictionary["ThemeColorKey"];
                     AnimateBlinkBrush(this._heavilyDamagedAlertBrush, baseColor, this._blinkColor, this._blinkFadeDuration);
-                    if (this._isAccentBlinking)
-                    {
-                        AnimateBlinkBrush((SolidColorBrush)app.Resources["AccentHighlightBrushKey"], baseColor, LightenColor(this._blinkColor, 0.2f), this._blinkFadeDuration);
-                        AnimateBlinkBrush((SolidColorBrush)app.Resources["AccentActiveBrushKey"], baseColor, LightenColor(this._blinkColor, -0.1f), this._blinkFadeDuration);
-                    }
                 }
             });
 
@@ -140,29 +134,6 @@ namespace Grabacr07.KanColleViewer.Models
             });
         }
 
-        /// <summary>
-        /// 共通の大破警告ブラシに合わせてアクセントの点滅を開始します。
-        /// </summary>
-        internal void StartAccentBlink(Color color, AppAccent accent, TimeSpan fadeDuration)
-        {
-            var app = this._app;
-            if (app == null || this._isAccentBlinking) return;
-
-            var target = _accentColors[accent];
-
-            app.Dispatcher.Invoke(() =>
-            {
-                var baseColor = (Color)app.FindResource("ThemeColorKey");
-                var alertBrush = this._heavilyDamagedAlertBrush ?? throw new InvalidOperationException("大破警告の点滅が開始されていません。");
-                this.ChangeAccent(color);
-
-                app.Resources["AccentBrushKey"] = alertBrush;
-                app.Resources["AccentHighlightBrushKey"] = CreateBlinkBrush(target.highlight, baseColor, LightenColor(color, 0.2f), fadeDuration);
-                app.Resources["AccentActiveBrushKey"] = CreateBlinkBrush(target.active, baseColor, LightenColor(color, -0.1f), fadeDuration);
-                this._isAccentBlinking = true;
-            });
-        }
-
         private static SolidColorBrush CreateBlinkBrush(Color original, Color from, Color to, TimeSpan fadeDuration)
         {
             var brush = new SolidColorBrush(original);
@@ -189,7 +160,6 @@ namespace Grabacr07.KanColleViewer.Models
 
             // 定義済みアクセントへ戻す際に「変更なし」と誤判定しないよう、現在値を Custom にします。
             this._currentAccent = AppAccent.Custom;
-            this._isAccentBlinking = false;
 
             app.Dispatcher.Invoke(() =>
             {
@@ -207,8 +177,6 @@ namespace Grabacr07.KanColleViewer.Models
             if (!_accentColors.TryGetValue(accent, out var colors)) return;
             var app = this._app;
             if (app == null) return;
-
-            this._isAccentBlinking = false;
 
             app.Dispatcher.Invoke(() =>
             {

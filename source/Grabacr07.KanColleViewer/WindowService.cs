@@ -71,6 +71,13 @@ namespace Grabacr07.KanColleViewer
 		// 大破時のアクセントカラー (Red)
 		private static readonly Color HeavilyDamagedColor = Colors.Red;
 		private static readonly TimeSpan heavilyDamagedAlertFadeDuration = TimeSpan.FromMilliseconds(300);
+		private bool isHeavilyDamagedAlertEmphasized;
+
+		public bool IsHeavilyDamagedAlertEmphasized
+		{
+			get => this.isHeavilyDamagedAlertEmphasized;
+			private set => this.SetProperty(ref this.isHeavilyDamagedAlertEmphasized, value);
+		}
 
 		public WindowServiceMode Mode
 		{
@@ -217,7 +224,7 @@ namespace Grabacr07.KanColleViewer
 			var hasHeavilyDamaged = this.currentMode == WindowServiceMode.InSortie
 				&& KanColleClient.Current.Homeport?.Organization.Fleets.Values
 					.Any(f => f.IsInSortie && f.State.Situation.HasFlag(FleetSituation.HeavilyDamaged)) == true;
-			var shouldBlink = hasHeavilyDamaged && KanColleSettings.EmphasizeHeavilyDamagedAlert.Value;
+			this.IsHeavilyDamagedAlertEmphasized = hasHeavilyDamaged && KanColleSettings.EmphasizeHeavilyDamagedAlert.Value;
 
 			if (hasHeavilyDamaged)
 				AppThemeService.Current.StartHeavilyDamagedAlert(HeavilyDamagedColor, heavilyDamagedAlertFadeDuration);
@@ -233,11 +240,7 @@ namespace Grabacr07.KanColleViewer
 					break;
 
 				case WindowServiceMode.InSortie:
-					if (shouldBlink)
-					{
-						AppThemeService.Current.StartAccentBlink(HeavilyDamagedColor, AppAccent.Orange, heavilyDamagedAlertFadeDuration);
-					}
-					else if (hasHeavilyDamaged)
+					if (hasHeavilyDamaged)
 					{
 						AppThemeService.Current.ChangeAccent(HeavilyDamagedColor);
 					}
