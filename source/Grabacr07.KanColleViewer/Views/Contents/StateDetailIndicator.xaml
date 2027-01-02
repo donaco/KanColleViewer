@@ -3,7 +3,6 @@
 			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-			 xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
 			 xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
 			 xmlns:kcvv="http://schemes.grabacr.net/winfx/2015/kancolleviewer/converters"
 			 xmlns:models="clr-namespace:Grabacr07.KanColleViewer.Models"
@@ -85,77 +84,21 @@
 
 			<DataTemplate DataType="{x:Type fleets:SortieViewModel}">
 				<Grid>
-					<VisualStateManager.VisualStateGroups>
-						<VisualStateGroup x:Name="VisualStateGroup">
-							<VisualState x:Name="Normal">
-								<Storyboard>
-									<ColorAnimationUsingKeyFrames Storyboard.TargetName="Border"
-																  Storyboard.TargetProperty="(Panel.Background).(SolidColorBrush.Color)">
-										<EasingColorKeyFrame KeyTime="0"
-															 Value="#FF5A2020" />
-									</ColorAnimationUsingKeyFrames>
-								</Storyboard>
-							</VisualState>
-							<VisualState x:Name="Blinking">
-								<Storyboard AutoReverse="True"
-											RepeatBehavior="Forever">
-									<ColorAnimationUsingKeyFrames Storyboard.TargetName="Border"
-																  Storyboard.TargetProperty="(Panel.Background).(SolidColorBrush.Color)">
-										<EasingColorKeyFrame KeyTime="0"
-															 Value="{DynamicResource ThemeColorKey}" />
-										<EasingColorKeyFrame KeyTime="0:0:0.3"
-															 Value="#FFB40000" />
-									</ColorAnimationUsingKeyFrames>
-									<ObjectAnimationUsingKeyFrames Storyboard.TargetName="WarningText"
-																   Storyboard.TargetProperty="Text">
-										<DiscreteObjectKeyFrame KeyTime="0"
-																Value="{Binding [Ui_StateDetail_HeavilyDamaged], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
-									</ObjectAnimationUsingKeyFrames>
-								</Storyboard>
-							</VisualState>
-						</VisualStateGroup>
-					</VisualStateManager.VisualStateGroups>
-
 					<Border x:Name="Border"
-							Background="Transparent"
 							Padding="8,4">
+						<Border.Style>
+							<Style TargetType="Border">
+								<Setter Property="Background" Value="#FF5A2020" />
+							</Style>
+						</Border.Style>
 						<StackPanel Orientation="Horizontal">
 							<TextBlock x:Name="WarningText"
-									   Text="{Binding [Ui_StateDetail_Sortie], Source={x:Static models:ResourceService.Current}, Mode=OneWay}"
-									   Style="{DynamicResource DefaultTextStyleKey}"
 									   Foreground="White">
-								<i:Interaction.Behaviors>
-									<i:DataStateBehavior Binding="{Binding State.Situation, Converter={StaticResource HasFlagConverter}, ConverterParameter=Sortie|HeavilyDamaged}"
-														  Value="True"
-														  TrueState="Blinking"
-														  FalseState="Normal" />
-								</i:Interaction.Behaviors>
-								<i:Interaction.Triggers>
-									<i:EventTrigger EventName="Loaded">
-										<i:Interaction.Behaviors>
-											<i:ConditionBehavior>
-												<i:ConditionalExpression>
-													<i:ComparisonCondition LeftOperand="{Binding State.Situation, Converter={StaticResource HasFlagConverter}, ConverterParameter=Sortie|HeavilyDamaged}"
-																			RightOperand="True"
-																			Operator="Equal" />
-												</i:ConditionalExpression>
-											</i:ConditionBehavior>
-										</i:Interaction.Behaviors>
-										<i:GoToStateAction StateName="Blinking" />
-									</i:EventTrigger>
-									<i:EventTrigger EventName="Loaded">
-										<i:Interaction.Behaviors>
-											<i:ConditionBehavior>
-												<i:ConditionalExpression>
-													<i:ComparisonCondition LeftOperand="{Binding State.Situation, Converter={StaticResource HasFlagConverter}, ConverterParameter=Sortie|HeavilyDamaged}"
-																			RightOperand="True"
-																			Operator="NotEqual" />
-												</i:ConditionalExpression>
-											</i:ConditionBehavior>
-										</i:Interaction.Behaviors>
-										<i:GoToStateAction StateName="Normal" />
-									</i:EventTrigger>
-								</i:Interaction.Triggers>
+								<TextBlock.Style>
+									<Style TargetType="TextBlock" BasedOn="{StaticResource DefaultTextStyleKey}">
+										<Setter Property="Text" Value="{Binding [Ui_StateDetail_Sortie], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+									</Style>
+								</TextBlock.Style>
 							</TextBlock>
 							<!-- マップ位置表示（設定で表示/非表示を切り替え） -->
 							<TextBlock x:Name="SortieInfoText"
@@ -179,6 +122,12 @@
 						</StackPanel>
 					</Border>
 				</Grid>
+				<DataTemplate.Triggers>
+					<DataTrigger Binding="{Binding State.Situation, Converter={StaticResource HasFlagConverter}, ConverterParameter=Sortie|HeavilyDamaged}" Value="True">
+						<Setter TargetName="Border" Property="Background" Value="{DynamicResource HeavilyDamagedAlertBrushKey}" />
+						<Setter TargetName="WarningText" Property="Text" Value="{Binding [Ui_StateDetail_HeavilyDamaged], Source={x:Static models:ResourceService.Current}, Mode=OneWay}" />
+					</DataTrigger>
+				</DataTemplate.Triggers>
 			</DataTemplate>
 
 			<DataTemplate DataType="{x:Type fleets:ExpeditionViewModel}">

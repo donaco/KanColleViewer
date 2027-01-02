@@ -144,14 +144,7 @@ namespace Grabacr07.KanColleViewer.Views.Controls
 		{
 			if (this.Popup.IsOpen)
 			{
-				try
-				{
-					this.Background = this.FindResource("AccentBrushKey") as Brush;
-				}
-				catch (ResourceReferenceKeyNotFoundException ex)
-				{
-					Debug.WriteLine(ex);
-				}
+				this.SetResourceReference(BackgroundProperty, "AccentBrushKey");
 			}
 			else if (this.IsMouseOver)
 			{

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -72,8 +71,6 @@ namespace Grabacr07.KanColleViewer
 		// 大破時のアクセントカラー (Red)
 		private static readonly Color HeavilyDamagedColor = Colors.Red;
 		private static readonly TimeSpan heavilyDamagedAlertFadeDuration = TimeSpan.FromMilliseconds(300);
-		private DispatcherTimer? heavilyDamagedAlertTimer;
-		private readonly Stopwatch heavilyDamagedAlertClock = new Stopwatch();
 
 		public WindowServiceMode Mode
 		{
@@ -221,11 +218,9 @@ namespace Grabacr07.KanColleViewer
 				&& KanColleClient.Current.Homeport?.Organization.Fleets.Values
 					.Any(f => f.IsInSortie && f.State.Situation.HasFlag(FleetSituation.HeavilyDamaged)) == true;
 			var shouldBlink = hasHeavilyDamaged && KanColleSettings.EmphasizeHeavilyDamagedAlert.Value;
-			if (!shouldBlink)
-			{
-				this.heavilyDamagedAlertTimer?.Stop();
-				this.heavilyDamagedAlertClock.Reset();
-			}
+
+			if (hasHeavilyDamaged)
+				AppThemeService.Current.StartHeavilyDamagedAlert(HeavilyDamagedColor, heavilyDamagedAlertFadeDuration);
 
 			switch (this.currentMode)
 			{
@@ -238,40 +233,23 @@ namespace Grabacr07.KanColleViewer
 					break;
 
 				case WindowServiceMode.InSortie:
-					if (!hasHeavilyDamaged)
-					{
-						AppThemeService.Current.ChangeAccent(AppAccent.Orange);
-						break;
-					}
-
-					// 状態通知が続いても、進行中の点滅は最初からやり直しません。
-					if (shouldBlink && this.heavilyDamagedAlertTimer?.IsEnabled == true) break;
-					AppThemeService.Current.ChangeAccent(HeavilyDamagedColor);
 					if (shouldBlink)
 					{
-						if (this.heavilyDamagedAlertTimer == null)
-						{
-							this.heavilyDamagedAlertTimer = new DispatcherTimer(DispatcherPriority.Background, dispatcher)
-							{
-								Interval = TimeSpan.FromMilliseconds(1000.0 / 30),
-							};
-							this.heavilyDamagedAlertTimer.Tick += this.HandleHeavilyDamagedAlertTick;
-						}
+						AppThemeService.Current.StartAccentBlink(HeavilyDamagedColor, AppAccent.Orange, heavilyDamagedAlertFadeDuration);
+					}
+					else if (hasHeavilyDamaged)
+					{
+						AppThemeService.Current.ChangeAccent(HeavilyDamagedColor);
+					}
+					else
+					{
 						AppThemeService.Current.ChangeAccent(AppAccent.Orange);
-						this.heavilyDamagedAlertClock.Restart();
-						this.heavilyDamagedAlertTimer.Start();
 					}
 					break;
 			}
-		}
 
-		private void HandleHeavilyDamagedAlertTick(object? sender, EventArgs e)
-		{
-			if (this.isDisposed || this.heavilyDamagedAlertTimer?.IsEnabled != true) return;
-			var phase = (this.heavilyDamagedAlertClock.Elapsed.TotalMilliseconds
-				% (heavilyDamagedAlertFadeDuration.TotalMilliseconds * 2)) / heavilyDamagedAlertFadeDuration.TotalMilliseconds;
-			var progress = Math.Abs(phase - 1);
-			AppThemeService.Current.FadeAccent(HeavilyDamagedColor, AppAccent.Orange, progress);
+			if (!hasHeavilyDamaged)
+				AppThemeService.Current.StopHeavilyDamagedAlert();
 		}
 
 		private void UpdateMode()
@@ -754,12 +732,6 @@ namespace Grabacr07.KanColleViewer
 		public void Dispose()
 		{
 			this.isDisposed = true;
-			this.heavilyDamagedAlertClock.Reset();
-			if (this.heavilyDamagedAlertTimer != null)
-			{
-				this.heavilyDamagedAlertTimer.Stop();
-				this.heavilyDamagedAlertTimer.Tick -= this.HandleHeavilyDamagedAlertTick;
-			}
 			this.DetachPrimaryWindow();
 			this.RestoreWindowTopmost(this.adjustedTopmostWindows.ToArray());
 			foreach (var window in this.followedWindows.ToArray()) this.UntrackWindow(window);
