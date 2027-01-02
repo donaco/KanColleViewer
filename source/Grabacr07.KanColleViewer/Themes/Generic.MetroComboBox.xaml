@@ -9,6 +9,8 @@
 				Value="Transparent" />
 		<Setter Property="Foreground"
 				Value="{DynamicResource ActiveForegroundBrushKey}" />
+		<Setter Property="ArrowBrush"
+				Value="{DynamicResource InactiveForegroundBrushKey}" />
 		<Setter Property="BorderThickness"
 				Value="0" />
 		<Setter Property="Padding"
@@ -74,12 +76,12 @@
 										   Grid.Column="1" />
 
 								<ToggleButton x:Name="toggleButton"
-											  Grid.Column="0"
-											  Grid.ColumnSpan="2"
-											  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
-											  Foreground="{DynamicResource InactiveForegroundBrushKey}"
-											  OverridesDefaultStyle="True"
-											  IsTabStop="False"
+												  Grid.Column="0"
+												  Grid.ColumnSpan="2"
+												  IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+												  Foreground="{TemplateBinding ArrowBrush}"
+												  OverridesDefaultStyle="True"
+												  IsTabStop="False"
 											  Focusable="False"
 											  ClickMode="Release">
 									<ToggleButton.Template>

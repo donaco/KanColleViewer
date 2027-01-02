@@ -35,6 +35,13 @@
 				<Setter Property="Margin"
 						Value="12,0" />
 			</Style>
+			<Style TargetType="{x:Type controls:MetroComboBox}">
+				<Style.Triggers>
+					<DataTrigger Binding="{Binding IsHeavilyDamagedAlertEmphasized, Source={x:Static root:WindowService.Current}}" Value="True">
+						<Setter Property="ArrowBrush" Value="{DynamicResource HeavilyDamagedAlertForegroundBrushKey}" />
+					</DataTrigger>
+				</Style.Triggers>
+			</Style>
 		</Grid.Resources>
 
 		<StackPanel Orientation="Horizontal"

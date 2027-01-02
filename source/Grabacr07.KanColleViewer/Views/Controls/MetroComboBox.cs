@@ -5,11 +5,21 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 
 namespace Grabacr07.KanColleViewer.Views.Controls
 {
 	public class MetroComboBox : ComboBox
 	{
+		public static readonly DependencyProperty ArrowBrushProperty = DependencyProperty.Register(
+			nameof(ArrowBrush), typeof(Brush), typeof(MetroComboBox));
+
+		public Brush? ArrowBrush
+		{
+			get => (Brush?)this.GetValue(ArrowBrushProperty);
+			set => this.SetValue(ArrowBrushProperty, value);
+		}
+
 		private const string PART_Popup = "PART_Popup";
 
 		private Popup? popup;
